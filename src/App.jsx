@@ -1,0 +1,184 @@
+import { useState } from 'react'
+import './App.css'
+
+function App() {
+  const [active, setActive] = useState('dashboard')
+
+  const navItems = [
+    { id: 'dashboard', label: 'Dashboard', icon: '⌂' },
+    { id: 'skills', label: 'My Skills', icon: '✦' },
+    { id: 'work', label: 'Work Records', icon: '✓' },
+    { id: 'business', label: 'Business', icon: '▣' },
+  ]
+
+  return (
+    <div className="app-shell">
+      <main className="main-content">
+
+        <header className="topbar">
+          <span className="eyebrow">SKILLBIZ AI</span>
+          <h1>Good evening, Alex.</h1>
+          <p className="subtitle">
+            Here's a quick look at your business performance.
+          </p>
+        </header>
+
+        <nav className="demo-nav">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              className={active === item.id ? 'active' : ''}
+              onClick={() => setActive(item.id)}
+            >
+              {item.icon} {item.label}
+            </button>
+          ))}
+        </nav>
+
+        {active === 'dashboard' && (
+          <>
+            <section className="stats">
+              <div className="card">
+                <small>Total Earnings</small>
+                <strong>₦284,500</strong>
+                <span>↑ 18.4% this month</span>
+              </div>
+
+              <div className="card">
+                <small>Jobs Completed</small>
+                <strong>42</strong>
+                <span>↑ 7 from last month</span>
+              </div>
+              <div className="card">
+                <small>Skill Score</small>
+                <strong>87/100</strong>
+                <span>Excellent profile</span>
+              </div>
+
+              <div className="card">
+                <small>Customer Rating</small>
+                <strong>4.9/5</strong>
+                <span>38 reviews</span>
+              </div>
+            </section>
+
+            <section className="dashboard-grid">
+              <article className="panel">
+                <span className="section-label">✦ AI INSIGHT</span>
+                <h2>Your business is growing.</h2>
+                <p>
+                  Completed jobs increased by 20% this month.
+                  Weekends are your strongest earning period.
+                </p>
+
+                <div className="recommendation">
+                  <strong>💡 AI Recommendation</strong>
+                  <p>
+                    Add one extra appointment slot on Saturday
+                    to serve more customers.
+                  </p>
+                </div>
+              </article>
+
+              <article className="panel">
+                <span className="section-label">✓ VERIFIED PROFILE</span>
+                <h2>Alex Okafor</h2>
+                <p>Professional Barber · Lagos</p>
+
+                <div className="score">
+                  <strong>87%</strong>
+                  <div className="progress"><div></div></div>
+                </div>
+
+                <div className="tags">
+                  <span>Haircut</span>
+                  <span>Beard Grooming</span>
+                  <span>Styling</span>
+                </div>
+              </article>
+            </section>
+
+            <section className="panel work-section">
+              <span className="section-label">RECENT ACTIVITY</span>
+              <h2>Recent Work</h2>
+
+              <div className="work-list">
+                <div className="work-item">
+                  <div>
+                    <strong>Haircut & Styling</strong>
+                    <small>David O. · Today</small>
+                  </div>
+                  <strong>₦8,000</strong>
+                  <span>Completed</span>
+                </div>
+
+                <div className="work-item">
+                  <div>
+                    <strong>Home Electrical Repair</strong>
+                    <small>Mariam K. · Yesterday</small>
+                  </div>
+                  <strong>₦15,500</strong>
+                  <span>Completed</span>
+                </div>
+              </div>
+            </section>
+          </>
+        )}
+
+        {active === 'skills' && (
+          <section className="skills-page">
+            <div className="page-heading">
+              <span className="section-label">SKILL PROFILE</span>
+              <h2>My Skills</h2>
+              <p>Build trust by showing clients what you can do.</p>
+            </div>
+
+            <div className="skills-grid">
+              <article className="panel skill-profile">
+                <div className="profile-avatar">AO</div>
+                <h2>Alex Okafor</h2>
+                <p>Professional Barber · Lagos</p>
+                <strong className="big-score">87/100</strong>
+                <span>Skill Score</span>
+              </article>
+
+              <article className="panel">
+                <span className="section-label">VERIFIED SKILLS</span>
+                <h2>Your expertise</h2>
+
+                <div className="skill-row">
+                  <div>
+                    <strong>Haircut & Styling</strong>
+                    <small>Expert</small>
+                  </div>
+                  <div className="skill-bar">
+                    <i style={{width: '94%'}}></i>
+                  </div>
+                </div>
+
+                <div className="skill-row">
+                  <div>
+                    <strong>Beard Grooming</strong>
+                    <small>Advanced</small>
+                  </div>
+                  <div className="skill-bar">
+                    <i style={{width: '88%'}}></i>
+                  </div>
+                </div>
+
+                <div className="skill-row">
+                  <div>
+                    <strong>Hair Styling</strong>
+                    <small>Advanced</small>
+                  </div>
+                  <div className="skill-bar">
+                    <i style={{width: '82%'}}></i>
+                  </div>
+                </div>
+
+      </main>
+    </div>
+  )
+}
+
+export default App
