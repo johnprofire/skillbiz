@@ -175,6 +175,80 @@ function App() {
                     <i style={{width: '82%'}}></i>
                   </div>
                 </div>
+              </article>
+            </div>
+          </section>
+        )}
+
+        {active === 'work' && (
+          <section className="work-page">
+            <div className="page-heading">
+              <span className="section-label">WORK HISTORY</span>
+              <h2>Work Records</h2>
+              <p>Track completed jobs, earnings, and customer activity.</p>
+            </div>
+
+            <section className="stats">
+              <div className="card">
+                <small>Total Jobs</small>
+                <strong>42</strong>
+                <span>Completed jobs</span>
+              </div>
+
+              <div className="card">
+                <small>Total Earnings</small>
+                <strong>₦284,500</strong>
+                <span>This month</span>
+              </div>
+
+              <div className="card">
+                <small>Completed</small>
+                <strong>40</strong>
+                <span>95% completion rate</span>
+              </div>
+
+              <div className="card">
+                <small>Average Job</small>
+                <strong>₦6,774</strong>
+                <span>Per completed job</span>
+              </div>
+            </section>
+
+            <section className="panel work-section">
+              <span className="section-label">JOB HISTORY</span>
+              <h2>Recent Work</h2>
+
+              <div className="work-list">
+                <div className="work-item">
+                  <div>
+                    <strong>Haircut & Styling</strong>
+                    <small>David O. · Today</small>
+                  </div>
+                  <strong>₦8,000</strong>
+                  <span>Completed</span>
+                </div>
+
+                <div className="work-item">
+                  <div>
+                    <strong>Home Electrical Repair</strong>
+                    <small>Mariam K. · Yesterday</small>
+                  </div>
+                  <strong>₦15,500</strong>
+                  <span>Completed</span>
+                </div>
+
+                <div className="work-item">
+                  <div>
+                    <strong>Beard Grooming</strong>
+                    <small>Samuel A. · 2 days ago</small>
+                  </div>
+                  <strong>₦5,000</strong>
+                  <span>Completed</span>
+                </div>
+              </div>
+            </section>
+          </section>
+        )}
 
       </main>
     </div>
