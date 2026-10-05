@@ -1,16 +1,26 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 
 function App() {
   const [active, setActive] = useState('dashboard')
   const [showWorkForm, setShowWorkForm] = useState(false)
-  const [workRecords, setWorkRecords] = useState([])
+  const [workRecords, setWorkRecords] = useState(() => {
+    const saved = localStorage.getItem('skillbiz_work_records')
+    return saved ? JSON.parse(saved) : []
+  })
   const [newWork, setNewWork] = useState({
     service: '',
     customer: '',
     amount: '',
     status: 'Completed',
   })
+
+  useEffect(() => {
+    localStorage.setItem(
+      'skillbiz_work_records',
+      JSON.stringify(workRecords)
+    )
+  }, [workRecords])
 
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: '⌂' },
@@ -341,35 +351,7 @@ function App() {
               <p>Track completed jobs, earnings, and customer activity.</p>
             </div>
 
-            <section className="stats">
-              <div className="card">
-                <small>Total Jobs</small>
-                <strong>42</strong>
-                <span>Completed jobs</span>
-              </div>
-
-              <div className="card">
-                <small>Total Earnings</small>
-                <strong>₦284,500</strong>
-                <span>This month</span>
-              </div>
-
-              <div className="card">
-                <small>Completed</small>
-                <strong>40</strong>
-                <span>95% completion rate</span>
-              </div>
-
-              <div className="card">
-                <small>Average Job</small>
-                <strong>₦6,774</strong>
-                <span>Per completed job</span>
-              </div>
-            </section>
-
             <section className="panel work-section">
-              <span className="section-label">JOB HISTORY</span>
-
               <div className="work-header">
                 <h2>Recent Work</h2>
                 <button
@@ -380,33 +362,76 @@ function App() {
                 </button>
               </div>
 
+              {showWorkForm && (
+                <div className="work-form">
+                  <input
+                    placeholder="Service or job title"
+                    value={newWork.service}
+                    onChange={(e) =>
+                      setNewWork({...newWork, service: e.target.value})
+                    }
+                  />
+
+                  <input
+                    placeholder="Customer name"
+                    value={newWork.customer}
+                    onChange={(e) =>
+                      setNewWork({...newWork, customer: e.target.value})
+                    }
+                  />
+
+                  <input
+                    type="number"
+                    placeholder="Amount (₦)"
+                    value={newWork.amount}
+                    onChange={(e) =>
+                      setNewWork({...newWork, amount: e.target.value})
+                    }
+                  />
+
+                  <select
+                    value={newWork.status}
+                    onChange={(e) =>
+                      setNewWork({...newWork, status: e.target.value})
+                    }
+                  >
+                    <option>Completed</option>
+                    <option>Pending</option>
+                    <option>Cancelled</option>
+                  </select>
+
+                  <button
+                    className="add-work-btn"
+                    onClick={() => {
+                      if (!newWork.service || !newWork.customer || !newWork.amount) return
+
+                      setWorkRecords([
+                        ...workRecords,
+                        {...newWork, date: 'Just now'}
+                      ])
+
+                      setNewWork({
+                        service: '',
+                        customer: '',
+                        amount: '',
+                        status: 'Completed'
+                      })
+
+                      setShowWorkForm(false)
+                    }}
+                  >
+                    Save Work Record
+                  </button>
+                </div>
+              )}
               <div className="work-list">
-                <div className="work-item">
-                  <div>
-                    <strong>Haircut & Styling</strong>
-                    <small>David O. · Today</small>
+                {workRecords.map((record, index) => (
+                  <div className="work-item" key={index}>
+                    <strong>{record.service}</strong>
+                    <small>{record.customer} · {record.date}</small>
+                    <span>₦{Number(record.amount).toLocaleString()}</span>
                   </div>
-                  <strong>₦8,000</strong>
-                  <span>Completed</span>
-                </div>
-
-                <div className="work-item">
-                  <div>
-                    <strong>Home Electrical Repair</strong>
-                    <small>Mariam K. · Yesterday</small>
-                  </div>
-                  <strong>₦15,500</strong>
-                  <span>Completed</span>
-                </div>
-
-                <div className="work-item">
-                  <div>
-                    <strong>Beard Grooming</strong>
-                    <small>Samuel A. · 2 days ago</small>
-                  </div>
-                  <strong>₦5,000</strong>
-                  <span>Completed</span>
-                </div>
+                ))}
               </div>
             </section>
           </section>
