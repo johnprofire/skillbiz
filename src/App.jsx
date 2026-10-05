@@ -3,6 +3,14 @@ import './App.css'
 
 function App() {
   const [active, setActive] = useState('dashboard')
+  const [showWorkForm, setShowWorkForm] = useState(false)
+  const [workRecords, setWorkRecords] = useState([])
+  const [newWork, setNewWork] = useState({
+    service: '',
+    customer: '',
+    amount: '',
+    status: 'Completed',
+  })
 
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: '⌂' },
@@ -102,7 +110,85 @@ function App() {
               <span className="section-label">RECENT ACTIVITY</span>
               <h2>Recent Work</h2>
 
+              {showWorkForm && (
+                <div className="work-form">
+                  <input
+                    type="text"
+                    placeholder="Service or job title"
+                    value={newWork.service}
+                    onChange={(e) =>
+                      setNewWork({ ...newWork, service: e.target.value })
+                    }
+                  />
+
+                  <input
+                    type="text"
+                    placeholder="Customer name"
+                    value={newWork.customer}
+                    onChange={(e) =>
+                      setNewWork({ ...newWork, customer: e.target.value })
+                    }
+                  />
+
+                  <input
+                    type="number"
+                    placeholder="Amount (₦)"
+                    value={newWork.amount}
+                    onChange={(e) =>
+                      setNewWork({ ...newWork, amount: e.target.value })
+                    }
+                  />
+
+                  <select
+                    value={newWork.status}
+                    onChange={(e) =>
+                      setNewWork({ ...newWork, status: e.target.value })
+                    }
+                  >
+                    <option>Completed</option>
+                    <option>Pending</option>
+                    <option>Cancelled</option>
+                  </select>
+
+                  <button
+                    className="add-work-btn"
+                    onClick={() => {
+                      if (!newWork.service || !newWork.customer || !newWork.amount) return
+
+                      setWorkRecords([
+                        ...workRecords,
+                        {
+                          ...newWork,
+                          date: 'Just now',
+                        },
+                      ])
+
+                      setNewWork({
+                        service: '',
+                        customer: '',
+                        amount: '',
+                        status: 'Completed',
+                      })
+
+                      setShowWorkForm(false)
+                    }}
+                  >
+                    Save Work Record
+                  </button>
+                </div>
+              )}
+
               <div className="work-list">
+                {workRecords.map((record, index) => (
+                  <div className="work-item" key={index}>
+                    <div>
+                      <strong>{record.service}</strong>
+                      <small>{record.customer} · {record.date}</small>
+                    </div>
+                    <strong>₦{Number(record.amount).toLocaleString()}</strong>
+                    <span>{record.status}</span>
+                  </div>
+                ))}
                 <div className="work-item">
                   <div>
                     <strong>Haircut & Styling</strong>
@@ -283,7 +369,16 @@ function App() {
 
             <section className="panel work-section">
               <span className="section-label">JOB HISTORY</span>
-              <h2>Recent Work</h2>
+
+              <div className="work-header">
+                <h2>Recent Work</h2>
+                <button
+                  className="add-work-btn"
+                  onClick={() => setShowWorkForm(!showWorkForm)}
+                >
+                  {showWorkForm ? 'Close' : '+ Add Work Record'}
+                </button>
+              </div>
 
               <div className="work-list">
                 <div className="work-item">
