@@ -180,6 +180,73 @@ function App() {
           </section>
         )}
 
+        {active === 'business' && (
+          <section className="business-page">
+            <div className="page-heading">
+              <span className="section-label">BUSINESS CENTER</span>
+              <h2>Business</h2>
+              <p>Manage your services, customers, and business performance.</p>
+            </div>
+
+            <section className="stats">
+              <div className="card">
+                <small>Monthly Revenue</small>
+                <strong>₦284,500</strong>
+                <span>↑ 18.4% this month</span>
+              </div>
+
+              <div className="card">
+                <small>Customers</small>
+                <strong>38</strong>
+                <span>Active customers</span>
+              </div>
+
+              <div className="card">
+                <small>Services</small>
+                <strong>6</strong>
+                <span>Available services</span>
+              </div>
+
+              <div className="card">
+                <small>Rating</small>
+                <strong>4.9/5</strong>
+                <span>Customer satisfaction</span>
+              </div>
+            </section>
+
+            <section className="dashboard-grid">
+              <article className="panel">
+                <span className="section-label">YOUR BUSINESS</span>
+                <h2>Alex's Professional Services</h2>
+                <p>Professional Barber · Lagos</p>
+
+                <div className="tags">
+                  <span>Haircut</span>
+                  <span>Beard Grooming</span>
+                  <span>Styling</span>
+                </div>
+              </article>
+
+              <article className="panel">
+                <span className="section-label">AI BUSINESS INSIGHT</span>
+                <h2>Strong performance</h2>
+                <p>
+                  Your customer rating and completed jobs are
+                  performing above your current monthly average.
+                </p>
+
+                <div className="recommendation">
+                  <strong>💡 Recommendation</strong>
+                  <p>
+                    Consider adding a premium service package
+                    to increase your average job value.
+                  </p>
+                </div>
+              </article>
+            </section>
+          </section>
+        )}
+
         {active === 'work' && (
           <section className="work-page">
             <div className="page-heading">
