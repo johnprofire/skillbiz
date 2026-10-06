@@ -18,6 +18,7 @@ function App() {
   })
 
   const [showWorkForm, setShowWorkForm] = useState(false)
+  const [editingWork, setEditingWork] = useState(null)
   const [workRecords, setWorkRecords] = useState(() => {
     const saved = localStorage.getItem('skillbiz_work_records')
     return saved ? JSON.parse(saved) : []
@@ -79,25 +80,37 @@ function App() {
             <section className="stats">
               <div className="card">
                 <small>Total Earnings</small>
-                <strong>₦284,500</strong>
-                <span>↑ 18.4% this month</span>
+                <strong>
+                  ₦{workRecords
+                    .filter(
+                      (work) =>
+                        String(work.status).toLowerCase() === 'completed'
+                    )
+                    .reduce(
+                      (total, work) =>
+                        total + Number(String(work.amount || 0).replace(/,/g, '')),
+                      0
+                    )
+                    .toLocaleString()}
+                </strong>
+                <span>From completed jobs</span>
               </div>
 
               <div className="card">
                 <small>Jobs Completed</small>
-                <strong>42</strong>
-                <span>↑ 7 from last month</span>
+                <strong>{workRecords.filter((work) => work.status === 'Completed').length}</strong>
+                <span>Completed jobs</span>
               </div>
               <div className="card">
                 <small>Skill Score</small>
-                <strong>87/100</strong>
-                <span>Excellent profile</span>
+                <strong>{Math.min(skills.length * 10, 100)}/100</strong>
+                <span>{skills.length} skill{skills.length === 1 ? '' : 's'} listed</span>
               </div>
 
               <div className="card">
                 <small>Customer Rating</small>
-                <strong>4.9/5</strong>
-                <span>38 reviews</span>
+                <strong>—</strong>
+                <span>Reviews coming soon</span>
               </div>
             </section>
 
@@ -204,7 +217,7 @@ function App() {
                       setShowWorkForm(false)
                     }}
                   >
-                    Save Work Record
+                    {editingWork !== null ? 'Update Work Record' : 'Save Work Record'}
                   </button>
                 </div>
               )}
@@ -508,10 +521,20 @@ function App() {
                     onClick={() => {
                       if (!newWork.service || !newWork.customer || !newWork.amount) return
 
-                      setWorkRecords([
-                        ...workRecords,
-                        {...newWork, date: 'Just now'}
-                      ])
+                      if (editingWork !== null) {
+                        setWorkRecords(
+                          workRecords.map((record, index) =>
+                            index === editingWork
+                              ? {...newWork, date: record.date}
+                              : record
+                          )
+                        )
+                      } else {
+                        setWorkRecords([
+                          ...workRecords,
+                          {...newWork, date: 'Just now'}
+                        ])
+                      }
 
                       setNewWork({
                         service: '',
@@ -520,6 +543,7 @@ function App() {
                         status: 'Completed'
                       })
 
+                      setEditingWork(null)
                       setShowWorkForm(false)
                     }}
                   >
@@ -533,6 +557,22 @@ function App() {
                     <strong>{record.service}</strong>
                     <small>{record.customer} · {record.date}</small>
                     <span>₦{Number(record.amount).toLocaleString()}</span>
+
+                    <button
+                      onClick={() => {
+                        setNewWork({
+                          service: record.service,
+                          customer: record.customer,
+                          amount: record.amount,
+                          status: record.status || 'Completed'
+                        })
+                        setEditingWork(index)
+                        setShowWorkForm(true)
+                      }}
+                    >
+                      Edit
+                    </button>
+
                     <button
                       onClick={() => {
                         if (window.confirm('Are you sure you want to delete this record?')) {
