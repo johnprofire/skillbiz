@@ -33,15 +33,15 @@ skillbiz/
 ├── README.md
 ├── SETUP.md
 └── ARCHITECTURE.md
-Development
-The application is currently being developed as a React/Vite project.
-Run the development server with:
-npm run dev
-Build the application with:
-npm run build
-Development Rules
-Keep features modular.
-Test the application before committing.
+## Development
+- The application is currently being developed as a - React/Vite project.
+- Run the development server with:
+- npm run dev
+## Build the application with:
+- npm run build
+- Development Rules
+- Keep features modular.
+- Test the application before committing.
 Use clear commit messages.
 Do not commit API keys or passwords.
 Push completed features to the main branch only when they have been tested.
