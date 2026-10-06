@@ -33,6 +33,7 @@ skillbiz/
 ├── README.md
 ├── SETUP.md
 └── ARCHITECTURE.md
+``` text
 ## Development
 - The application is currently being developed as a - React/Vite project.
 - Run the development server with:
