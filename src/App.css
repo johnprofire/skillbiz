@@ -591,3 +591,25 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+.work-item button {
+  display: inline-block;
+  padding: 6px 10px;
+  margin-left: 10px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+
+.work-item button {
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+

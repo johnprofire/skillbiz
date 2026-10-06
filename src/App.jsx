@@ -430,6 +430,17 @@ function App() {
                     <strong>{record.service}</strong>
                     <small>{record.customer} · {record.date}</small>
                     <span>₦{Number(record.amount).toLocaleString()}</span>
+                    <button
+                      onClick={() => {
+                        if (window.confirm('Are you sure you want to delete this record?')) {
+                          setWorkRecords(
+                            workRecords.filter((_, i) => i !== index)
+                          )
+                        }
+                      }}
+                    >
+                      Delete
+                    </button>
                   </div>
                 ))}
               </div>
