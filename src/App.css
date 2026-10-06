@@ -613,3 +613,718 @@ button {
   font-weight: 600;
 }
 
+
+/* SkillBiz user-friendly UI foundation */
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  min-height: 44px;
+  cursor: pointer;
+}
+
+input,
+select {
+  min-height: 48px;
+  border: 1px solid #d9d9d4;
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #fff;
+  color: #222;
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+  outline: 3px solid rgba(23, 23, 23, 0.15);
+  outline-offset: 2px;
+}
+
+.add-work-btn {
+  min-height: 46px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #171717;
+  color: #fff;
+  font-weight: 600;
+}
+
+.add-work-btn:hover {
+  opacity: 0.9;
+}
+
+.work-form {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 22px;
+}
+
+.work-item button {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #d9d9d4;
+  border-radius: 8px;
+  background: #fff;
+  color: #222;
+  font-weight: 600;
+}
+
+.work-item button:hover {
+  background: #f5f5f2;
+}
+
+@media (max-width: 600px) {
+  .card,
+  .panel {
+    padding: 18px;
+    border-radius: 14px;
+  }
+
+  .page-heading h2 {
+    font-size: 26px;
+  }
+
+  .work-header {
+    gap: 12px;
+  }
+
+  .work-header .add-work-btn {
+    width: 100%;
+  }
+
+  .work-item {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 18px 0;
+  }
+
+  .work-item > span {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .work-item button {
+    width: 100%;
+  }
+}
+
+/* Easier navigation */
+.demo-nav {
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.demo-nav button {
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 1px solid #d8d8d3;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: background 0.2s, color 0.2s, transform 0.1s;
+}
+
+.demo-nav button:active {
+  transform: scale(0.98);
+}
+
+.demo-nav button.active {
+  background: #171717;
+  color: #fff;
+  border-color: #171717;
+}
+
+@media (max-width: 600px) {
+  .demo-nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+  }
+
+  .demo-nav button {
+    width: 100%;
+    padding: 12px 8px;
+  }
+}
+
+
+/* Friendlier dashboard cards */
+.stats {
+  gap: 14px;
+}
+
+.card {
+  min-height: 135px;
+  justify-content: center;
+  padding: 20px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.card small {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.card strong {
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.card span {
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .card {
+    min-height: 120px;
+    padding: 18px;
+  }
+
+  .card strong {
+    font-size: 25px;
+  }
+}
+
+
+/* Simple, beginner-friendly forms */
+.work-form {
+  background: #fafaf8;
+  border: 1px solid #e5e5e1;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.work-form input,
+.work-form select {
+  width: 100%;
+}
+
+.work-form input::placeholder {
+  color: #999;
+}
+
+.work-form input:focus,
+.work-form select:focus {
+  border-color: #171717;
+}
+
+.work-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+}
+
+@media (max-width: 600px) {
+  .work-form {
+    padding: 16px;
+  }
+
+  .work-form input,
+  .work-form select {
+    min-height: 50px;
+    font-size: 16px;
+  }
+}
+
+
+/* Friendlier My Skills page */
+.skills-grid {
+  gap: 20px;
+}
+
+.skill-profile,
+.skills-list {
+  border-radius: 16px;
+}
+
+.skill-profile {
+  padding: 24px;
+}
+
+.profile-avatar {
+  width: 82px;
+  height: 82px;
+  font-size: 24px;
+}
+
+.skills-list {
+  display: grid;
+  gap: 10px;
+}
+
+.skill-item {
+  padding: 16px;
+  border: 1px solid #e5e5e1;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.skill-item button {
+  min-height: 42px;
+  padding: 9px 14px;
+  border: 1px solid #d9d9d4;
+  border-radius: 9px;
+  background: #fff;
+  font-weight: 600;
+}
+
+.skill-item button:hover {
+  background: #f5f5f2;
+}
+
+@media (max-width: 700px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-profile {
+    padding: 20px;
+  }
+
+  .skill-item {
+    padding: 15px;
+  }
+
+  .skill-item button {
+    width: 100%;
+    margin-top: 8px;
+  }
+}
+
+
+/* Friendlier My Skills page */
+.skills-grid {
+  gap: 20px;
+}
+
+.skill-profile,
+.skills-list {
+  border-radius: 16px;
+}
+
+.skill-profile {
+  padding: 24px;
+}
+
+.profile-avatar {
+  width: 82px;
+  height: 82px;
+  font-size: 24px;
+}
+
+.skills-list {
+  display: grid;
+  gap: 10px;
+}
+
+.skill-item {
+  padding: 16px;
+  border: 1px solid #e5e5e1;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.skill-item button {
+  min-height: 42px;
+  padding: 9px 14px;
+  border: 1px solid #d9d9d4;
+  border-radius: 9px;
+  background: #fff;
+  font-weight: 600;
+}
+
+.skill-item button:hover {
+  background: #f5f5f2;
+}
+
+@media (max-width: 700px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-profile {
+    padding: 20px;
+  }
+
+  .skill-item {
+    padding: 15px;
+  }
+
+  .skill-item button {
+    width: 100%;
+    margin-top: 8px;
+  }
+}
+
+
+/* Clearer work records */
+.work-item {
+  background: #fff;
+  border: 1px solid #e7e7e2;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 10px;
+  grid-template-columns: 1fr auto auto;
+}
+
+.work-item strong {
+  font-size: 16px;
+}
+
+.work-item small {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.work-item > span {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.work-item button {
+  min-height: 42px;
+  padding: 9px 14px;
+}
+
+@media (max-width: 600px) {
+  .work-item {
+    margin-bottom: 12px;
+  }
+
+  .work-item strong {
+    font-size: 17px;
+  }
+
+  .work-item small {
+    font-size: 14px;
+  }
+
+  .work-item > span {
+    font-size: 17px;
+  }
+}
+
+
+/* Helpful empty states */
+.placeholder {
+  background: #fafaf8;
+  border: 1px dashed #d8d8d3;
+  border-radius: 16px;
+  padding: 50px 24px;
+}
+
+.placeholder h2 {
+  margin-bottom: 8px;
+  font-size: 22px;
+}
+
+.placeholder p {
+  max-width: 420px;
+  margin: 0 auto 20px;
+  color: #777;
+  line-height: 1.6;
+}
+
+.placeholder button {
+  min-height: 46px;
+  padding: 12px 20px;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .placeholder {
+    padding: 40px 18px;
+  }
+
+  .placeholder h2 {
+    font-size: 20px;
+  }
+}
+
+
+/* Clearer page headers */
+.topbar {
+  gap: 12px;
+}
+
+.topbar h1 {
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+}
+
+.page-heading h2 {
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+}
+
+.page-heading p {
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .topbar h1 {
+    font-size: 25px;
+  }
+
+  .page-heading h2 {
+    font-size: 25px;
+  }
+
+  .page-heading p {
+    font-size: 14px;
+  }
+}
+
+
+/* Consistent action buttons */
+button {
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.add-work-btn,
+.placeholder button {
+  box-shadow: none;
+}
+
+.add-work-btn:hover,
+.placeholder button:hover {
+  background: #252525;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+/* Simple profile name editor */
+.name-editor {
+  display: flex;
+  max-width: 280px;
+  margin: 8px 0 6px;
+}
+
+.name-editor input {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  font-size: 14px;
+  background: #fafaf8;
+}
+
+.name-editor input:focus {
+  background: #fff;
+}
+
+@media (max-width: 600px) {
+  .name-editor {
+    max-width: 100%;
+  }
+
+  .name-editor input {
+    min-height: 46px;
+    font-size: 16px;
+  }
+}
+
+
+/* Name editor controls */
+.name-editor {
+  align-items: center;
+  gap: 8px;
+}
+
+.name-editor button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #d9d9d4;
+  border-radius: 9px;
+  background: #fff;
+  color: #222;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.name-editor button:hover {
+  background: #f5f5f2;
+}
+
+.name-editor input {
+  flex: 1;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .name-editor button {
+    min-height: 44px;
+    font-size: 14px;
+  }
+}
+
+
+/* Mobile overflow protection */
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+input,
+select,
+button {
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  .main-content {
+    width: 100%;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .topbar {
+    width: 100%;
+  }
+
+  .demo-nav {
+    width: 100%;
+  }
+
+  .stats,
+  .dashboard-grid,
+  .skills-grid {
+    width: 100%;
+  }
+}
+
+
+/* Business page */
+.business-page {
+  display: grid;
+  gap: 18px;
+}
+
+.business-page .dashboard-grid {
+  margin-bottom: 0;
+}
+
+.business-page .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.business-page .tags span {
+  padding: 8px 11px;
+  border-radius: 999px;
+  background: #f2f2ef;
+  color: #444;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.business-page .recommendation {
+  margin-top: 18px;
+}
+
+@media (max-width: 600px) {
+  .business-page .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .business-page .panel h2 {
+    font-size: 20px;
+  }
+}
+
+.form-message {
+  margin: 4px 0 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff4f2;
+  border: 1px solid #f0c8c2;
+  color: #9b3d32;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.empty-work-state {
+  padding: 28px 18px;
+  text-align: center;
+  border: 1px dashed #d8d8d3;
+  border-radius: 12px;
+  background: #fafaf8;
+}
+
+.empty-work-state strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.empty-work-state p {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.empty-state-btn {
+  margin-top: 14px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #222;
+  color: #fff;
+  font-weight: 700;
+}
+
+.empty-state-btn:hover {
+  opacity: 0.9;
+}
+
+.work-item button {
+  min-height: 42px;
+  padding: 9px 14px;
+  border: 1px solid #d9d9d4;
+  border-radius: 9px;
+  background: #fff;
+  color: #222;
+  font-weight: 600;
+}
+
+.work-item button:hover {
+  background: #f3f3ef;
+}
+
+@media (max-width: 600px) {
+  .work-item button {
+    width: 100%;
+  }
+}

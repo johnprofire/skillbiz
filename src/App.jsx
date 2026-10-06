@@ -2,6 +2,19 @@ import { useEffect, useState } from 'react'
 import './App.css'
 
 function App() {
+  const [userName, setUserName] = useState(() => {
+    return localStorage.getItem('skillbiz_user_name') || 'Alex'
+  })
+  const [editingName, setEditingName] = useState(false)
+  const currentHour = new Date().getHours()
+
+  const greeting =
+    currentHour < 12
+      ? 'Good morning'
+      : currentHour < 18
+        ? 'Good afternoon'
+        : 'Good evening'
+
   const [active, setActive] = useState('dashboard')
   const [skills, setSkills] = useState(() => {
     const saved = localStorage.getItem('skillbiz_skills')
@@ -19,6 +32,7 @@ function App() {
 
   const [showWorkForm, setShowWorkForm] = useState(false)
   const [editingWork, setEditingWork] = useState(null)
+  const [workFormMessage, setWorkFormMessage] = useState('')
   const [workRecords, setWorkRecords] = useState(() => {
     const saved = localStorage.getItem('skillbiz_work_records')
     return saved ? JSON.parse(saved) : []
@@ -36,6 +50,10 @@ function App() {
       JSON.stringify(workRecords)
     )
   }, [workRecords])
+
+  useEffect(() => {
+    localStorage.setItem('skillbiz_user_name', userName)
+  }, [userName])
 
   useEffect(() => {
     localStorage.setItem(
@@ -57,7 +75,33 @@ function App() {
 
         <header className="topbar">
           <span className="eyebrow">SKILLBIZ AI</span>
-          <h1>Good evening, Alex.</h1>
+          <h1>{greeting}, {userName}.</h1>
+          <div className="name-editor">
+            {!editingName ? (
+              <button
+                type="button"
+                onClick={() => setEditingName(true)}
+              >
+                Change name
+              </button>
+            ) : (
+              <>
+                <input
+                  value={userName}
+                  onChange={(e) => setUserName(e.target.value)}
+                  aria-label="Your name"
+                  placeholder="Enter your name"
+                  autoFocus
+                />
+                <button
+                  type="button"
+                  onClick={() => setEditingName(false)}
+                >
+                  Done
+                </button>
+              </>
+            )}
+          </div>
           <p className="subtitle">
             Here's a quick look at your business performance.
           </p>
@@ -156,6 +200,7 @@ function App() {
 
               {showWorkForm && (
                 <div className="work-form">
+                  <label>Service or job</label>
                   <input
                     type="text"
                     placeholder="Service or job title"
@@ -174,15 +219,18 @@ function App() {
                     }
                   />
 
+                  <label>Amount</label>
+                  <label>Amount earned</label>
                   <input
                     type="number"
-                    placeholder="Amount (₦)"
+                    placeholder="e.g. 15000"
                     value={newWork.amount}
                     onChange={(e) =>
                       setNewWork({ ...newWork, amount: e.target.value })
                     }
                   />
 
+                  <label>Status</label>
                   <select
                     value={newWork.status}
                     onChange={(e) =>
@@ -197,7 +245,12 @@ function App() {
                   <button
                     className="add-work-btn"
                     onClick={() => {
-                      if (!newWork.service || !newWork.customer || !newWork.amount) return
+                      if (!newWork.service || !newWork.customer || !newWork.amount) {
+          setWorkFormMessage('Please fill in the service, customer, and amount.')
+          return
+        }
+
+        setWorkFormMessage('')
 
                       setWorkRecords([
                         ...workRecords,
@@ -223,33 +276,30 @@ function App() {
               )}
 
               <div className="work-list">
-                {workRecords.map((record, index) => (
-                  <div className="work-item" key={index}>
-                    <div>
-                      <strong>{record.service}</strong>
-                      <small>{record.customer} · {record.date}</small>
+                {workRecords.length === 0 ? (
+                  <div className="empty-work-state">
+                    <strong>No work records yet</strong>
+                    <p>Add your first completed job to start tracking your earnings.</p>
+                    <button
+                      className="empty-state-btn"
+                      onClick={() => setShowWorkForm(true)}
+                    >
+                      + Add your first job
+                    </button>
+                  </div>
+                ) : (
+                  workRecords.map((record, index) => (
+                    <div className="work-item" key={index}>
+                      <div>
+                        <strong>{record.service}</strong>
+                        <small>{record.customer} · {record.date}</small>
+                      </div>
+                      <strong>₦{Number(record.amount).toLocaleString()}</strong>
+                      <span>{record.status}</span>
                     </div>
-                    <strong>₦{Number(record.amount).toLocaleString()}</strong>
-                    <span>{record.status}</span>
-                  </div>
-                ))}
-                <div className="work-item">
-                  <div>
-                    <strong>Haircut & Styling</strong>
-                    <small>David O. · Today</small>
-                  </div>
-                  <strong>₦8,000</strong>
-                  <span>Completed</span>
-                </div>
+                  ))
+                )}
 
-                <div className="work-item">
-                  <div>
-                    <strong>Home Electrical Repair</strong>
-                    <small>Mariam K. · Yesterday</small>
-                  </div>
-                  <strong>₦15,500</strong>
-                  <span>Completed</span>
-                </div>
               </div>
             </section>
           </>
@@ -349,8 +399,20 @@ function App() {
               )}
 
               <div className="work-list">
-                {skills.map((skill, index) => (
-                  <div className="work-item" key={index}>
+                {skills.length === 0 ? (
+                  <div className="empty-work-state">
+                    <strong>No skills added yet</strong>
+                    <p>Add your first skill to start building your profile.</p>
+                    <button
+                      className="empty-state-btn"
+                      onClick={() => setShowSkillForm(true)}
+                    >
+                      + Add your first skill
+                    </button>
+                  </div>
+                ) : (
+                  skills.map((skill, index) => (
+                    <div className="work-item" key={index}>
                     <div>
                       <strong>{skill.name}</strong>
                       <small>{skill.category}</small>
@@ -386,7 +448,8 @@ function App() {
                       </button>
                     </div>
                   </div>
-                ))}
+                  ))
+                )}
               </div>
             </section>
           </section>
@@ -402,56 +465,89 @@ function App() {
 
             <section className="stats">
               <div className="card">
-                <small>Monthly Revenue</small>
-                <strong>₦284,500</strong>
-                <span>↑ 18.4% this month</span>
+                <small>Total Earnings</small>
+                <strong>
+                  ₦{workRecords
+                    .filter(
+                      (work) =>
+                        String(work.status).toLowerCase() === 'completed'
+                    )
+                    .reduce(
+                      (total, work) =>
+                        total + Number(String(work.amount || 0).replace(/,/g, '')),
+                      0
+                    )
+                    .toLocaleString()}
+                </strong>
+                <span>From completed jobs</span>
               </div>
 
               <div className="card">
-                <small>Customers</small>
-                <strong>38</strong>
-                <span>Active customers</span>
+                <small>Jobs Completed</small>
+                <strong>
+                  {workRecords.filter(
+                    (work) =>
+                      String(work.status).toLowerCase() === 'completed'
+                  ).length}
+                </strong>
+                <span>Completed work</span>
               </div>
 
               <div className="card">
-                <small>Services</small>
-                <strong>6</strong>
-                <span>Available services</span>
+                <small>Skills</small>
+                <strong>{skills.length}</strong>
+                <span>Skills listed</span>
               </div>
 
               <div className="card">
-                <small>Rating</small>
-                <strong>4.9/5</strong>
-                <span>Customer satisfaction</span>
+                <small>Customer Reviews</small>
+                <strong>—</strong>
+                <span>Reviews coming soon</span>
               </div>
             </section>
 
             <section className="dashboard-grid">
               <article className="panel">
                 <span className="section-label">YOUR BUSINESS</span>
-                <h2>Alex's Professional Services</h2>
-                <p>Professional Barber · Lagos</p>
+                <h2>{userName}'s Skills</h2>
+                <p>
+                  {skills.length === 0
+                    ? 'Add your first skill to start building your business profile.'
+                    : `${skills.length} skill${skills.length === 1 ? '' : 's'} currently listed.`}
+                </p>
 
                 <div className="tags">
-                  <span>Haircut</span>
-                  <span>Beard Grooming</span>
-                  <span>Styling</span>
+                  {skills.length === 0 ? (
+                    <span>No skills added yet</span>
+                  ) : (
+                    skills.slice(0, 5).map((skill, index) => (
+                      <span key={index}>{skill.name}</span>
+                    ))
+                  )}
                 </div>
               </article>
 
               <article className="panel">
-                <span className="section-label">AI BUSINESS INSIGHT</span>
-                <h2>Strong performance</h2>
+                <span className="section-label">BUSINESS INSIGHT</span>
+                <h2>
+                  {workRecords.length === 0
+                    ? 'Start building your records'
+                    : 'Keep building your business'}
+                </h2>
                 <p>
-                  Your customer rating and completed jobs are
-                  performing above your current monthly average.
+                  {workRecords.length === 0
+                    ? 'Add your first work record to start tracking earnings and completed jobs.'
+                    : `You currently have ${workRecords.length} work record${workRecords.length === 1 ? '' : 's'} and ${skills.length} skill${skills.length === 1 ? '' : 's'} listed.`}
                 </p>
 
                 <div className="recommendation">
-                  <strong>💡 Recommendation</strong>
+                  <strong>💡 Next step</strong>
                   <p>
-                    Consider adding a premium service package
-                    to increase your average job value.
+                    {skills.length === 0
+                      ? 'Add your skills so customers can understand what you offer.'
+                      : workRecords.length === 0
+                        ? 'Add a work record whenever you complete a job.'
+                        : 'Keep your work records updated so your business dashboard stays accurate.'}
                   </p>
                 </div>
               </article>
@@ -480,16 +576,18 @@ function App() {
 
               {showWorkForm && (
                 <div className="work-form">
+                  <label>Service or job</label>
                   <input
-                    placeholder="Service or job title"
+                    placeholder="e.g. Haircut, Logo design, Plumbing"
                     value={newWork.service}
                     onChange={(e) =>
                       setNewWork({...newWork, service: e.target.value})
                     }
                   />
 
+                  <label>Customer name</label>
                   <input
-                    placeholder="Customer name"
+                    placeholder="e.g. Daniel"
                     value={newWork.customer}
                     onChange={(e) =>
                       setNewWork({...newWork, customer: e.target.value})
@@ -505,6 +603,7 @@ function App() {
                     }
                   />
 
+                  <label>Status</label>
                   <select
                     value={newWork.status}
                     onChange={(e) =>
@@ -515,6 +614,10 @@ function App() {
                     <option>Pending</option>
                     <option>Cancelled</option>
                   </select>
+
+                  {workFormMessage && (
+                    <p className="form-message">{workFormMessage}</p>
+                  )}
 
                   <button
                     className="add-work-btn"
@@ -547,13 +650,25 @@ function App() {
                       setShowWorkForm(false)
                     }}
                   >
-                    Save Work Record
+                    {editingWork !== null ? 'Update Work Record' : 'Save Work Record'}
                   </button>
                 </div>
               )}
               <div className="work-list">
-                {workRecords.map((record, index) => (
-                  <div className="work-item" key={index}>
+                {workRecords.length === 0 ? (
+                  <div className="empty-work-state">
+                    <strong>No work records yet</strong>
+                    <p>Add a job to keep track of your work and earnings.</p>
+                    <button
+                      className="empty-state-btn"
+                      onClick={() => setShowWorkForm(true)}
+                    >
+                      + Add your first job
+                    </button>
+                  </div>
+                ) : (
+                  workRecords.map((record, index) => (
+                    <div className="work-item" key={index}>
                     <strong>{record.service}</strong>
                     <small>{record.customer} · {record.date}</small>
                     <span>₦{Number(record.amount).toLocaleString()}</span>
@@ -585,7 +700,8 @@ function App() {
                       Delete
                     </button>
                   </div>
-                ))}
+                  ))
+                )}
               </div>
             </section>
           </section>
