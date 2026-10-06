@@ -3,6 +3,19 @@ import './App.css'
 
 function App() {
   const [active, setActive] = useState('dashboard')
+  const [skills, setSkills] = useState(() => {
+    const saved = localStorage.getItem('skillbiz_skills')
+    return saved ? JSON.parse(saved) : []
+  })
+
+  const [showSkillForm, setShowSkillForm] = useState(false)
+
+  const [newSkill, setNewSkill] = useState({
+    name: '',
+    category: '',
+    level: 'Beginner',
+  })
+
   const [showWorkForm, setShowWorkForm] = useState(false)
   const [workRecords, setWorkRecords] = useState(() => {
     const saved = localStorage.getItem('skillbiz_work_records')
@@ -21,6 +34,13 @@ function App() {
       JSON.stringify(workRecords)
     )
   }, [workRecords])
+
+  useEffect(() => {
+    localStorage.setItem(
+      'skillbiz_skills',
+      JSON.stringify(skills)
+    )
+  }, [skills])
 
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: '⌂' },
@@ -224,55 +244,99 @@ function App() {
         {active === 'skills' && (
           <section className="skills-page">
             <div className="page-heading">
-              <span className="section-label">SKILL PROFILE</span>
+              <span className="section-label">MY SKILLS</span>
               <h2>My Skills</h2>
               <p>Build trust by showing clients what you can do.</p>
             </div>
 
-            <div className="skills-grid">
-              <article className="panel skill-profile">
-                <div className="profile-avatar">AO</div>
-                <h2>Alex Okafor</h2>
-                <p>Professional Barber · Lagos</p>
-                <strong className="big-score">87/100</strong>
-                <span>Skill Score</span>
-              </article>
+            <section className="panel">
+              <div className="work-header">
+                <h2>Your Skills</h2>
+                <button
+                  className="add-work-btn"
+                  onClick={() => setShowSkillForm(!showSkillForm)}
+                >
+                  {showSkillForm ? 'Close' : '+ Add Skill'}
+                </button>
+              </div>
 
-              <article className="panel">
-                <span className="section-label">VERIFIED SKILLS</span>
-                <h2>Your expertise</h2>
+              {showSkillForm && (
+                <div className="work-form">
+                  <input
+                    placeholder="Skill name"
+                    value={newSkill.name}
+                    onChange={(e) =>
+                      setNewSkill({...newSkill, name: e.target.value})
+                    }
+                  />
 
-                <div className="skill-row">
-                  <div>
-                    <strong>Haircut & Styling</strong>
-                    <small>Expert</small>
-                  </div>
-                  <div className="skill-bar">
-                    <i style={{width: '94%'}}></i>
-                  </div>
+                  <select
+                    value={newSkill.category}
+                    onChange={(e) =>
+                      setNewSkill({...newSkill, category: e.target.value})
+                    }
+                  >
+                    <option value="">Select category</option>
+                    <option>Technology</option>
+                    <option>Design & Creative</option>
+                    <option>Beauty & Personal Care</option>
+                    <option>Construction & Repairs</option>
+                    <option>Fashion & Tailoring</option>
+                    <option>Food & Catering</option>
+                    <option>Photography & Video</option>
+                    <option>Business & Finance</option>
+                    <option>Education & Tutoring</option>
+                    <option>Marketing & Social Media</option>
+                    <option>Transportation</option>
+                    <option>Cleaning & Home Services</option>
+                    <option>Other</option>
+                  </select>
+
+                  <select
+                    value={newSkill.level}
+                    onChange={(e) =>
+                      setNewSkill({...newSkill, level: e.target.value})
+                    }
+                  >
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                    <option>Expert</option>
+                  </select>
+
+                  <button
+                    className="add-work-btn"
+                    onClick={() => {
+                      if (!newSkill.name || !newSkill.category) return
+
+                      setSkills([...skills, newSkill])
+
+                      setNewSkill({
+                        name: '',
+                        category: '',
+                        level: 'Beginner'
+                      })
+
+                      setShowSkillForm(false)
+                    }}
+                  >
+                    Save Skill
+                  </button>
                 </div>
+              )}
 
-                <div className="skill-row">
-                  <div>
-                    <strong>Beard Grooming</strong>
-                    <small>Advanced</small>
+              <div className="work-list">
+                {skills.map((skill, index) => (
+                  <div className="work-item" key={index}>
+                    <div>
+                      <strong>{skill.name}</strong>
+                      <small>{skill.category}</small>
+                    </div>
+                    <span>{skill.level}</span>
                   </div>
-                  <div className="skill-bar">
-                    <i style={{width: '88%'}}></i>
-                  </div>
-                </div>
-
-                <div className="skill-row">
-                  <div>
-                    <strong>Hair Styling</strong>
-                    <small>Advanced</small>
-                  </div>
-                  <div className="skill-bar">
-                    <i style={{width: '82%'}}></i>
-                  </div>
-                </div>
-              </article>
-            </div>
+                ))}
+              </div>
+            </section>
           </section>
         )}
 
