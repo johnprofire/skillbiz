@@ -9,6 +9,7 @@ function App() {
   })
 
   const [showSkillForm, setShowSkillForm] = useState(false)
+  const [editingSkill, setEditingSkill] = useState(null)
 
   const [newSkill, setNewSkill] = useState({
     name: '',
@@ -309,7 +310,15 @@ function App() {
                     onClick={() => {
                       if (!newSkill.name || !newSkill.category) return
 
-                      setSkills([...skills, newSkill])
+                      if (editingSkill !== null) {
+                        setSkills(
+                          skills.map((skill, index) =>
+                            index === editingSkill ? newSkill : skill
+                          )
+                        )
+                      } else {
+                        setSkills([...skills, newSkill])
+                      }
 
                       setNewSkill({
                         name: '',
@@ -317,10 +326,11 @@ function App() {
                         level: 'Beginner'
                       })
 
+                      setEditingSkill(null)
                       setShowSkillForm(false)
                     }}
                   >
-                    Save Skill
+                    {editingSkill !== null ? 'Update Skill' : 'Save Skill'}
                   </button>
                 </div>
               )}
@@ -332,7 +342,36 @@ function App() {
                       <strong>{skill.name}</strong>
                       <small>{skill.category}</small>
                     </div>
+
                     <span>{skill.level}</span>
+
+                    <div className="work-actions">
+                      <button
+                        onClick={() => {
+                          setNewSkill(skill)
+                          setEditingSkill(index)
+                          setShowSkillForm(true)
+                        }}
+                      >
+                        Edit
+                      </button>
+
+                      <button
+                        onClick={() => {
+                          if (
+                            window.confirm(
+                              'Are you sure you want to delete this skill?'
+                            )
+                          ) {
+                            setSkills(
+                              skills.filter((_, skillIndex) => skillIndex !== index)
+                            )
+                          }
+                        }}
+                      >
+                        Delete
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>
