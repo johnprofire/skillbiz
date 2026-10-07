@@ -4,7 +4,7 @@ import { useAuth } from './lib/AuthContext.jsx'
 import './App.css'
 
 function App() {
-  const { user, loading, signOut } = useAuth()
+  const { user, loading } = useAuth()
 
   if (loading) {
     return (
@@ -17,6 +17,13 @@ function App() {
   if (!user) {
     return <Auth />
   }
+
+  return <Dashboard user={user} />
+}
+
+function Dashboard({ user }) {
+  const { signOut } = useAuth()
+
   const [userName, setUserName] = useState(() => {
     const savedName = localStorage.getItem('skillbiz_user_name')
     return savedName && savedName.trim() ? savedName : 'Alex'
@@ -84,6 +91,8 @@ function App() {
       JSON.stringify(skills)
     )
   }, [skills])
+
+  const [compactSidebar, setCompactSidebar] = useState(false)
 
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: '⌂' },
