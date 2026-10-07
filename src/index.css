@@ -1,13 +1,13 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
+  --text: #b8b8bd;
+  --text-h: #f5f5f5;
+  --bg: #151515;
+  --border: #3a3a3f;
+  --code-bg: #222226;
+  --accent: #8b1e2d;
+  --accent-bg: rgba(139, 30, 45, 0.18);
+  --accent-border: rgba(180, 180, 185, 0.45);
+  --social-bg: rgba(80, 80, 85, 0.25);
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
@@ -48,6 +48,99 @@
   #social .button-icon {
     filter: invert(1) brightness(2);
   }
+}
+
+
+/* SkillBiz UI colors */
+
+:root {
+  --ui-card: #ffffff;
+  --ui-card-text: #222222;
+  --ui-muted: #777777;
+  --ui-input: #ffffff;
+  --ui-input-text: #222222;
+  --ui-soft: #f5f5f2;
+  --ui-soft-border: #d9d9d4;
+  --ui-button: #171717;
+  --ui-button-text: #ffffff;
+  --ui-success: #3f7651;
+}
+
+[data-theme="dark-red"] {
+  --ui-card: #202022;
+  --ui-card-text: #f5f5f5;
+  --ui-muted: #b8b8bd;
+  --ui-input: #29292d;
+  --ui-input-text: #f5f5f5;
+  --ui-soft: #252527;
+  --ui-soft-border: #44444a;
+  --ui-button: #8b1e2d;
+  --ui-button-text: #ffffff;
+  --ui-success: #7fc79a;
+}
+
+[data-theme="dark"] {
+  --ui-card: #18181b;
+  --ui-card-text: #f5f5f5;
+  --ui-muted: #a7a7ad;
+  --ui-input: #202023;
+  --ui-input-text: #f5f5f5;
+  --ui-soft: #202023;
+  --ui-soft-border: #343438;
+  --ui-button: #e5e7eb;
+  --ui-button-text: #111111;
+  --ui-success: #86efac;
+}
+
+[data-theme="blue"] {
+  --ui-card: #ffffff;
+  --ui-card-text: #102a43;
+  --ui-muted: #526071;
+  --ui-input: #ffffff;
+  --ui-input-text: #102a43;
+  --ui-soft: #f0f4f8;
+  --ui-soft-border: #d9e2ec;
+  --ui-button: #1769aa;
+  --ui-button-text: #ffffff;
+  --ui-success: #2f855a;
+}
+
+/* SkillBiz themes */
+
+[data-theme="dark-red"] {
+  --text: #b8b8bd;
+  --text-h: #f5f5f5;
+  --bg: #151515;
+  --border: #3a3a3f;
+  --code-bg: #222226;
+  --accent: #8b1e2d;
+  --accent-bg: rgba(139, 30, 45, 0.18);
+  --accent-border: rgba(180, 180, 185, 0.45);
+  --social-bg: rgba(80, 80, 85, 0.25);
+}
+
+[data-theme="dark"] {
+  --text: #a7a7ad;
+  --text-h: #f5f5f5;
+  --bg: #0d0d0f;
+  --border: #29292e;
+  --code-bg: #18181b;
+  --accent: #e5e7eb;
+  --accent-bg: rgba(229, 231, 235, 0.1);
+  --accent-border: rgba(229, 231, 235, 0.35);
+  --social-bg: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="blue"] {
+  --text: #526071;
+  --text-h: #102a43;
+  --bg: #ffffff;
+  --border: #d9e2ec;
+  --code-bg: #f0f4f8;
+  --accent: #1769aa;
+  --accent-bg: rgba(23, 105, 170, 0.1);
+  --accent-border: rgba(23, 105, 170, 0.35);
+  --social-bg: rgba(240, 244, 248, 0.7);
 }
 
 body {

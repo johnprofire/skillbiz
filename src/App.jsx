@@ -3,9 +3,19 @@ import './App.css'
 
 function App() {
   const [userName, setUserName] = useState(() => {
-    return localStorage.getItem('skillbiz_user_name') || 'Alex'
+    const savedName = localStorage.getItem('skillbiz_user_name')
+    return savedName && savedName.trim() ? savedName : 'Alex'
   })
   const [editingName, setEditingName] = useState(false)
+
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('skillbiz_theme') || 'dark-red'
+  })
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+    localStorage.setItem('skillbiz_theme', theme)
+  }, [theme])
+
   const currentHour = new Date().getHours()
 
   const greeting =
@@ -75,36 +85,54 @@ function App() {
 
         <header className="topbar">
           <span className="eyebrow">SKILLBIZ AI</span>
-          <h1>{greeting}, {userName}.</h1>
-          <div className="name-editor">
-            {!editingName ? (
+
+          <div className="welcome-row">
+            <h1>{greeting}, {userName}.</h1>
+
+            {!editingName && (
               <button
+                className="change-name-btn"
                 type="button"
                 onClick={() => setEditingName(true)}
               >
-                Change name
+                Edit name
               </button>
-            ) : (
-              <>
-                <input
-                  value={userName}
-                  onChange={(e) => setUserName(e.target.value)}
-                  aria-label="Your name"
-                  placeholder="Enter your name"
-                  autoFocus
-                />
-                <button
-                  type="button"
-                  onClick={() => setEditingName(false)}
-                >
-                  Done
-                </button>
-              </>
             )}
           </div>
+
+          {editingName && (
+            <div className="name-editor">
+              <input
+                value={userName}
+                onChange={(e) => setUserName(e.target.value)}
+                aria-label="Your name"
+                placeholder="Enter your name"
+                autoFocus
+              />
+              <button
+                type="button"
+                onClick={() => setEditingName(false)}
+              >
+                Done
+              </button>
+            </div>
+          )}
           <p className="subtitle">
             Here's a quick look at your business performance.
           </p>
+
+          <div className="theme-switcher">
+            <span>Theme</span>
+            <select
+              value={theme}
+              onChange={(e) => setTheme(e.target.value)}
+              aria-label="Choose theme"
+            >
+              <option value="dark-red">Dark Red + Silver</option>
+              <option value="dark">Dark Mode</option>
+              <option value="blue">Blue + White</option>
+            </select>
+          </div>
         </header>
 
         <nav className="demo-nav">
