@@ -1,15 +1,28 @@
 import { useEffect, useState } from 'react'
+import Auth from './Auth.jsx'
+import { useAuth } from './lib/AuthContext.jsx'
 import './App.css'
 
 function App() {
+  const { user, loading, signOut } = useAuth()
+
+  if (loading) {
+    return (
+      <div className="auth-loading">
+        Loading SkillBiz...
+      </div>
+    )
+  }
+
+  if (!user) {
+    return <Auth />
+  }
   const [userName, setUserName] = useState(() => {
     const savedName = localStorage.getItem('skillbiz_user_name')
     return savedName && savedName.trim() ? savedName : 'Alex'
   })
-  const [editingName, setEditingName] = useState(false)
-
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('skillbiz_theme') || 'dark-red'
+    return localStorage.getItem('skillbiz_theme') || 'blue'
   })
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -74,13 +87,62 @@ function App() {
 
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: '⌂' },
-    { id: 'skills', label: 'My Skills', icon: '✦' },
-    { id: 'work', label: 'Work Records', icon: '✓' },
-    { id: 'business', label: 'Business', icon: '▣' },
+    { id: 'skills', label: 'My Skills', icon: '◆' },
+    { id: 'work', label: 'Work Records', icon: '▤' },
+    { id: 'business', label: 'Business', icon: '▦' },
   ]
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${compactSidebar ? 'sidebar-compact' : ''}`}>
+      <aside className="sidebar">
+        <div className="sidebar-brand">
+          <div className="sidebar-logo">S</div>
+          <div>
+            <strong>SkillBiz</strong>
+            <span>AI WORKSPACE</span>
+          </div>
+        </div>
+
+        <nav className="sidebar-nav" aria-label="Main navigation">
+          <div className="sidebar-label">WORKSPACE</div>
+
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              className={active === item.id ? 'active' : ''}
+              onClick={() => setActive(item.id)}
+              type="button"
+            >
+              <span className="sidebar-icon">{item.icon}</span>
+              <span>{item.label}</span>
+            </button>
+          ))}
+        </nav>
+
+        <div className="sidebar-bottom">
+          <div className="sidebar-label">ACCOUNT</div>
+
+          <button
+            className={active === 'settings' ? 'active' : ''}
+            onClick={() => setActive('settings')}
+            type="button"
+          >
+            <span className="sidebar-icon">⚙</span>
+            <span>Settings</span>
+          </button>
+
+          <div className="sidebar-user">
+            <div className="sidebar-avatar">
+              {(userName || 'A').charAt(0).toUpperCase()}
+            </div>
+            <div>
+              <strong>{userName}</strong>
+              <span>SkillBiz member</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
       <main className="main-content">
 
         <header className="topbar">
@@ -89,67 +151,50 @@ function App() {
           <div className="welcome-row">
             <h1>{greeting}, {userName}.</h1>
 
-            {!editingName && (
-              <button
-                className="change-name-btn"
-                type="button"
-                onClick={() => setEditingName(true)}
-              >
-                Edit name
-              </button>
-            )}
           </div>
 
-          {editingName && (
-            <div className="name-editor">
-              <input
-                value={userName}
-                onChange={(e) => setUserName(e.target.value)}
-                aria-label="Your name"
-                placeholder="Enter your name"
-                autoFocus
-              />
-              <button
-                type="button"
-                onClick={() => setEditingName(false)}
-              >
-                Done
-              </button>
-            </div>
-          )}
           <p className="subtitle">
             Here's a quick look at your business performance.
           </p>
 
-          <div className="theme-switcher">
-            <span>Theme</span>
-            <select
-              value={theme}
-              onChange={(e) => setTheme(e.target.value)}
-              aria-label="Choose theme"
-            >
-              <option value="dark-red">Dark Red + Silver</option>
-              <option value="dark">Dark Mode</option>
-              <option value="blue">Blue + White</option>
-            </select>
-          </div>
         </header>
 
-        <nav className="demo-nav">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              className={active === item.id ? 'active' : ''}
-              onClick={() => setActive(item.id)}
-            >
-              {item.icon} {item.label}
-            </button>
-          ))}
-        </nav>
 
         {active === 'dashboard' && (
           <>
-            <section className="stats">
+            <section className="quick-actions">
+        <button
+          type="button"
+          onClick={() => setActive('skills')}
+        >
+          <span>◆</span>
+          <strong>Manage Skills</strong>
+          <small>Add or update your services</small>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            setActive('work')
+            setShowWorkForm(true)
+          }}
+        >
+          <span>＋</span>
+          <strong>Add Work Record</strong>
+          <small>Track a completed job</small>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActive('business')}
+        >
+          <span>▦</span>
+          <strong>Business Center</strong>
+          <small>View your business activity</small>
+        </button>
+      </section>
+
+      <section className="stats">
               <div className="card">
                 <small>Total Earnings</small>
                 <strong>
@@ -169,55 +214,191 @@ function App() {
               </div>
 
               <div className="card">
-                <small>Jobs Completed</small>
-                <strong>{workRecords.filter((work) => work.status === 'Completed').length}</strong>
-                <span>Completed jobs</span>
-              </div>
-              <div className="card">
-                <small>Skill Score</small>
-                <strong>{Math.min(skills.length * 10, 100)}/100</strong>
-                <span>{skills.length} skill{skills.length === 1 ? '' : 's'} listed</span>
+                <small>Active Jobs</small>
+                <strong>
+                  {workRecords.filter(
+                    (work) =>
+                      String(work.status).toLowerCase() === 'pending'
+                  ).length}
+                </strong>
+                <span>Jobs currently pending</span>
               </div>
 
               <div className="card">
-                <small>Customer Rating</small>
-                <strong>—</strong>
-                <span>Reviews coming soon</span>
+                <small>Jobs Completed</small>
+                <strong>
+                  {workRecords.filter(
+                    (work) =>
+                      String(work.status).toLowerCase() === 'completed'
+                  ).length}
+                </strong>
+                <span>Successfully completed</span>
+              </div>
+
+              <div className="card">
+                <small>Skills Listed</small>
+                <strong>{skills.length}</strong>
+                <span>
+                  {skills.length === 1 ? 'Skill on profile' : 'Skills on profile'}
+                </span>
               </div>
             </section>
 
-            <section className="dashboard-grid">
+            <section className="earnings-overview panel">
+        <div className="earnings-header">
+          <div>
+            <span className="section-label">EARNINGS OVERVIEW</span>
+            <h2>Business earnings</h2>
+            <p>Based on completed work records.</p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setActive('work')}
+          >
+            View records
+          </button>
+        </div>
+
+        <div className="earnings-main">
+          <strong>
+            ₦{workRecords
+              .filter(
+                (work) =>
+                  String(work.status).toLowerCase() === 'completed'
+              )
+              .reduce(
+                (total, work) =>
+                  total +
+                  Number(String(work.amount || 0).replace(/,/g, '')),
+                0
+              )
+              .toLocaleString()}
+          </strong>
+
+          <span>
+            {workRecords.filter(
+              (work) =>
+                String(work.status).toLowerCase() === 'completed'
+            ).length}{' '}
+            completed{' '}
+            {workRecords.filter(
+              (work) =>
+                String(work.status).toLowerCase() === 'completed'
+            ).length === 1
+              ? 'job'
+              : 'jobs'}
+          </span>
+        </div>
+      </section>
+
+      <section className="activity-panel panel">
+        <div className="activity-header">
+          <div>
+            <span className="section-label">RECENT ACTIVITY</span>
+            <h2>Latest work</h2>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setActive('work')}
+          >
+            View all
+          </button>
+        </div>
+
+        <div className="activity-list">
+          {workRecords.length === 0 ? (
+            <div className="activity-empty">
+              <strong>No activity yet</strong>
+              <span>Your latest work records will appear here.</span>
+            </div>
+          ) : (
+            workRecords
+              .slice(-5)
+              .reverse()
+              .map((record, index) => (
+                <div className="activity-item" key={index}>
+                  <div className="activity-icon">₦</div>
+
+                  <div className="activity-info">
+                    <strong>{record.service}</strong>
+                    <span>
+                      {record.customer} · {record.date}
+                    </span>
+                  </div>
+
+                  <div className="activity-value">
+                    ₦{Number(record.amount || 0).toLocaleString()}
+                  </div>
+                </div>
+              ))
+          )}
+        </div>
+      </section>
+
+      <section className="dashboard-grid">
               <article className="panel">
                 <span className="section-label">✦ AI INSIGHT</span>
-                <h2>Your business is growing.</h2>
+
+                <h2>
+                  {workRecords.length === 0
+                    ? 'Start building your business.'
+                    : workRecords.filter(
+                        (work) =>
+                          String(work.status).toLowerCase() === 'completed'
+                      ).length > 0
+                      ? 'Your business is active.'
+                      : 'Your next job is an opportunity.'}
+                </h2>
+
                 <p>
-                  Completed jobs increased by 20% this month.
-                  Weekends are your strongest earning period.
+                  {workRecords.length === 0 ? (
+                    'Add your first work record to start tracking jobs, earnings, and business activity.'
+                  ) : (
+                    <>
+                      You currently have {workRecords.length} work record
+                      {workRecords.length === 1 ? '' : 's'} in your SkillBiz workspace.
+                    </>
+                  )}
                 </p>
 
                 <div className="recommendation">
                   <strong>💡 AI Recommendation</strong>
                   <p>
-                    Add one extra appointment slot on Saturday
-                    to serve more customers.
+                    {skills.length === 0
+                      ? 'Add your skills to make your profile more useful to potential customers.'
+                      : workRecords.length === 0
+                        ? 'Record your completed jobs so SkillBiz can help you understand your earnings.'
+                        : 'Keep your work records updated to build a clearer picture of your business performance.'}
                   </p>
                 </div>
               </article>
 
               <article className="panel">
-                <span className="section-label">✓ VERIFIED PROFILE</span>
-                <h2>Alex Okafor</h2>
-                <p>Professional Barber · Lagos</p>
+                <span className="section-label">◉ PROFILE OVERVIEW</span>
+                <h2>{userName}</h2>
+                <p>{user?.email || 'SkillBiz member'}</p>
 
                 <div className="score">
-                  <strong>87%</strong>
-                  <div className="progress"><div></div></div>
+                  <strong>{Math.min(skills.length * 10, 100)}%</strong>
+                  <div className="progress">
+                    <div
+                      style={{
+                        width: Math.min(skills.length * 10, 100) + '%'
+                      }}
+                    ></div>
+                  </div>
                 </div>
 
                 <div className="tags">
-                  <span>Haircut</span>
-                  <span>Beard Grooming</span>
-                  <span>Styling</span>
+                  {skills.length > 0 ? (
+                    skills.slice(0, 3).map((skill, index) => (
+                      <span key={index}>{skill.name}</span>
+                    ))
+                  ) : (
+                    <span>Add skills to complete your profile</span>
+                  )}
                 </div>
               </article>
             </section>
@@ -238,6 +419,7 @@ function App() {
                     }
                   />
 
+                  <label>Customer name</label>
                   <input
                     type="text"
                     placeholder="Customer name"
@@ -247,7 +429,6 @@ function App() {
                     }
                   />
 
-                  <label>Amount</label>
                   <label>Amount earned</label>
                   <input
                     type="number"
@@ -483,6 +664,107 @@ function App() {
           </section>
         )}
 
+        {active === 'settings' && (
+          <section className="page-section settings-page">
+            <div className="section-heading">
+              <div>
+                <span className="eyebrow">ACCOUNT</span>
+                <h2>Settings</h2>
+                <p>Manage your SkillBiz workspace and preferences.</p>
+              </div>
+            </div>
+
+            <div className="settings-grid">
+              <div className="settings-card">
+                <div className="settings-card-heading">
+                  <div className="settings-card-icon">🎨</div>
+                  <div>
+                    <h3>Appearance</h3>
+                    <p>Choose how SkillBiz looks.</p>
+                  </div>
+                </div>
+
+                <label className="settings-field">
+                  <span>Theme</span>
+                  <select
+                    value={theme}
+                    onChange={(e) => setTheme(e.target.value)}
+                    aria-label="Choose theme"
+                  >
+                    <option value="blue">Blue + White</option>
+                    <option value="dark">Dark Mode</option>
+                    <option value="dark-red">Dark Red + Silver</option>
+                  </select>
+                </label>
+              </div>
+
+              <div className="settings-card">
+                <div className="settings-card-heading">
+                  <div className="settings-card-icon">🔔</div>
+                  <div>
+                    <h3>Notifications</h3>
+                    <p>Control workspace notifications.</p>
+                  </div>
+                </div>
+
+                <div className="settings-option">
+                  <div>
+                    <strong>Workspace updates</strong>
+                    <span>Receive updates about your SkillBiz activity.</span>
+                  </div>
+                  <input type="checkbox" defaultChecked />
+                </div>
+
+                <div className="settings-option">
+                  <div>
+                    <strong>New opportunities</strong>
+                    <span>Get notified when relevant opportunities appear.</span>
+                  </div>
+                  <input type="checkbox" defaultChecked />
+                </div>
+              </div>
+
+              <div className="settings-card">
+                <div className="settings-card-heading">
+                  <div className="settings-card-icon">🔐</div>
+                  <div>
+                    <h3>Account</h3>
+                    <p>Information connected to this account.</p>
+                  </div>
+                </div>
+
+                <div className="account-detail">
+                  <span>Email</span>
+                  <strong>{user?.email || 'No email available'}</strong>
+                </div>
+
+                <div className="account-detail">
+                  <span>Account status</span>
+                  <strong className="account-status">Active</strong>
+                </div>
+              </div>
+
+              <div className="settings-card danger-card">
+                <div className="settings-card-heading">
+                  <div className="settings-card-icon">🚪</div>
+                  <div>
+                    <h3>Sign out</h3>
+                    <p>Sign out of this SkillBiz account.</p>
+                  </div>
+                </div>
+
+                <button
+                  className="sign-out-btn"
+                  type="button"
+                  onClick={signOut}
+                >
+                  Sign out
+                </button>
+              </div>
+            </div>
+          </section>
+        )}
+
         {active === 'business' && (
           <section className="business-page">
             <div className="page-heading">
@@ -539,9 +821,13 @@ function App() {
                 <span className="section-label">YOUR BUSINESS</span>
                 <h2>{userName}'s Skills</h2>
                 <p>
-                  {skills.length === 0
-                    ? 'Add your first skill to start building your business profile.'
-                    : `${skills.length} skill${skills.length === 1 ? '' : 's'} currently listed.`}
+                  {skills.length === 0 ? (
+                    'Add your first skill to start building your business profile.'
+                  ) : (
+                    <>
+                      {skills.length} skill{skills.length === 1 ? '' : 's'} currently listed.
+                    </>
+                  )}
                 </p>
 
                 <div className="tags">
@@ -564,9 +850,14 @@ function App() {
                 </h2>
                 <p>
                   {workRecords.length === 0
-                    ? 'Add your first work record to start tracking earnings and completed jobs.'
-                    : `You currently have ${workRecords.length} work record${workRecords.length === 1 ? '' : 's'} and ${skills.length} skill${skills.length === 1 ? '' : 's'} listed.`}
-                </p>
+                    ? 'Start building your records'
+                    : (
+                        <>
+                          You currently have {workRecords.length} work record
+                          {workRecords.length === 1 ? '' : 's'} and {skills.length} skill
+                          {skills.length === 1 ? '' : 's'} listed.
+                        </>
+                      )}                </p>
 
                 <div className="recommendation">
                   <strong>💡 Next step</strong>
@@ -590,6 +881,55 @@ function App() {
               <h2>Work Records</h2>
               <p>Track completed jobs, earnings, and customer activity.</p>
             </div>
+
+            <section className="stats work-summary">
+              <div className="card">
+                <small>Total Records</small>
+                <strong>{workRecords.length}</strong>
+                <span>All recorded jobs</span>
+              </div>
+
+              <div className="card">
+                <small>Completed</small>
+                <strong>
+                  {workRecords.filter(
+                    (work) =>
+                      String(work.status).toLowerCase() === 'completed'
+                  ).length}
+                </strong>
+                <span>Finished jobs</span>
+              </div>
+
+              <div className="card">
+                <small>Pending</small>
+                <strong>
+                  {workRecords.filter(
+                    (work) =>
+                      String(work.status).toLowerCase() === 'pending'
+                  ).length}
+                </strong>
+                <span>Awaiting completion</span>
+              </div>
+
+              <div className="card">
+                <small>Total Earnings</small>
+                <strong>
+                  ₦{workRecords
+                    .filter(
+                      (work) =>
+                        String(work.status).toLowerCase() === 'completed'
+                    )
+                    .reduce(
+                      (total, work) =>
+                        total +
+                        Number(String(work.amount || 0).replace(/,/g, '')),
+                      0
+                    )
+                    .toLocaleString()}
+                </strong>
+                <span>Completed work</span>
+              </div>
+            </section>
 
             <section className="panel work-section">
               <div className="work-header">
@@ -697,9 +1037,23 @@ function App() {
                 ) : (
                   workRecords.map((record, index) => (
                     <div className="work-item" key={index}>
-                    <strong>{record.service}</strong>
-                    <small>{record.customer} · {record.date}</small>
-                    <span>₦{Number(record.amount).toLocaleString()}</span>
+                    <div className="work-item-main">
+                      <strong>{record.service}</strong>
+                      <small>{record.customer} · {record.date}</small>
+                    </div>
+
+                    <span className="work-item-amount">
+                      ₦{Number(record.amount).toLocaleString()}
+                    </span>
+
+                    <span
+                      className={
+                        'work-status work-status-' +
+                        String(record.status || 'Completed').toLowerCase()
+                      }
+                    >
+                      {record.status || 'Completed'}
+                    </span>
 
                     <button
                       onClick={() => {
