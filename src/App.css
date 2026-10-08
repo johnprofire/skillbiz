@@ -2479,3 +2479,44 @@ button {
     margin-left: 72px;
   }
 }
+
+/* Email confirmation */
+.email-confirmation {
+  text-align: center;
+}
+
+.confirmation-icon {
+  width: 64px;
+  height: 64px;
+  margin: 10px auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e8f7f0;
+  color: #16835a;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.confirmation-email {
+  display: block;
+  margin: 16px 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #f5f7fa;
+  color: #171717;
+  font-size: 15px;
+  word-break: break-word;
+}
+
+.confirmation-help {
+  margin-top: 18px;
+  line-height: 1.6;
+}
+
+.confirmation-note {
+  margin-top: 18px;
+  color: #777;
+  font-size: 13px;
+}

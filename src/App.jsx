@@ -26,7 +26,13 @@ function Dashboard({ user }) {
 
   const [userName, setUserName] = useState(() => {
     const savedName = localStorage.getItem('skillbiz_user_name')
-    return savedName && savedName.trim() ? savedName : 'Alex'
+    const profileName = user?.user_metadata?.full_name
+
+    return savedName && savedName.trim()
+      ? savedName
+      : profileName && profileName.trim()
+        ? profileName
+        : user?.email?.split('@')[0] || 'Member'
   })
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('skillbiz_theme') || 'blue'
@@ -48,7 +54,12 @@ function Dashboard({ user }) {
   const [active, setActive] = useState('dashboard')
   const [skills, setSkills] = useState(() => {
     const saved = localStorage.getItem('skillbiz_skills')
-    return saved ? JSON.parse(saved) : []
+    try {
+      return saved ? JSON.parse(saved) : []
+    } catch {
+      localStorage.removeItem('skillbiz_skills')
+      return []
+    }
   })
 
   const [showSkillForm, setShowSkillForm] = useState(false)
@@ -65,7 +76,12 @@ function Dashboard({ user }) {
   const [workFormMessage, setWorkFormMessage] = useState('')
   const [workRecords, setWorkRecords] = useState(() => {
     const saved = localStorage.getItem('skillbiz_work_records')
-    return saved ? JSON.parse(saved) : []
+    try {
+      return saved ? JSON.parse(saved) : []
+    } catch {
+      localStorage.removeItem('skillbiz_work_records')
+      return []
+    }
   })
   const [newWork, setNewWork] = useState({
     service: '',

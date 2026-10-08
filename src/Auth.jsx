@@ -10,6 +10,7 @@ function Auth() {
   const [name, setName] = useState('')
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(false)
+  const [emailConfirmation, setEmailConfirmation] = useState(false)
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -17,14 +18,14 @@ function Auth() {
     setLoading(true)
 
     if (mode === 'signup') {
-      const { error } = await signUp(email, password)
+      const { data, error } = await signUp(email, password, name)
 
       if (error) {
         setMessage(error.message)
+      } else if (data?.user && !data?.session) {
+        setEmailConfirmation(true)
       } else {
-        setMessage(
-          'Account created. Check your email if confirmation is required.'
-        )
+        setMessage('Account created successfully.')
       }
     } else {
       const { error } = await signIn(email, password)
@@ -35,6 +36,54 @@ function Auth() {
     }
 
     setLoading(false)
+  }
+
+  if (emailConfirmation) {
+    return (
+      <div className="auth-page">
+        <div className="auth-card email-confirmation">
+          <div className="auth-brand">
+            <span>SKILLBIZ</span>
+            <small>AI-powered business platform</small>
+          </div>
+
+          <div className="confirmation-icon">✓</div>
+
+          <div className="auth-heading">
+            <h1>Check your email.</h1>
+            <p>
+              A confirmation link has been sent to:
+            </p>
+
+            <strong className="confirmation-email">
+              {email}
+            </strong>
+
+            <p className="confirmation-help">
+              Open the email and click the confirmation link to activate
+              your SkillBiz account.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            className="auth-submit"
+            onClick={() => {
+              setEmailConfirmation(false)
+              setMode('signin')
+              setMessage('')
+              setPassword('')
+            }}
+          >
+            Back to Sign In
+          </button>
+
+          <p className="confirmation-note">
+            Can't find it? Check your spam or junk folder.
+          </p>
+        </div>
+      </div>
+    )
   }
 
   return (
