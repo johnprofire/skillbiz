@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import Auth from './Auth.jsx'
+import Auth, { PasswordReset } from './Auth.jsx'
 import { useAuth } from './lib/AuthContext.jsx'
 import './App.css'
 
 function App() {
-  const { user, loading } = useAuth()
+  const { user, loading, passwordRecovery } = useAuth()
 
   if (loading) {
     return (
@@ -12,6 +12,10 @@ function App() {
         Loading SkillBiz...
       </div>
     )
+  }
+
+  if (passwordRecovery) {
+    return <PasswordReset />
   }
 
   if (!user) {
