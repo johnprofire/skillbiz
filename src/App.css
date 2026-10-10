@@ -2520,3 +2520,149 @@ button {
   color: #777;
   font-size: 13px;
 }
+
+/* Professional worker profile */
+.profile-page {
+  display: grid;
+  gap: 22px;
+}
+
+.profile-summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+  flex-wrap: wrap;
+}
+
+.profile-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent, #2563eb);
+  color: #fff;
+  font-size: 28px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.profile-summary-info {
+  flex: 1;
+  min-width: 160px;
+}
+
+.profile-summary-info h3,
+.profile-form h3 {
+  margin: 0 0 8px;
+}
+
+.profile-summary-info p,
+.profile-summary-info span {
+  display: block;
+  margin: 5px 0;
+  color: var(--muted, #777);
+}
+
+.profile-progress {
+  display: grid;
+  gap: 7px;
+  min-width: 145px;
+}
+
+.profile-progress strong {
+  font-size: 24px;
+}
+
+.profile-progress span {
+  font-size: 13px;
+  color: var(--muted, #777);
+}
+
+.profile-progress-track {
+  height: 7px;
+  border-radius: 10px;
+  background: var(--border, #e5e7eb);
+  overflow: hidden;
+}
+
+.profile-progress-track div {
+  height: 100%;
+  background: var(--accent, #2563eb);
+  transition: width 180ms ease;
+}
+
+.profile-form {
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+}
+
+.profile-form label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.profile-form input,
+.profile-form textarea,
+.profile-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid var(--border, #ddd);
+  border-radius: 9px;
+  background: var(--input-bg, var(--card-bg, #fff));
+  color: inherit;
+  font: inherit;
+}
+
+.profile-form textarea {
+  resize: vertical;
+}
+
+.profile-form input:focus-visible,
+.profile-form textarea:focus-visible,
+.profile-form select:focus-visible,
+.profile-save-button:focus-visible {
+  outline: 2px solid var(--accent, #2563eb);
+  outline-offset: 2px;
+}
+
+.profile-skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.profile-skill-list span {
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: var(--border, #eef2ff);
+  font-size: 13px;
+}
+
+.profile-save-button {
+  justify-self: start;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--accent, #2563eb);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .profile-summary,
+  .profile-form {
+    padding: 17px;
+  }
+
+  .profile-progress {
+    width: 100%;
+  }
+}

@@ -114,8 +114,58 @@ function Dashboard({ user }) {
 
   const [compactSidebar, setCompactSidebar] = useState(false)
 
+  const [profile, setProfile] = useState(() => {
+    const key = `skillbiz_profile_${user.id}`
+    try {
+      const saved = localStorage.getItem(key)
+      return saved ? JSON.parse(saved) : {
+        fullName: userName,
+        title: '',
+        location: '',
+        bio: '',
+        experience: 'Beginner',
+        portfolio: '',
+      }
+    } catch {
+      return {
+        fullName: userName,
+        title: '',
+        location: '',
+        bio: '',
+        experience: 'Beginner',
+        portfolio: '',
+      }
+    }
+  })
+
+  useEffect(() => {
+    localStorage.setItem(
+      `skillbiz_profile_${user.id}`,
+      JSON.stringify(profile)
+    )
+  }, [profile, user.id])
+
+  const updateProfile = (field, value) => {
+    setProfile((current) => ({
+      ...current,
+      [field]: value,
+    }))
+  }
+
+  const profileFields = [
+    profile.fullName,
+    profile.title,
+    profile.location,
+    profile.bio,
+  ]
+  const profileCompletion = Math.round(
+    (profileFields.filter((value) => String(value || '').trim()).length / 4) * 100
+  )
+
+
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: '⌂' },
+    { id: 'profile', label: 'Profile', icon: '◉' },
     { id: 'skills', label: 'My Skills', icon: '◆' },
     { id: 'work', label: 'Work Records', icon: '▤' },
     { id: 'business', label: 'Business', icon: '▦' },
@@ -541,6 +591,91 @@ function Dashboard({ user }) {
               </div>
             </section>
           </>
+        )}
+
+        {active === 'profile' && (
+          <section className="profile-page">
+            <div className="page-heading">
+              <span className="section-label">MY PROFILE</span>
+              <h2>Professional Profile</h2>
+              <p>Show clients who you are and what you can do.</p>
+            </div>
+
+            <section className="profile-summary card">
+              <div className="profile-avatar">
+                {(profile.fullName || 'M').charAt(0).toUpperCase()}
+              </div>
+              <div className="profile-summary-info">
+                <h3>{profile.fullName || 'Your name'}</h3>
+                <p>{profile.title || 'Add your professional title'}</p>
+                <span>{profile.location || 'Add your location'}</span>
+              </div>
+              <div className="profile-progress">
+                <strong>{profileCompletion}%</strong>
+                <span>Profile complete</span>
+                <div className="profile-progress-track">
+                  <div style={{ width: `${profileCompletion}%` }} />
+                </div>
+              </div>
+            </section>
+
+            <form className="profile-form card" onSubmit={(event) => {
+              event.preventDefault()
+              if (profile.fullName.trim()) setUserName(profile.fullName.trim())
+              window.alert('Profile saved on this device.')
+            }}>
+              <h3>Basic information</h3>
+              <label>Full name
+                <input value={profile.fullName}
+                  onChange={(e) => updateProfile('fullName', e.target.value)}
+                  placeholder="Enter your full name" maxLength={100} required />
+              </label>
+              <label>Professional title
+                <input value={profile.title}
+                  onChange={(e) => updateProfile('title', e.target.value)}
+                  placeholder="e.g. Electrician, Tailor, Web Developer" maxLength={120} />
+              </label>
+              <label>Location
+                <input value={profile.location}
+                  onChange={(e) => updateProfile('location', e.target.value)}
+                  placeholder="City or state" maxLength={100} />
+              </label>
+              <label>About me
+                <textarea value={profile.bio}
+                  onChange={(e) => updateProfile('bio', e.target.value)}
+                  placeholder="Describe your experience and services"
+                  rows={5} maxLength={1000} />
+              </label>
+              <label>Experience level
+                <select value={profile.experience}
+                  onChange={(e) => updateProfile('experience', e.target.value)}>
+                  <option>Beginner</option>
+                  <option>Intermediate</option>
+                  <option>Experienced</option>
+                  <option>Expert</option>
+                </select>
+              </label>
+              <label>Portfolio link (optional)
+                <input type="url" value={profile.portfolio}
+                  onChange={(e) => updateProfile('portfolio', e.target.value)}
+                  placeholder="https://..." maxLength={500} />
+              </label>
+
+              <h3>My skills</h3>
+              {skills.length ? (
+                <div className="profile-skill-list">
+                  {skills.map((skill, i) => (
+                    <span key={skill.id || `${skill.name}-${i}`}>{skill.name}</span>
+                  ))}
+                </div>
+              ) : (
+                <p>No skills added yet. Add skills in My Skills.</p>
+              )}
+              <button type="submit" className="profile-save-button">
+                Save profile
+              </button>
+            </form>
+          </section>
         )}
 
         {active === 'skills' && (
