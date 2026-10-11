@@ -81,23 +81,42 @@ export default function AiDoctor() {
 
       setMessages(previous => [...previous, savedUserMessage])
 
-      const response = await fetch('/api/ai-doctor', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${session.access_token}`,
-        },
-        body: JSON.stringify({
-          messages: [...messages, { role: 'user', content: question }]
-            .slice(-12)
-            .map(message => ({
-              role: message.role,
-              content: message.content,
-            })),
-        }),
-      })
+      const controller = new AbortController()
+      const timeout = setTimeout(() => controller.abort(), 30000)
 
-      const result = await response.json()
+      let response
+      let result
+
+      try {
+        response = await fetch('/api/ai-doctor', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${session.access_token}`,
+          },
+          signal: controller.signal,
+          body: JSON.stringify({
+            messages: [...messages, { role: 'user', content: question }]
+              .slice(-12)
+              .map(message => ({
+                role: message.role,
+                content: message.content,
+              })),
+          }),
+        })
+
+        const text = await response.text()
+
+        try {
+          result = text ? JSON.parse(text) : {}
+        } catch {
+          throw new Error(
+            `AI Doctor returned an invalid response (HTTP ${response.status}).`
+          )
+        }
+      } finally {
+        clearTimeout(timeout)
+      }
 
       if (!response.ok) {
         throw new Error(result.error || 'AI Doctor could not respond.')
@@ -121,7 +140,11 @@ export default function AiDoctor() {
 
       setMessages(previous => [...previous, savedReply])
     } catch (err) {
-      setError(err.message || 'Something went wrong. Please try again.')
+      setError(
+        err.name === 'AbortError'
+          ? 'AI Doctor took too long to respond. Please try again.'
+          : err.message || 'Something went wrong. Please try again.'
+      )
     } finally {
       setLoading(false)
     }
