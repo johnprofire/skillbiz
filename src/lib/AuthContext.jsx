@@ -15,33 +15,22 @@ export function AuthProvider({ children }) {
   const [passwordRecovery, setPasswordRecovery] = useState(false)
 
   useEffect(() => {
-    let mounted = true
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, nextSession) => {
+      setSession(nextSession)
+      setUser(nextSession?.user ?? null)
 
-    supabase.auth.getSession().then(({ data, error }) => {
-      if (!mounted) return
-      if (!error) {
-        setSession(data.session)
-        setUser(data.session?.user ?? null)
+      if (event === 'PASSWORD_RECOVERY') {
+        setPasswordRecovery(true)
+      } else if (event === 'SIGNED_OUT') {
+        setPasswordRecovery(false)
       }
+
       setLoading(false)
     })
 
-    const { data: { subscription } } =
-      supabase.auth.onAuthStateChange((event, session) => {
-        setSession(session)
-        setUser(session?.user ?? null)
-
-        if (event === 'PASSWORD_RECOVERY') {
-          setPasswordRecovery(true)
-        }
-
-        setLoading(false)
-      })
-
-    return () => {
-      mounted = false
-      subscription.unsubscribe()
-    }
+    return () => subscription.unsubscribe()
   }, [])
 
   const signUp = (email, password, fullName) =>
