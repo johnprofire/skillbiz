@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Auth, { PasswordReset } from './Auth.jsx'
+import AiDoctor from './AiDoctor.jsx'
 import { useAuth } from './lib/AuthContext.jsx'
 import './App.css'
 
@@ -169,6 +170,7 @@ function Dashboard({ user }) {
     { id: 'skills', label: 'My Skills', icon: '◆' },
     { id: 'work', label: 'Work Records', icon: '▤' },
     { id: 'business', label: 'Business', icon: '▦' },
+    { id: 'ai', label: 'AI Doctor', icon: '✦' },
   ]
 
   return (
@@ -1250,6 +1252,17 @@ function Dashboard({ user }) {
                 )}
               </div>
             </section>
+          </section>
+        )}
+
+        {active === 'ai' && (
+          <section className="ai-doctor-page">
+            <div className="page-heading">
+              <span className="section-label">SKILLBIZ AI</span>
+              <h2>AI Business Doctor</h2>
+              <p>Ask questions and get practical advice for your business.</p>
+            </div>
+            <AiDoctor />
           </section>
         )}
 
