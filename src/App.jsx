@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import Auth, { PasswordReset } from './Auth.jsx'
+import LandingPage from './LandingPage.jsx'
 import AiDoctor from './AiDoctor.jsx'
 import { useAuth } from './lib/AuthContext.jsx'
 import './App.css'
 
 function App() {
   const { user, loading, passwordRecovery } = useAuth()
+  const [showAuth, setShowAuth] = useState(false)
 
   if (loading) {
     return (
@@ -20,7 +22,9 @@ function App() {
   }
 
   if (!user) {
-    return <Auth />
+    return showAuth
+      ? <Auth />
+      : <LandingPage onGetStarted={() => setShowAuth(true)} />
   }
 
   return <Dashboard user={user} />
