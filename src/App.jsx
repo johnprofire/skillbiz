@@ -30,6 +30,30 @@ function App() {
   return <Dashboard user={user} />
 }
 
+function getEarningsChartData(workRecords) {
+  const completed = workRecords.filter(
+    (work) => String(work.status).toLowerCase() === 'completed'
+  )
+
+  const recent = completed.slice(-7)
+  const maxAmount = Math.max(
+    1,
+    ...recent.map((work) =>
+      Number(String(work.amount || 0).replace(/,/g, ''))
+    )
+  )
+
+  return recent.map((work, index) => ({
+    label: `Job ${index + 1}`,
+    amount: Number(String(work.amount || 0).replace(/,/g, '')) || 0,
+    height: Math.max(
+      5,
+      ((Number(String(work.amount || 0).replace(/,/g, '')) || 0) /
+        maxAmount) * 100
+    ),
+  }))
+}
+
 function Dashboard({ user }) {
   const { signOut } = useAuth()
 
@@ -374,6 +398,34 @@ function Dashboard({ user }) {
               ? 'job'
               : 'jobs'}
           </span>
+        </div>
+        <div className="earnings-chart">
+          <div className="earnings-chart-heading">
+            <span>Recent completed jobs</span>
+            <small>Compared by amount</small>
+          </div>
+
+          {getEarningsChartData(workRecords).length === 0 ? (
+            <p className="earnings-chart-empty">
+              Complete a work record to see your earnings chart here.
+            </p>
+          ) : (
+            <div className="earnings-bars">
+              {getEarningsChartData(workRecords).map((item, index) => (
+                <div className="earnings-bar-item" key={`${item.label}-${index}`}>
+                  <div className="earnings-bar-track">
+                    <div
+                      className="earnings-bar-fill"
+                      style={{ height: `${item.height}%` }}
+                      title={`₦${item.amount.toLocaleString()}`}
+                    />
+                  </div>
+                  <strong>₦{item.amount.toLocaleString()}</strong>
+                  <span>{item.label}</span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
