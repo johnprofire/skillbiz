@@ -3,6 +3,7 @@ import Auth, { PasswordReset } from './Auth.jsx'
 import LandingPage from './LandingPage.jsx'
 import AiDoctor from './AiDoctor.jsx'
 import { useAuth } from './lib/AuthContext.jsx'
+import { supabase } from './lib/supabase'
 import './App.css'
 
 function App() {
@@ -143,6 +144,11 @@ function Dashboard({ user }) {
 
   const [compactSidebar, setCompactSidebar] = useState(false)
 
+  const [profileSaved, setProfileSaved] = useState(false)
+  const [profileMessage, setProfileMessage] = useState('')
+  const [profileSaving, setProfileSaving] = useState(false)
+  const [profileLoading, setProfileLoading] = useState(true)
+
   const [profile, setProfile] = useState(() => {
     const key = `skillbiz_profile_${user.id}`
     try {
@@ -174,11 +180,88 @@ function Dashboard({ user }) {
     )
   }, [profile, user.id])
 
+  useEffect(() => {
+    let cancelled = false
+
+    async function loadProfile() {
+      const { data, error } = await supabase
+        .from('worker_profiles')
+        .select('*')
+        .eq('user_id', user.id)
+        .maybeSingle()
+
+      if (cancelled) return
+
+      if (error) {
+        setProfileMessage(
+          'Could not load the cloud profile. Your device copy is preserved.'
+        )
+      } else if (data) {
+        setProfile({
+          fullName: data.full_name ?? '',
+          title: data.title ?? '',
+          location: data.location ?? '',
+          bio: data.bio ?? '',
+          experience: data.experience ?? 'Beginner',
+          portfolio: data.portfolio ?? '',
+        })
+      }
+
+      setProfileLoading(false)
+    }
+
+    loadProfile()
+
+    return () => {
+      cancelled = true
+    }
+  }, [user.id])
+
   const updateProfile = (field, value) => {
+    setProfileSaved(false)
+    setProfileMessage('')
     setProfile((current) => ({
       ...current,
       [field]: value,
     }))
+  }
+
+  const handleProfileSave = async (event) => {
+    event.preventDefault()
+
+    const fullName = profile.fullName.trim()
+    if (!fullName) return
+
+    setProfileSaving(true)
+    setProfileSaved(false)
+    setProfileMessage('')
+
+    try {
+      const { error } = await supabase
+        .from('worker_profiles')
+        .upsert({
+          user_id: user.id,
+          full_name: fullName,
+          title: profile.title,
+          location: profile.location,
+          bio: profile.bio,
+          experience: profile.experience,
+          portfolio: profile.portfolio,
+          updated_at: new Date().toISOString(),
+        }, { onConflict: 'user_id' })
+
+      if (error) throw error
+
+      setUserName(fullName)
+      setProfileSaved(true)
+      setProfileMessage('Profile saved successfully to Supabase.')
+    } catch (error) {
+      setProfileMessage(
+        `Cloud save failed: ${error.message || 'Please try again.'}`
+      )
+    } finally {
+      setProfileSaving(false)
+    }
   }
 
   const profileFields = [
@@ -186,9 +269,12 @@ function Dashboard({ user }) {
     profile.title,
     profile.location,
     profile.bio,
+    profile.experience,
+    profile.portfolio,
+    skills.length ? 'has-skills' : '',
   ]
   const profileCompletion = Math.round(
-    (profileFields.filter((value) => String(value || '').trim()).length / 4) * 100
+    (profileFields.filter((value) => String(value || '').trim()).length / profileFields.length) * 100
   )
 
 
@@ -677,11 +763,7 @@ function Dashboard({ user }) {
               </div>
             </section>
 
-            <form className="profile-form card" onSubmit={(event) => {
-              event.preventDefault()
-              if (profile.fullName.trim()) setUserName(profile.fullName.trim())
-              window.alert('Profile saved on this device.')
-            }}>
+            <form className="profile-form card" onSubmit={handleProfileSave}>
               <h3>Basic information</h3>
               <label>Full name
                 <input value={profile.fullName}
@@ -729,9 +811,22 @@ function Dashboard({ user }) {
               ) : (
                 <p>No skills added yet. Add skills in My Skills.</p>
               )}
-              <button type="submit" className="profile-save-button">
-                Save profile
+              <button
+                type="submit"
+                className="profile-save-button"
+                disabled={profileLoading || profileSaving}
+              >
+                {profileLoading
+                  ? 'Loading profile...'
+                  : profileSaving
+                    ? 'Saving...'
+                    : 'Save profile'}
               </button>
+              {profileMessage && (
+                <p className="profile-save-status" role="status">
+                  {profileMessage}
+                </p>
+              )}
             </form>
           </section>
         )}
