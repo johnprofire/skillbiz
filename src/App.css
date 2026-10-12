@@ -3209,3 +3209,124 @@ button {
   outline: 2px solid #65b7ff;
   outline-offset: 2px;
 }
+
+/* SkillBiz UI repair: consistent dark panels and readable text */
+.app-shell .panel,
+.app-shell .skills-list,
+.app-shell .work-records-list {
+  background: linear-gradient(145deg, #102139, #0b192b);
+  color: #f3f7ff;
+  border: 1px solid #20334c;
+  border-radius: 18px;
+  box-shadow: 0 10px 28px #00000018;
+}
+
+.app-shell .panel h2,
+.app-shell .panel h3,
+.app-shell .panel h4,
+.app-shell .panel strong,
+.app-shell .skills-list h2,
+.app-shell .skills-list h3 {
+  color: #f3f7ff;
+}
+
+.app-shell .panel p,
+.app-shell .panel small,
+.app-shell .panel label,
+.app-shell .panel .section-label,
+.app-shell .panel .earnings-header p {
+  color: #a8bad1;
+}
+
+.app-shell .earnings-main strong {
+  color: #73b8ff;
+}
+
+.app-shell .earnings-chart-heading {
+  color: #f3f7ff;
+}
+
+.app-shell .earnings-bar-item strong {
+  color: #e7f1ff;
+}
+
+.app-shell .activity-item,
+.app-shell .work-item,
+.app-shell .skill-item {
+  background: #101b2d;
+  color: #f3f7ff;
+  border: 1px solid #263a53;
+  border-radius: 15px;
+}
+
+.app-shell .work-item strong,
+.app-shell .work-item-main strong,
+.app-shell .work-item-amount,
+.app-shell .skill-item strong {
+  color: #f3f7ff;
+}
+
+.app-shell .work-item small,
+.app-shell .work-item-main small,
+.app-shell .skill-item small {
+  color: #a8bad1;
+}
+
+.app-shell .work-item button,
+.app-shell .skill-item button {
+  background: #101b2d;
+  color: #eaf3ff;
+  border: 1px solid #30435d;
+  border-radius: 10px;
+}
+
+.app-shell .work-item button:hover,
+.app-shell .skill-item button:hover {
+  background: #183253;
+  border-color: #398bff;
+}
+
+.app-shell .placeholder {
+  background: #0d1b2d;
+  color: #f3f7ff;
+  border-color: #30435d;
+}
+
+.app-shell .placeholder h2 {
+  color: #f3f7ff;
+}
+
+.app-shell input,
+.app-shell select,
+.app-shell textarea {
+  background: #0a1728;
+  color: #f3f7ff;
+  border-color: #30435d;
+}
+
+.app-shell input::placeholder,
+.app-shell textarea::placeholder {
+  color: #91a4bd;
+}
+
+@media (max-width: 600px) {
+  .app-shell .panel {
+    padding: 18px;
+    border-radius: 15px;
+  }
+
+  .app-shell .work-item,
+  .app-shell .skill-item {
+    padding: 15px;
+    min-width: 0;
+  }
+
+  .app-shell .work-item button,
+  .app-shell .skill-item button {
+    min-height: 42px;
+  }
+
+  .app-shell .earnings-bars {
+    gap: 8px;
+  }
+}
