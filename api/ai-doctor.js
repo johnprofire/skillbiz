@@ -90,7 +90,12 @@ export default async function handler(req, res) {
       .trim()
 
     if (!response.ok || !reply) {
-      console.error('Gemini request failed:', response.status)
+      console.error('Gemini request failed:', {
+        httpStatus: response.status,
+        apiStatus: result.error?.status || null,
+        apiMessage: result.error?.message || null,
+        finishReason: result.candidates?.[0]?.finishReason || null
+      })
       return res.status(502).json({
         error: 'Gemini could not answer right now. Please try again.'
       })
