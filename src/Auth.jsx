@@ -5,13 +5,13 @@ function Auth() {
   const {
     signIn,
     signUp,
-    signInWithGoogle,
     sendPasswordReset,
   } = useAuth()
 
   const [mode, setMode] = useState('signin')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [name, setName] = useState('')
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(false)
@@ -47,17 +47,6 @@ function Auth() {
     }
   }
 
-  const handleGoogle = async () => {
-    setMessage('')
-    setLoading(true)
-    try {
-      const { error } = await signInWithGoogle()
-      if (error) throw error
-    } catch (error) {
-      setMessage(error.message || 'Google sign-in failed.')
-      setLoading(false)
-    }
-  }
 
   if (emailConfirmation) {
     return (
@@ -151,14 +140,26 @@ function Auth() {
           {!isForgot && (
             <label>
               Password
-              <input
-                type="password"
-                placeholder="At least 6 characters"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                minLength="6"
-                required
-              />
+              <div className="password-input-wrap">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder="At least 6 characters"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  minLength="6"
+                  autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+                  required
+                />
+                <button
+                  type="button"
+                  className="password-toggle"
+                  onClick={() => setShowPassword((visible) => !visible)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  aria-pressed={showPassword}
+                >
+                  {showPassword ? 'Hide' : 'Show'}
+                </button>
+              </div>
             </label>
           )}
 
@@ -193,19 +194,7 @@ function Auth() {
           </button>
         </form>
 
-        {mode === 'signin' && (
-          <>
-            <div className="auth-switch">or continue with</div>
-            <button
-              type="button"
-              className="auth-submit"
-              onClick={handleGoogle}
-              disabled={loading}
-            >
-              <span aria-hidden="true">G</span> Continue with Google
-            </button>
-          </>
-        )}
+
 
         <div className="auth-switch">
           {mode === 'signin' ? (
