@@ -86,6 +86,8 @@ function Dashboard({ user }) {
         : 'Good evening'
 
   const [active, setActive] = useState('dashboard')
+  const [calendarDate, setCalendarDate] = useState(() => new Date())
+  const [calendarView, setCalendarView] = useState('month')
   const [skills, setSkills] = useState(() => {
     const saved = localStorage.getItem('skillbiz_skills')
     try {
@@ -491,6 +493,7 @@ function Dashboard({ user }) {
     { id: 'profile', label: 'Profile', icon: '◉' },
     { id: 'skills', label: 'My Skills', icon: '◆' },
     { id: 'work', label: 'Work Records', icon: '▤' },
+    { id: 'scheduler', label: 'Scheduler', icon: '▦' },
     { id: 'business', label: 'Business', icon: '▦' },
     { id: 'ai', label: 'AI Doctor', icon: '✦' },
   ]
