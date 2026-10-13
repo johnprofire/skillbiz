@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Auth, { PasswordReset } from './Auth.jsx'
 import LandingPage from './LandingPage.jsx'
 import AiDoctor from './AiDoctor.jsx'
+import Scheduler from './Scheduler.jsx'
 import { useAuth } from './lib/AuthContext.jsx'
 import { supabase } from './lib/supabase'
 import './App.css'
@@ -125,7 +126,7 @@ function Dashboard({ user }) {
     customer: '',
     amount: '',
     status: 'Completed',
-    workDate: new Date().toLocaleDateString('en-CA'),
+    workDate: '',
   })
 
   useEffect(() => {
@@ -161,13 +162,12 @@ function Dashboard({ user }) {
         }
 
         if (localRecords.length > 0) {
-          const today = new Date().toLocaleDateString('en-CA')
           const rows = localRecords.map((record) => {
             const candidate = record.workDate || record.work_date
             const workDate =
               /^\d{4}-\d{2}-\d{2}$/.test(candidate || '')
                 ? candidate
-                : today
+                : null
 
             return {
               user_id: user.id,
@@ -235,11 +235,10 @@ function Dashboard({ user }) {
     if (
       !newWork.service.trim() ||
       !newWork.customer.trim() ||
-      newWork.amount === '' ||
-      !newWork.workDate
+      newWork.amount === ''
     ) {
       setWorkFormMessage(
-        'Please fill in the service, customer, amount, and date.'
+        'Please fill in the service, customer, and amount.'
       )
       return
     }
@@ -259,7 +258,7 @@ function Dashboard({ user }) {
       customer: newWork.customer.trim(),
       amount,
       status: newWork.status,
-      work_date: newWork.workDate,
+      work_date: newWork.workDate || null,
     }
 
     setWorkFormMessage('Saving work record...')
@@ -327,7 +326,7 @@ function Dashboard({ user }) {
         customer: '',
         amount: '',
         status: 'Completed',
-        workDate: new Date().toLocaleDateString('en-CA'),
+        workDate: '',
       })
       setEditingWork(null)
       setShowWorkForm(false)
@@ -870,6 +869,15 @@ function Dashboard({ user }) {
                     value={newWork.amount}
                     onChange={(e) =>
                       setNewWork({ ...newWork, amount: e.target.value })
+                    }
+                  />
+
+                  <label>Work Date (optional)</label>
+                  <input
+                    type="date"
+                    value={newWork.workDate || ''}
+                    onChange={(e) =>
+                      setNewWork({ ...newWork, workDate: e.target.value })
                     }
                   />
 
@@ -1475,6 +1483,15 @@ function Dashboard({ user }) {
                     }
                   />
 
+                  <label>Work Date (optional)</label>
+                  <input
+                    type="date"
+                    value={newWork.workDate || ''}
+                    onChange={(e) =>
+                      setNewWork({ ...newWork, workDate: e.target.value })
+                    }
+                  />
+
                   <label>Status</label>
                   <select
                     value={newWork.status}
@@ -1586,6 +1603,16 @@ function Dashboard({ user }) {
               </div>
             </section>
           </section>
+        )}
+
+        {active === 'scheduler' && (
+          <Scheduler
+            calendarDate={calendarDate}
+            setCalendarDate={setCalendarDate}
+            calendarView={calendarView}
+            setCalendarView={setCalendarView}
+            workRecords={workRecords}
+          />
         )}
 
         {active === 'ai' && (

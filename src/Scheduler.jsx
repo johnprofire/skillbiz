@@ -7,6 +7,7 @@ export default function Scheduler({
   setCalendarDate,
   calendarView,
   setCalendarView,
+  workRecords = [],
 }) {
   const [selectedDate, setSelectedDate] = useState(
     () => new Date()
@@ -59,6 +60,18 @@ export default function Scheduler({
 
   const sameDay = (a, b) =>
     a.toDateString() === b.toDateString()
+
+  const dateKey = (date) => {
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const day = String(date.getDate()).padStart(2, '0')
+    return `${year}-${month}-${day}`
+  }
+
+  const selectedWork = workRecords.filter((record) => {
+    const date = record.workDate || record.work_date
+    return date && date === dateKey(selectedDate)
+  })
 
   const heading = calendarView === 'month'
     ? calendarDate.toLocaleDateString('en', {
@@ -151,19 +164,33 @@ export default function Scheduler({
       </div>
 
       <div className="scheduler-empty">
-        <div className="scheduler-empty-icon">▦</div>
-        <h3>No appointments displayed yet</h3>
-        <p>
-          Your appointment calendar will appear here once we connect
-          it to your SkillBiz database.
-        </p>
-        <span>
-          Selected date: {selectedDate.toLocaleDateString('en', {
+        <h3>
+          Work for {selectedDate.toLocaleDateString('en', {
             day: 'numeric',
             month: 'long',
             year: 'numeric',
           })}
-        </span>
+        </h3>
+
+        {selectedWork.length === 0 ? (
+          <p>No dated work records for this day yet.</p>
+        ) : (
+          <div className="scheduler-work-list">
+            {selectedWork.map((record, index) => (
+              <article
+                className="scheduler-work-item"
+                key={record.id || `${record.service}-${index}`}
+              >
+                <strong>{record.service || 'Work record'}</strong>
+                <span>{record.customer || 'Customer not specified'}</span>
+                <span>
+                  ₦{Number(record.amount || 0).toLocaleString()}
+                </span>
+                <small>{record.status || 'Completed'}</small>
+              </article>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   )
