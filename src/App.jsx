@@ -108,6 +108,7 @@ function Dashboard({ user }) {
   const [showWorkForm, setShowWorkForm] = useState(false)
   const [editingWork, setEditingWork] = useState(null)
   const [workFormMessage, setWorkFormMessage] = useState('')
+  const [workRecordsLoading, setWorkRecordsLoading] = useState(true)
   const [workRecords, setWorkRecords] = useState(() => {
     const saved = localStorage.getItem('skillbiz_work_records')
     try {
@@ -122,14 +123,221 @@ function Dashboard({ user }) {
     customer: '',
     amount: '',
     status: 'Completed',
+    workDate: new Date().toLocaleDateString('en-CA'),
   })
 
   useEffect(() => {
+    let cancelled = false
+
+    async function loadWorkRecords() {
+      try {
+        const { data, error } = await supabase
+          .from('work_records')
+          .select('*')
+          .eq('user_id', user.id)
+          .order('work_date', { ascending: false })
+
+        if (error) throw error
+        if (cancelled) return
+
+        if (data && data.length > 0) {
+          setWorkRecords(data.map((record) => ({
+            ...record,
+            workDate: record.work_date,
+            date: record.work_date,
+          })))
+          return
+        }
+
+        const saved = localStorage.getItem('skillbiz_work_records')
+        let localRecords = []
+
+        try {
+          localRecords = saved ? JSON.parse(saved) : []
+        } catch {
+          localRecords = []
+        }
+
+        if (localRecords.length > 0) {
+          const today = new Date().toLocaleDateString('en-CA')
+          const rows = localRecords.map((record) => {
+            const candidate = record.workDate || record.work_date
+            const workDate =
+              /^\d{4}-\d{2}-\d{2}$/.test(candidate || '')
+                ? candidate
+                : today
+
+            return {
+              user_id: user.id,
+              service: String(record.service || 'Untitled job'),
+              customer: String(record.customer || 'Not provided'),
+              amount: Number(
+                String(record.amount || 0).replace(/,/g, '')
+              ) || 0,
+              status: ['Completed', 'Pending', 'Cancelled'].includes(
+                record.status
+              ) ? record.status : 'Completed',
+              work_date: workDate,
+            }
+          })
+
+          const { data: migrated, error: migrationError } = await supabase
+            .from('work_records')
+            .insert(rows)
+            .select('*')
+
+          if (cancelled) return
+
+          if (migrationError) {
+            setWorkFormMessage(
+              'Cloud migration failed. Your device records are preserved.'
+            )
+            return
+          }
+
+          setWorkRecords((migrated || []).map((record) => ({
+            ...record,
+            workDate: record.work_date,
+            date: record.work_date,
+          })))
+        }
+      } catch (error) {
+        if (!cancelled) {
+          setWorkFormMessage(
+            'Could not load cloud records. Your device copy is preserved.'
+          )
+          console.error('Work records loading failed:', error)
+        }
+      } finally {
+        if (!cancelled) setWorkRecordsLoading(false)
+      }
+    }
+
+    loadWorkRecords()
+    return () => {
+      cancelled = true
+    }
+  }, [user.id])
+
+  useEffect(() => {
+    if (workRecordsLoading) return
+
     localStorage.setItem(
       'skillbiz_work_records',
       JSON.stringify(workRecords)
     )
-  }, [workRecords])
+  }, [workRecords, workRecordsLoading])
+
+
+  async function handleSaveWorkRecord() {
+    if (
+      !newWork.service.trim() ||
+      !newWork.customer.trim() ||
+      newWork.amount === '' ||
+      !newWork.workDate
+    ) {
+      setWorkFormMessage(
+        'Please fill in the service, customer, amount, and date.'
+      )
+      return
+    }
+
+    const amount = Number(
+      String(newWork.amount).replace(/,/g, '')
+    )
+
+    if (!Number.isFinite(amount) || amount < 0) {
+      setWorkFormMessage('Please enter a valid amount.')
+      return
+    }
+
+    const payload = {
+      user_id: user.id,
+      service: newWork.service.trim(),
+      customer: newWork.customer.trim(),
+      amount,
+      status: newWork.status,
+      work_date: newWork.workDate,
+    }
+
+    setWorkFormMessage('Saving work record...')
+
+    try {
+      let savedRecord
+
+      if (editingWork !== null) {
+        const existing = workRecords[editingWork]
+
+        if (!existing?.id) {
+          setWorkFormMessage(
+            'This record has no cloud ID. Please refresh and try again.'
+          )
+          return
+        }
+
+        const { data, error } = await supabase
+          .from('work_records')
+          .update({
+            ...payload,
+            updated_at: new Date().toISOString(),
+          })
+          .eq('id', existing.id)
+          .eq('user_id', user.id)
+          .select()
+          .single()
+
+        if (error) throw error
+        savedRecord = data
+
+        setWorkRecords((current) =>
+          current.map((record) =>
+            record.id === savedRecord.id
+              ? {
+                  ...savedRecord,
+                  workDate: savedRecord.work_date,
+                  date: savedRecord.work_date,
+                }
+              : record
+          )
+        )
+      } else {
+        const { data, error } = await supabase
+          .from('work_records')
+          .insert(payload)
+          .select()
+          .single()
+
+        if (error) throw error
+        savedRecord = data
+
+        setWorkRecords((current) => [
+          {
+            ...savedRecord,
+            workDate: savedRecord.work_date,
+            date: savedRecord.work_date,
+          },
+          ...current,
+        ])
+      }
+
+      setNewWork({
+        service: '',
+        customer: '',
+        amount: '',
+        status: 'Completed',
+        workDate: new Date().toLocaleDateString('en-CA'),
+      })
+      setEditingWork(null)
+      setShowWorkForm(false)
+      setWorkFormMessage('Work record saved successfully.')
+    } catch (error) {
+      console.error('Saving work record failed:', error)
+      setWorkFormMessage(
+        'Could not save to the database. Your existing records are preserved.'
+      )
+    }
+  }
+
 
   useEffect(() => {
     localStorage.setItem('skillbiz_user_name', userName)
@@ -676,31 +884,7 @@ function Dashboard({ user }) {
 
                   <button
                     className="add-work-btn"
-                    onClick={() => {
-                      if (!newWork.service || !newWork.customer || !newWork.amount) {
-          setWorkFormMessage('Please fill in the service, customer, and amount.')
-          return
-        }
-
-        setWorkFormMessage('')
-
-                      setWorkRecords([
-                        ...workRecords,
-                        {
-                          ...newWork,
-                          date: 'Just now',
-                        },
-                      ])
-
-                      setNewWork({
-                        service: '',
-                        customer: '',
-                        amount: '',
-                        status: 'Completed',
-                      })
-
-                      setShowWorkForm(false)
-                    }}
+                    onClick={handleSaveWorkRecord}
                   >
                     {editingWork !== null ? 'Update Work Record' : 'Save Work Record'}
                   </button>
@@ -1306,34 +1490,7 @@ function Dashboard({ user }) {
 
                   <button
                     className="add-work-btn"
-                    onClick={() => {
-                      if (!newWork.service || !newWork.customer || !newWork.amount) return
-
-                      if (editingWork !== null) {
-                        setWorkRecords(
-                          workRecords.map((record, index) =>
-                            index === editingWork
-                              ? {...newWork, date: record.date}
-                              : record
-                          )
-                        )
-                      } else {
-                        setWorkRecords([
-                          ...workRecords,
-                          {...newWork, date: 'Just now'}
-                        ])
-                      }
-
-                      setNewWork({
-                        service: '',
-                        customer: '',
-                        amount: '',
-                        status: 'Completed'
-                      })
-
-                      setEditingWork(null)
-                      setShowWorkForm(false)
-                    }}
+                    onClick={handleSaveWorkRecord}
                   >
                     {editingWork !== null ? 'Update Work Record' : 'Save Work Record'}
                   </button>
@@ -1378,7 +1535,8 @@ function Dashboard({ user }) {
                           service: record.service,
                           customer: record.customer,
                           amount: record.amount,
-                          status: record.status || 'Completed'
+                          status: record.status || 'Completed',
+                          workDate: record.workDate || record.work_date || new Date().toLocaleDateString('en-CA')
                         })
                         setEditingWork(index)
                         setShowWorkForm(true)
@@ -1388,11 +1546,32 @@ function Dashboard({ user }) {
                     </button>
 
                     <button
-                      onClick={() => {
-                        if (window.confirm('Are you sure you want to delete this record?')) {
-                          setWorkRecords(
-                            workRecords.filter((_, i) => i !== index)
+                      onClick={async () => {
+                        if (!window.confirm('Are you sure you want to delete this record?')) {
+                          return
+                        }
+
+                        if (!record.id) {
+                          window.alert('This record has no cloud ID. Refresh your records before deleting it.')
+                          return
+                        }
+
+                        try {
+                          const { error } = await supabase
+                            .from('work_records')
+                            .delete()
+                            .eq('id', record.id)
+                            .eq('user_id', user.id)
+
+                          if (error) throw error
+
+                          setWorkRecords((current) =>
+                            current.filter((item) => item.id !== record.id)
                           )
+                          setWorkFormMessage('Work record deleted successfully.')
+                        } catch (error) {
+                          console.error('Deleting work record failed:', error)
+                          window.alert('Could not delete the record from the database. Please try again.')
                         }
                       }}
                     >
