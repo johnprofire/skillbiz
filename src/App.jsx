@@ -34,26 +34,34 @@ function App() {
 }
 
 function getEarningsChartData(workRecords) {
-  const completed = workRecords.filter(
-    (work) => String(work.status).toLowerCase() === 'completed'
-  )
+  const dailyTotals = new Map()
 
-  const recent = completed.slice(-7)
-  const maxAmount = Math.max(
-    1,
-    ...recent.map((work) =>
-      Number(String(work.amount || 0).replace(/,/g, ''))
-    )
-  )
+  workRecords.forEach((work) => {
+    if (String(work.status).toLowerCase() !== 'completed') return
 
-  return recent.map((work, index) => ({
-    label: `Job ${index + 1}`,
-    amount: Number(String(work.amount || 0).replace(/,/g, '')) || 0,
-    height: Math.max(
-      5,
-      ((Number(String(work.amount || 0).replace(/,/g, '')) || 0) /
-        maxAmount) * 100
-    ),
+    const date = work.workDate || work.work_date || work.date
+    if (!date || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) return
+
+    const amount =
+      Number(String(work.amount || 0).replace(/,/g, '')) || 0
+
+    dailyTotals.set(date, (dailyTotals.get(date) || 0) + amount)
+  })
+
+  const recent = [...dailyTotals.entries()]
+    .sort(([dateA], [dateB]) => dateA.localeCompare(dateB))
+    .slice(-7)
+
+  const maxAmount = Math.max(1, ...recent.map(([, amount]) => amount))
+
+  return recent.map(([date, amount]) => ({
+    label: new Date(`${date}T12:00:00`).toLocaleDateString('en-NG', {
+      day: 'numeric',
+      month: 'short',
+    }),
+    date,
+    amount,
+    height: Math.max(5, (amount / maxAmount) * 100),
   }))
 }
 
@@ -699,8 +707,8 @@ function Dashboard({ user }) {
         </div>
         <div className="earnings-chart">
           <div className="earnings-chart-heading">
-            <span>Recent completed jobs</span>
-            <small>Compared by amount</small>
+            <span>Daily earnings</span>
+            <small>Last 7 dates with completed work</small>
           </div>
 
           {getEarningsChartData(workRecords).length === 0 ? (
@@ -719,7 +727,7 @@ function Dashboard({ user }) {
                     />
                   </div>
                   <strong>₦{item.amount.toLocaleString()}</strong>
-                  <span>{item.label}</span>
+                  <span title={item.date}>{item.label}</span>
                 </div>
               ))}
             </div>
