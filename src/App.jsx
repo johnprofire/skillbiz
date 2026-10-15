@@ -3,6 +3,7 @@ import Auth, { PasswordReset } from './Auth.jsx'
 import LandingPage from './LandingPage.jsx'
 import AiDoctor from './AiDoctor.jsx'
 import Scheduler from './Scheduler.jsx'
+import CvPortfolio from './CvPortfolio.jsx'
 import { useAuth } from './lib/AuthContext.jsx'
 import { supabase } from './lib/supabase'
 import './App.css'
@@ -492,6 +493,7 @@ function Dashboard({ user }) {
     { id: 'profile', label: 'Profile', icon: '◉' },
     { id: 'skills', label: 'My Skills', icon: '◆' },
     { id: 'work', label: 'Work Records', icon: '▤' },
+    { id: 'cv', label: 'CV & Portfolio', icon: '▣' },
     { id: 'scheduler', label: 'Scheduler', icon: '▦' },
     { id: 'business', label: 'Business', icon: '▦' },
     { id: 'ai', label: 'AI Doctor', icon: '✦' },
@@ -1024,6 +1026,15 @@ function Dashboard({ user }) {
               )}
             </form>
           </section>
+        )}
+
+        {active === 'cv' && (
+          <CvPortfolio
+            user={user}
+            profile={profile}
+            skills={skills}
+            workRecords={workRecords}
+          />
         )}
 
         {active === 'skills' && (
