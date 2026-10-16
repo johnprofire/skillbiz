@@ -551,3 +551,259 @@
 .bm-submit:hover {
   background: #1d65c1;
 }
+
+/* ==========================================
+   BUSINESS MANAGER — FINAL UI/UX POLISH
+   ========================================== */
+
+.bm {
+  width: 100%;
+  min-width: 0;
+  color: #f1f5ff;
+  -webkit-font-smoothing: antialiased;
+}
+
+.bm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.bm-header h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.bm-header p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.bm-panel {
+  min-width: 0;
+  padding: clamp(16px, 2.5vw, 24px);
+  margin-bottom: 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.bm-panel h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.bm-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding: 5px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  border: 1px solid #354663;
+  border-radius: 13px;
+  background: #152239;
+}
+
+.bm-tabs button {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 10px 15px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease,
+    border-color 160ms ease, transform 160ms ease;
+}
+
+.bm-tabs button:hover {
+  border-color: #405372;
+}
+
+.bm-tabs button.active {
+  box-shadow: 0 3px 10px rgba(44, 123, 229, 0.25);
+}
+
+.bm button {
+  transition: background-color 160ms ease, border-color 160ms ease,
+    color 160ms ease, box-shadow 160ms ease;
+}
+
+.bm button:focus-visible {
+  outline: 2px solid #69a7ff;
+  outline-offset: 3px;
+}
+
+.bm-form {
+  display: grid;
+  gap: 16px;
+}
+
+.bm-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.bm-form input,
+.bm-form select,
+.bm-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid #405372;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.95rem;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.bm-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.bm-form input:focus,
+.bm-form select:focus,
+.bm-form textarea:focus {
+  outline: none;
+  border-color: #2c7be5;
+  box-shadow: 0 0 0 3px rgba(44, 123, 229, 0.2);
+}
+
+.bm-submit,
+.bm-refresh {
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bm-submit:hover {
+  box-shadow: 0 5px 14px rgba(44, 123, 229, 0.25);
+}
+
+.bm-submit:active,
+.bm-refresh:active {
+  transform: translateY(1px);
+}
+
+.bm-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+}
+
+.bm-table th,
+.bm-table td {
+  padding: 13px 15px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid #354663;
+}
+
+.bm-table th {
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.bm-table tbody tr {
+  transition: background-color 150ms ease;
+}
+
+.bm-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.bm-table tbody tr:hover {
+  background: #263957;
+}
+
+.bm-placeholder {
+  padding: 22px;
+  border: 1px dashed #405372;
+  border-radius: 12px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.bm input:disabled,
+.bm select:disabled,
+.bm textarea:disabled,
+.bm button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (min-width: 900px) {
+  .bm-panel {
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .bm-header {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 18px;
+  }
+
+  .bm-header button {
+    max-width: 100%;
+  }
+
+  .bm-tabs {
+    margin-right: -2px;
+    margin-bottom: 18px;
+  }
+
+  .bm-panel {
+    padding: 15px;
+    margin-bottom: 16px;
+    border-radius: 13px;
+  }
+
+  .bm-table {
+    font-size: 0.84rem;
+  }
+
+  .bm-table th,
+  .bm-table td {
+    padding: 11px 12px;
+  }
+
+  .bm-submit,
+  .bm-refresh {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bm *,
+  .bm *::before,
+  .bm *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
