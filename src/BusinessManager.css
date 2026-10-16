@@ -1044,3 +1044,58 @@
     min-width: 560px;
   }
 }
+
+/* FIX: Business Overview summary cards */
+.bm .bm-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.bm .bm-stats .bm-card {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  padding: 18px;
+  background: #202e49 !important;
+  color: #f1f5ff !important;
+  border: 1px solid #354663;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+  overflow-wrap: anywhere;
+}
+
+.bm .bm-stats .bm-card span {
+  display: block;
+  color: #c5d1e5 !important;
+  margin-bottom: 12px;
+}
+
+.bm .bm-stats .bm-card strong {
+  display: block;
+  color: #ffffff !important;
+  font-size: clamp(18px, 4vw, 25px);
+  font-weight: 750;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.bm .bm-stats .bm-card small {
+  display: block;
+  margin-top: 12px;
+  color: #c5d1e5 !important;
+  line-height: 1.5;
+}
+
+@media (max-width: 360px) {
+  .bm .bm-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .bm .bm-stats .bm-card {
+    padding: 15px;
+  }
+}
