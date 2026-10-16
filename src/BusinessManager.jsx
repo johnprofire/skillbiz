@@ -7,6 +7,9 @@ export default function BusinessManager({ user }) {
   const [sales, setSales] = useState([])
   const [expenses, setExpenses] = useState([])
   const [products, setProducts] = useState([])
+  const [editingProduct, setEditingProduct] = useState(null)
+  const [selectedStockProduct, setSelectedStockProduct] = useState(null)
+  const [stockMovements, setStockMovements] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
@@ -16,7 +19,7 @@ export default function BusinessManager({ user }) {
     setLoading(true)
     setError('')
 
-    const [salesResult, expensesResult, productsResult] =
+    const [salesResult, expensesResult, productsResult, movementsResult] =
       await Promise.all([
         supabase.from('skillbiz_sales')
           .select('*').eq('user_id', user.id)
@@ -27,12 +30,16 @@ export default function BusinessManager({ user }) {
         supabase.from('skillbiz_products')
           .select('*').eq('user_id', user.id)
           .order('created_at', { ascending: false }),
+        supabase.from('skillbiz_stock_movements')
+          .select('*').eq('user_id', user.id)
+          .order('created_at', { ascending: false }),
       ])
 
     const failed = [
       salesResult.error,
       expensesResult.error,
       productsResult.error,
+      movementsResult.error,
     ].find(Boolean)
 
     if (failed) {
@@ -41,6 +48,7 @@ export default function BusinessManager({ user }) {
       setSales(salesResult.data || [])
       setExpenses(expensesResult.data || [])
       setProducts(productsResult.data || [])
+      setStockMovements(movementsResult.data || [])
     }
 
     setLoading(false)
@@ -77,6 +85,97 @@ export default function BusinessManager({ user }) {
       Number(product.low_stock_threshold)
   ).length
 
+  const productMargins = products.map(product => {
+    const cost = Number(product.cost_price) || 0
+    const price = Number(product.selling_price) || 0
+    const profit = price - cost
+
+    return {
+      ...product,
+      estimatedProfit: profit,
+      marginPercent: price > 0 ? (profit / price) * 100 : 0
+    }
+  })
+
+  const currentMonth = new Date().toLocaleDateString('en-CA').slice(0, 7)
+
+  const monthlySales = sales
+    .filter(sale => String(sale.sale_date || '').slice(0, 7) === currentMonth)
+    .reduce((sum, sale) => sum + Number(sale.total_amount || 0), 0)
+
+  const monthlyExpenses = expenses
+    .filter(expense => String(expense.expense_date || '').slice(0, 7) === currentMonth)
+    .reduce((sum, expense) => sum + Number(expense.amount || 0), 0)
+
+  const expenseBreakdown = Object.values(
+    expenses.reduce((groups, expense) => {
+      const category = expense.category || 'Other'
+      if (!groups[category]) {
+        groups[category] = { category, total: 0, count: 0 }
+      }
+      groups[category].total += Number(expense.amount) || 0
+      groups[category].count += 1
+      return groups
+    }, {})
+  ).sort((a, b) => b.total - a.total)
+
+  const today = new Date()
+  const dateKey = date => {
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const day = String(date.getDate()).padStart(2, '0')
+    return `${year}-${month}-${day}`
+  }
+
+  const lastSevenDays = Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(today)
+    date.setDate(today.getDate() - (6 - index))
+    const key = dateKey(date)
+    const daySales = sales
+      .filter(sale => sale.sale_date === key)
+      .reduce((sum, sale) => sum + Number(sale.total_amount || 0), 0)
+
+    return {
+      date: key,
+      label: date.toLocaleDateString('en-NG', {
+        weekday: 'short',
+        day: 'numeric'
+      }),
+      total: daySales
+    }
+  })
+
+  const bestSalesDay = lastSevenDays.reduce(
+    (best, day) => day.total > best.total ? day : best,
+    { date: '', label: 'No sales yet', total: 0 }
+  )
+
+  const exportCsv = (filename, rows) => {
+    if (!rows.length) {
+      setError('There are no records to export yet.')
+      return
+    }
+
+    const escapeCsv = value => {
+      const text = String(value ?? '')
+      return '"' + text.replace(/"/g, '""') + '"'
+    }
+
+    const csv = rows.map(row => row.map(escapeCsv).join(',')).join('\\r\\n')
+    const blob = new Blob(['\\uFEFF', csv], {
+      type: 'text/csv;charset=utf-8;'
+    })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = filename
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    URL.revokeObjectURL(url)
+    setError('')
+  }
+
   return (
     <div className="bm">
       <header className="bm-header">
@@ -91,7 +190,7 @@ export default function BusinessManager({ user }) {
       </header>
 
       <nav className="bm-tabs">
-        {['Overview', 'Sales', 'Expenses', 'Inventory'].map(item => (
+        {['Overview', 'Sales', 'Expenses', 'Inventory', 'Stock History', 'Reports'].map(item => (
           <button
             key={item}
             className={tab === item ? 'active' : ''}
@@ -139,6 +238,65 @@ export default function BusinessManager({ user }) {
                   <small>{lowStock} low-stock items</small>
                 </article>
               </div>
+
+              <div className="bm-stats">
+                <article className="bm-card">
+                  <span>Sales This Month</span>
+                  <strong>{money(monthlySales)}</strong>
+                  <small>Recorded sales this month</small>
+                </article>
+
+                <article className="bm-card">
+                  <span>Expenses This Month</span>
+                  <strong>{money(monthlyExpenses)}</strong>
+                  <small>Recorded expenses this month</small>
+                </article>
+
+                <article className="bm-card">
+                  <span>Monthly Difference</span>
+                  <strong>{money(monthlySales - monthlyExpenses)}</strong>
+                  <small>Before other unrecorded costs</small>
+                </article>
+              </div>
+
+              <section className="bm-panel">
+                <h3>Product Profit Margins</h3>
+                <p>
+                  Estimated profit per item, based on current recorded
+                  cost and selling prices.
+                </p>
+
+                {productMargins.length === 0 ? (
+                  <div className="bm-placeholder">
+                    Add products to view their estimated profit margins.
+                  </div>
+                ) : (
+                  <div className="bm-table-wrap">
+                    <table className="bm-table">
+                      <thead>
+                        <tr>
+                          <th>Product</th>
+                          <th>Cost Price</th>
+                          <th>Selling Price</th>
+                          <th>Profit per Item</th>
+                          <th>Margin</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {productMargins.map(product => (
+                          <tr key={product.id}>
+                            <td>{product.name}</td>
+                            <td>{money(product.cost_price)}</td>
+                            <td>{money(product.selling_price)}</td>
+                            <td>{money(product.estimatedProfit)}</td>
+                            <td>{product.marginPercent.toFixed(1)}%</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </section>
 
               <section className="bm-panel">
                 <h3>Business Snapshot</h3>
@@ -470,6 +628,198 @@ export default function BusinessManager({ user }) {
                 </button>
               </form>
 
+              {editingProduct && (
+                <div className="bm-panel">
+                  <h3>Edit Product</h3>
+
+                  <form className="bm-form" onSubmit={async (event) => {
+                    event.preventDefault()
+                    const form = event.currentTarget
+                    const data = new FormData(form)
+                    const name = String(data.get('name') || '').trim()
+                    const sku = String(data.get('sku') || '').trim()
+                    const cost = Number(data.get('cost_price'))
+                    const price = Number(data.get('selling_price'))
+                    const quantity = Number(data.get('quantity'))
+                    const threshold = Number(data.get('low_stock_threshold'))
+
+                    if (
+                      !user?.id ||
+                      !name ||
+                      !Number.isFinite(cost) || cost < 0 ||
+                      !Number.isFinite(price) || price < 0 ||
+                      !Number.isInteger(quantity) || quantity < 0 ||
+                      !Number.isInteger(threshold) || threshold < 0
+                    ) {
+                      setError('Enter valid product values. Quantity and alert level must be whole numbers.')
+                      return
+                    }
+
+                    const { error: updateError } = await supabase
+                      .from('skillbiz_products')
+                      .update({
+                        name,
+                        sku: sku || null,
+                        cost_price: cost,
+                        selling_price: price,
+                        quantity,
+                        low_stock_threshold: threshold,
+                        updated_at: new Date().toISOString()
+                      })
+                      .eq('id', editingProduct.id)
+                      .eq('user_id', user.id)
+
+                    if (updateError) {
+                      setError(updateError.message)
+                      return
+                    }
+
+                    setEditingProduct(null)
+                    setError('')
+                    await loadData()
+                  }}>
+                    <label>
+                      Product name
+                      <input name="name" required maxLength="120"
+                        defaultValue={editingProduct.name} />
+                    </label>
+
+                    <label>
+                      SKU code (optional)
+                      <input name="sku" maxLength="80"
+                        defaultValue={editingProduct.sku || ''} />
+                    </label>
+
+                    <div className="bm-form-row">
+                      <label>
+                        Cost price (₦)
+                        <input name="cost_price" type="number" min="0"
+                          step="0.01" required
+                          defaultValue={editingProduct.cost_price} />
+                      </label>
+
+                      <label>
+                        Selling price (₦)
+                        <input name="selling_price" type="number" min="0"
+                          step="0.01" required
+                          defaultValue={editingProduct.selling_price} />
+                      </label>
+                    </div>
+
+                    <div className="bm-form-row">
+                      <label>
+                        Quantity in stock
+                        <input name="quantity" type="number" min="0"
+                          step="1" required
+                          defaultValue={editingProduct.quantity} />
+                      </label>
+
+                      <label>
+                        Low-stock alert level
+                        <input name="low_stock_threshold" type="number"
+                          min="0" step="1" required
+                          defaultValue={editingProduct.low_stock_threshold} />
+                      </label>
+                    </div>
+
+                    <div className="bm-form-row">
+                      <button className="bm-submit" type="submit">
+                        Save Changes
+                      </button>
+                      <button type="button" className="bm-refresh"
+                        onClick={() => setEditingProduct(null)}>
+                        Cancel
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              )}
+
+              {selectedStockProduct && (
+                <div className="bm-panel">
+                  <h3>Adjust Stock: {selectedStockProduct.name}</h3>
+                  <p>
+                    Current quantity: <strong>{selectedStockProduct.quantity}</strong>.
+                    Enter a positive number to add stock or a negative number
+                    to remove stock.
+                  </p>
+
+                  <form className="bm-form" onSubmit={async (event) => {
+                    event.preventDefault()
+                    const form = event.currentTarget
+                    const data = new FormData(form)
+                    const change = Number(data.get('quantity_change'))
+                    const reason = String(data.get('reason') || '').trim()
+
+                    if (
+                      !user?.id ||
+                      !Number.isInteger(change) ||
+                      change === 0 ||
+                      !reason ||
+                      reason.length > 250
+                    ) {
+                      setError('Enter a non-zero whole-number stock change and a reason of up to 250 characters.')
+                      return
+                    }
+
+                    const { error: adjustError } = await supabase.rpc(
+                      'adjust_skillbiz_stock',
+                      {
+                        p_product_id: selectedStockProduct.id,
+                        p_change: change,
+                        p_reason: reason
+                      }
+                    )
+
+                    if (adjustError) {
+                      setError(adjustError.message)
+                      return
+                    }
+
+                    setSelectedStockProduct(null)
+                    setError('')
+                    await loadData()
+                  }}>
+                    <label>
+                      Quantity change (+ to add, - to remove)
+                      <input
+                        name="quantity_change"
+                        type="number"
+                        step="1"
+                        required
+                        placeholder="e.g. 10 or -2"
+                      />
+                    </label>
+
+                    <label>
+                      Reason
+                      <select name="reason" required defaultValue="">
+                        <option value="" disabled>Select a reason</option>
+                        <option value="New stock received">New stock received</option>
+                        <option value="Items sold">Items sold</option>
+                        <option value="Damaged goods">Damaged goods</option>
+                        <option value="Stock correction">Stock correction</option>
+                        <option value="Returned goods">Returned goods</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </label>
+
+                    <div className="bm-form-row">
+                      <button className="bm-submit" type="submit">
+                        Save Stock Adjustment
+                      </button>
+                      <button
+                        type="button"
+                        className="bm-refresh"
+                        onClick={() => setSelectedStockProduct(null)}
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              )}
+
               <h3>Product Inventory ({products.length})</h3>
 
               {products.length === 0 ? (
@@ -487,6 +837,7 @@ export default function BusinessManager({ user }) {
                         <th>Cost Price</th>
                         <th>Selling Price</th>
                         <th>Stock Status</th>
+                        <th>Actions</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -503,6 +854,29 @@ export default function BusinessManager({ user }) {
                               ? '⚠️ Low stock'
                               : 'In stock'}
                           </td>
+                          <td>
+                            <button
+                              type="button"
+                              className="bm-refresh"
+                              onClick={() => {
+                                setEditingProduct(product)
+                                setError('')
+                              }}
+                            >
+                              Edit
+                            </button>
+                            {' '}
+                            <button
+                              type="button"
+                              className="bm-refresh"
+                              onClick={() => {
+                                setSelectedStockProduct(product)
+                                setError('')
+                              }}
+                            >
+                              Adjust Stock
+                            </button>
+                          </td>
                         </tr>
                       ))}
                     </tbody>
@@ -515,6 +889,210 @@ export default function BusinessManager({ user }) {
                 <br />
                 Products requiring restocking: <strong>{lowStock}</strong>
               </div>
+            </section>
+          )}
+
+          {tab === 'Reports' && (
+            <section className="bm-panel">
+              <h3>Business Reports</h3>
+              <p>Understand your recent sales, spending and business records.</p>
+
+              <div className="bm-stats">
+                <article className="bm-card">
+                  <span>Sales — last 7 days</span>
+                  <strong>{money(lastSevenDays.reduce((sum, day) => sum + day.total, 0))}</strong>
+                </article>
+                <article className="bm-card">
+                  <span>Best sales day</span>
+                  <strong>{bestSalesDay.label}</strong>
+                  <small>{money(bestSalesDay.total)}</small>
+                </article>
+                <article className="bm-card">
+                  <span>All-time estimated balance</span>
+                  <strong>{money(revenue - spending)}</strong>
+                </article>
+                <article className="bm-card">
+                  <span>Inventory cost value</span>
+                  <strong>{money(stockValue)}</strong>
+                </article>
+              </div>
+
+              <h3>Sales Trends — Last 7 Days</h3>
+              {lastSevenDays.map(day => {
+                const maxSales = Math.max(
+                  1,
+                  ...lastSevenDays.map(item => item.total)
+                )
+                const width = (day.total / maxSales) * 100
+
+                return (
+                  <div key={day.date} style={{ marginBottom: '16px' }}>
+                    <div style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      gap: '12px',
+                      marginBottom: '5px'
+                    }}>
+                      <span>{day.label}</span>
+                      <strong>{money(day.total)}</strong>
+                    </div>
+                    <div style={{
+                      height: '10px',
+                      background: 'var(--border-color, #e5e7eb)',
+                      borderRadius: '8px',
+                      overflow: 'hidden'
+                    }}>
+                      <div style={{
+                        width: `${width}%`,
+                        height: '100%',
+                        background: 'var(--accent, #2c7be5)',
+                        borderRadius: '8px'
+                      }} />
+                    </div>
+                  </div>
+                )
+              })}
+
+              <h3>Expense Breakdown by Category</h3>
+              {expenseBreakdown.length === 0 ? (
+                <div className="bm-placeholder">
+                  No expenses recorded yet. Add expenses to see the breakdown.
+                </div>
+              ) : (
+                <div className="bm-table-wrap">
+                  <table className="bm-table">
+                    <thead>
+                      <tr>
+                        <th>Category</th>
+                        <th>Records</th>
+                        <th>Total spent</th>
+                        <th>Share of expenses</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {expenseBreakdown.map(item => (
+                        <tr key={item.category}>
+                          <td>{item.category}</td>
+                          <td>{item.count}</td>
+                          <td>{money(item.total)}</td>
+                          <td>
+                            {spending > 0
+                              ? `${((item.total / spending) * 100).toFixed(1)}%`
+                              : '0%'}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              <h3>Export Your Business Data</h3>
+              <p>Download CSV files that can be opened in Excel or Google Sheets.</p>
+              <div className="bm-form">
+                <button
+                  type="button"
+                  className="bm-submit"
+                  onClick={() => exportCsv('skillbiz-sales.csv', [
+                    ['Date', 'Product or Service', 'Quantity', 'Unit Price', 'Total', 'Payment Method', 'Notes'],
+                    ...sales.map(item => [
+                      item.sale_date,
+                      item.product_name,
+                      item.quantity,
+                      item.unit_price,
+                      item.total_amount,
+                      item.payment_method,
+                      item.notes
+                    ])
+                  ])}
+                >
+                  Export Sales CSV
+                </button>
+                <button
+                  type="button"
+                  className="bm-submit"
+                  onClick={() => exportCsv('skillbiz-expenses.csv', [
+                    ['Date', 'Category', 'Description', 'Amount'],
+                    ...expenses.map(item => [
+                      item.expense_date,
+                      item.category,
+                      item.description,
+                      item.amount
+                    ])
+                  ])}
+                >
+                  Export Expenses CSV
+                </button>
+                <button
+                  type="button"
+                  className="bm-submit"
+                  onClick={() => exportCsv('skillbiz-stock-history.csv', [
+                    ['Date', 'Product', 'Quantity Change', 'Quantity Before', 'Quantity After', 'Reason'],
+                    ...stockMovements.map(item => [
+                      item.created_at,
+                      products.find(product => product.id === item.product_id)?.name || 'Product unavailable',
+                      item.quantity_change,
+                      item.quantity_before,
+                      item.quantity_after,
+                      item.reason
+                    ])
+                  ])}
+                >
+                  Export Stock History CSV
+                </button>
+              </div>
+            </section>
+          )}
+
+          {tab === 'Stock History' && (
+            <section className="bm-panel">
+              <h3>Stock Movement History</h3>
+              <p>Review recorded stock additions and removals.</p>
+
+              {stockMovements.length === 0 ? (
+                <div className="bm-placeholder">
+                  No stock adjustments recorded yet. Use Adjust Stock in
+                  Inventory to record your first movement.
+                </div>
+              ) : (
+                <div className="bm-table-wrap">
+                  <table className="bm-table">
+                    <thead>
+                      <tr>
+                        <th>Date</th>
+                        <th>Product</th>
+                        <th>Change</th>
+                        <th>Before</th>
+                        <th>After</th>
+                        <th>Reason</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {stockMovements.map(movement => {
+                        const product = products.find(
+                          item => item.id === movement.product_id
+                        )
+
+                        return (
+                          <tr key={movement.id}>
+                            <td>
+                              {new Date(movement.created_at).toLocaleString()}
+                            </td>
+                            <td>{product?.name || 'Product unavailable'}</td>
+                            <td>
+                              {Number(movement.quantity_change) > 0 ? '+' : ''}
+                              {movement.quantity_change}
+                            </td>
+                            <td>{movement.quantity_before}</td>
+                            <td>{movement.quantity_after}</td>
+                            <td>{movement.reason}</td>
+                          </tr>
+                        )
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </section>
           )}
         </>
