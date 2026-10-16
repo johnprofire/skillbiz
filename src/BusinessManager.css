@@ -943,3 +943,104 @@
   color: #f1f5ff;
 }
 
+
+/* Business Manager overview: consistent dark cards and readable figures */
+.bm .bm-panel {
+  color: #f1f5ff;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bm .bm-panel > div {
+  min-width: 0;
+}
+
+/* Overview summary cards */
+.bm .bm-panel > div > div,
+.bm .bm-panel [class*="stat"],
+.bm .bm-panel [class*="metric"],
+.bm .bm-panel [class*="summary"] {
+  min-width: 0;
+}
+
+/* Ensure common summary-card elements use the dark theme */
+.bm .bm-panel [class*="stat"] > *,
+.bm .bm-panel [class*="metric"] > *,
+.bm .bm-panel [class*="summary"] > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bm .bm-panel [class*="stat"],
+.bm .bm-panel [class*="metric"],
+.bm .bm-panel [class*="summary"] {
+  color: #f1f5ff;
+}
+
+.bm .bm-panel [class*="stat"] strong,
+.bm .bm-panel [class*="metric"] strong,
+.bm .bm-panel [class*="summary"] strong,
+.bm .bm-panel [class*="stat"] h2,
+.bm .bm-panel [class*="metric"] h2 {
+  color: #ffffff !important;
+}
+
+/* Keep business tables readable */
+.bm .bm-panel table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bm .bm-panel th {
+  background: #18263e;
+  color: #dce6f7;
+}
+
+.bm .bm-panel td {
+  color: #e4ebf8;
+  border-color: #354663;
+}
+
+/* Mobile-safe page and panels */
+.bm,
+.bm * {
+  box-sizing: border-box;
+}
+
+.bm {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.bm .bm-panel {
+  overflow-x: auto;
+}
+
+.bm .bm-tabs {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.bm .bm-tabs button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .bm {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .bm .bm-panel {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .bm .bm-panel table {
+    min-width: 560px;
+  }
+}
