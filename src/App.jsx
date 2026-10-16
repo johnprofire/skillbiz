@@ -4,6 +4,7 @@ import LandingPage from './LandingPage.jsx'
 import AiDoctor from './AiDoctor.jsx'
 import Scheduler from './Scheduler.jsx'
 import CvPortfolio from './CvPortfolio.jsx'
+import BusinessManager from './BusinessManager.jsx'
 import { useAuth } from './lib/AuthContext.jsx'
 import { supabase } from './lib/supabase'
 import './App.css'
@@ -1298,6 +1299,8 @@ function Dashboard({ user }) {
 
         {active === 'business' && (
           <section className="business-page">
+            <BusinessManager user={user} />
+
             <div className="page-heading">
               <span className="section-label">BUSINESS CENTER</span>
               <h2>Business</h2>
