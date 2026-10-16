@@ -12,6 +12,9 @@ export default function BusinessManager({ user }) {
   const [stockMovements, setStockMovements] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [saleType, setSaleType] = useState('service')
+  const [selectedSaleProductId, setSelectedSaleProductId] = useState('')
+  const [unitPrice, setUnitPrice] = useState('')
 
   async function loadData() {
     if (!user?.id) return
@@ -314,7 +317,7 @@ export default function BusinessManager({ user }) {
           {tab === 'Sales' && (
             <section className="bm-panel">
               <h3>Record a Sale</h3>
-              <p>Enter a product or service sold to a customer.</p>
+              <p>Record a service or sell an inventory product.</p>
 
               <form className="bm-form" onSubmit={async (event) => {
                 event.preventDefault()
@@ -322,39 +325,151 @@ export default function BusinessManager({ user }) {
                 const data = new FormData(form)
                 const quantity = Number(data.get('quantity'))
                 const price = Number(data.get('unit_price'))
+                const notes = String(data.get('notes') || '').trim()
+                const paymentMethod = String(data.get('payment_method') || '')
+                const saleDate = String(data.get('sale_date') || '')
+                const productId = String(data.get('product_id') || '')
+                const selectedProduct = products.find(
+                  product => product.id === productId
+                )
 
-                if (!user?.id || quantity <= 0 || price < 0) {
+                if (!user?.id || !Number.isInteger(quantity) ||
+                    quantity <= 0 || !Number.isFinite(price) || price < 0) {
                   setError('Enter a valid quantity and price.')
                   return
                 }
 
-                const { error: saveError } = await supabase
-                  .from('skillbiz_sales')
-                  .insert([{
-                    user_id: user.id,
-                    product_name: String(data.get('product_name')).trim(),
-                    quantity,
-                    unit_price: price,
-                    total_amount: quantity * price,
-                    payment_method: data.get('payment_method'),
-                    sale_date: data.get('sale_date'),
-                    notes: String(data.get('notes') || '').trim()
-                  }])
+                if (saleType === 'product') {
+                  if (!selectedProduct) {
+                    setError('Select an inventory product.')
+                    return
+                  }
 
-                if (saveError) {
-                  setError(saveError.message)
-                  return
+                  if (quantity > Number(selectedProduct.quantity)) {
+                    setError(
+                      `Only ${selectedProduct.quantity} item(s) are available.`
+                    )
+                    return
+                  }
+
+                  const { error: saveError } = await supabase.rpc(
+                    'record_skillbiz_sale',
+                    {
+                      p_product_id: selectedProduct.id,
+                      p_quantity: quantity,
+                      p_unit_price: price,
+                      p_payment_method: paymentMethod,
+                      p_sale_date: saleDate,
+                      p_notes: notes || null,
+                    }
+                  )
+
+                  if (saveError) {
+                    setError(saveError.message)
+                    return
+                  }
+                } else {
+                  const productName = String(
+                    data.get('product_name') || ''
+                  ).trim()
+
+                  if (!productName) {
+                    setError('Enter the service name.')
+                    return
+                  }
+
+                  const { error: saveError } = await supabase
+                    .from('skillbiz_sales')
+                    .insert([{
+                      user_id: user.id,
+                      product_name: productName,
+                      quantity,
+                      unit_price: price,
+                      total_amount: quantity * price,
+                      payment_method: paymentMethod,
+                      sale_date: saleDate,
+                      notes,
+                    }])
+
+                  if (saveError) {
+                    setError(saveError.message)
+                    return
+                  }
                 }
 
                 form.reset()
+                setSaleType('service')
+                setSelectedSaleProductId('')
+                setUnitPrice('')
                 setError('')
                 await loadData()
               }}>
                 <label>
-                  Product or service
-                  <input name="product_name" required maxLength="120"
-                    placeholder="e.g. Graphic design" />
+                  Sale type
+                  <select
+                    name="sale_type"
+                    value={saleType}
+                    onChange={event => {
+                      setSaleType(event.target.value)
+                      setSelectedSaleProductId('')
+                      setUnitPrice('')
+                    }}
+                  >
+                    <option value="service">Service</option>
+                    <option value="product">Physical product</option>
+                  </select>
                 </label>
+
+                {saleType === 'product' ? (
+                  <label>
+                    Inventory product
+                    <select
+                      name="product_id"
+                      value={selectedSaleProductId}
+                      required
+                      onChange={event => {
+                        const id = event.target.value
+                        const product = products.find(
+                          item => item.id === id
+                        )
+                        setSelectedSaleProductId(id)
+                        setUnitPrice(
+                          product ? String(product.selling_price) : ''
+                        )
+                      }}
+                    >
+                      <option value="">Choose a product</option>
+                      {products.map(product => (
+                        <option
+                          key={product.id}
+                          value={product.id}
+                          disabled={Number(product.quantity) <= 0}
+                        >
+                          {product.name} — {product.quantity} available
+                        </option>
+                      ))}
+                    </select>
+                    {selectedSaleProductId && (
+                      <small>
+                        Available stock: {
+                          products.find(
+                            item => item.id === selectedSaleProductId
+                          )?.quantity ?? 0
+                        }
+                      </small>
+                    )}
+                  </label>
+                ) : (
+                  <label>
+                    Service name
+                    <input
+                      name="product_name"
+                      required
+                      maxLength="120"
+                      placeholder="e.g. Graphic design"
+                    />
+                  </label>
+                )}
 
                 <div className="bm-form-row">
                   <label>
@@ -364,8 +479,16 @@ export default function BusinessManager({ user }) {
                   </label>
                   <label>
                     Price per item (₦)
-                    <input name="unit_price" type="number" min="0"
-                      step="0.01" required placeholder="0.00" />
+                    <input
+                      name="unit_price"
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      required
+                      value={unitPrice}
+                      onChange={event => setUnitPrice(event.target.value)}
+                      placeholder="0.00"
+                    />
                   </label>
                 </div>
 
@@ -849,10 +972,12 @@ export default function BusinessManager({ user }) {
                           <td>{money(product.cost_price)}</td>
                           <td>{money(product.selling_price)}</td>
                           <td>
-                            {Number(product.quantity) <=
-                            Number(product.low_stock_threshold)
-                              ? '⚠️ Low stock'
-                              : 'In stock'}
+                            {Number(product.quantity) <= 0
+                              ? '🔴 Out of stock'
+                              : Number(product.quantity) <=
+                                Number(product.low_stock_threshold)
+                                ? '⚠️ Low stock'
+                                : '🟢 In stock'}
                           </td>
                           <td>
                             <button
