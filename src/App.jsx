@@ -559,6 +559,29 @@ function Dashboard({ user }) {
         </div>
       </aside>
 
+      <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
+        {[
+          { id: 'dashboard', label: 'Home', icon: '⌂' },
+          { id: 'skills', label: 'Skills', icon: '◆' },
+          { id: 'work', label: 'Work', icon: '▤' },
+          { id: 'business', label: 'Business', icon: '▦' },
+          { id: 'ai', label: 'AI Doctor', icon: '✦' },
+        ].map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className={active === item.id ? 'active' : ''}
+            onClick={() => setActive(item.id)}
+            aria-current={active === item.id ? 'page' : undefined}
+          >
+            <span className="mobile-nav-icon" aria-hidden="true">
+              {item.icon}
+            </span>
+            <span className="mobile-nav-label">{item.label}</span>
+          </button>
+        ))}
+      </nav>
+
       <main className="main-content">
 
         <header className="topbar">
