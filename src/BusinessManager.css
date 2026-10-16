@@ -807,3 +807,139 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Business Reports: dark cards, readable numbers, mobile-safe layout */
+.bm .bm-panel,
+.bm .bm-panel * {
+  box-sizing: border-box;
+}
+
+.bm .bm-panel {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Report summary cards */
+.bm .bm-panel .bm-stats,
+.bm .bm-panel .bm-report-stats,
+.bm .bm-panel .bm-report-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.bm .bm-panel .bm-stats > *,
+.bm .bm-panel .bm-report-stats > *,
+.bm .bm-panel .bm-report-grid > *,
+.bm .bm-panel .bm-stat-card,
+.bm .bm-panel .bm-report-card,
+.bm .bm-panel .stat-card {
+  min-width: 0;
+  max-width: 100%;
+  background: #18263e !important;
+  color: #f1f5ff !important;
+  border: 1px solid #354663;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
+  overflow-wrap: anywhere;
+}
+
+.bm .bm-panel .bm-stats > *,
+.bm .bm-panel .bm-report-stats > *,
+.bm .bm-panel .bm-report-grid > * {
+  padding: 16px;
+}
+
+.bm .bm-panel .bm-stats *,
+.bm .bm-panel .bm-report-stats *,
+.bm .bm-panel .bm-report-grid *,
+.bm .bm-panel .bm-stat-card *,
+.bm .bm-panel .bm-report-card *,
+.bm .bm-panel .stat-card * {
+  max-width: 100%;
+}
+
+.bm .bm-panel .bm-stats strong,
+.bm .bm-panel .bm-report-stats strong,
+.bm .bm-panel .bm-report-grid strong,
+.bm .bm-panel .bm-stat-card strong,
+.bm .bm-panel .bm-report-card strong,
+.bm .bm-panel .stat-card strong {
+  color: #ffffff !important;
+  font-size: clamp(17px, 4vw, 25px);
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.bm .bm-panel .bm-stats p,
+.bm .bm-panel .bm-report-stats p,
+.bm .bm-panel .bm-report-grid p,
+.bm .bm-panel .bm-stat-card p,
+.bm .bm-panel .bm-report-card p,
+.bm .bm-panel .stat-card p {
+  color: #c5d1e5 !important;
+}
+
+/* Prevent charts and trend rows from forcing page-wide overflow */
+.bm .bm-panel > *,
+.bm .bm-panel section,
+.bm .bm-panel .bm-chart,
+.bm .bm-panel .bm-trend {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bm .bm-panel {
+  overflow-x: hidden;
+}
+
+/* Keep report tabs usable on narrow phones */
+.bm .bm-tabs {
+  display: flex;
+  gap: 10px;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.bm .bm-tabs button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* Smaller screens */
+@media (max-width: 480px) {
+  .bm .bm-panel .bm-stats,
+  .bm .bm-panel .bm-report-stats,
+  .bm .bm-panel .bm-report-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .bm .bm-panel .bm-stats > *,
+  .bm .bm-panel .bm-report-stats > *,
+  .bm .bm-panel .bm-report-grid > * {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 350px) {
+  .bm .bm-panel .bm-stats,
+  .bm .bm-panel .bm-report-stats,
+  .bm .bm-panel .bm-report-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Preserve the existing report panel's readable headings */
+.bm .bm-panel h3,
+.bm .bm-panel h4 {
+  color: #f1f5ff;
+}
+
