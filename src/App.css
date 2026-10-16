@@ -5352,3 +5352,250 @@ button {
     padding-left: 3px;
   }
 }
+
+
+/* SkillBiz mobile CV and scheduler usability fix */
+@media (max-width: 800px) {
+  .main-content {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin-left: 0;
+    padding: 18px 12px 100px;
+    overflow-x: hidden;
+  }
+
+  .mobile-bottom-nav {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0;
+    padding: 7px 2px calc(7px + env(safe-area-inset-bottom));
+  }
+
+  .mobile-bottom-nav button {
+    min-width: 0;
+    padding: 6px 1px;
+  }
+
+  .mobile-nav-label {
+    font-size: 9px;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .mobile-nav-icon {
+    font-size: 17px;
+  }
+
+  .main-content img,
+  .main-content input,
+  .main-content textarea,
+  .main-content select,
+  .main-content button {
+    max-width: 100%;
+  }
+}
+
+/* SkillBiz mobile CV and scheduler responsive refinement */
+
+/* SkillBiz mobile CV and scheduler responsive refinement */
+@media screen and (max-width: 800px) {
+  .cv-page,
+  .scheduler-page {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .cv-page *,
+  .scheduler-page * {
+    box-sizing: border-box;
+  }
+
+  .cv-heading {
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .cv-heading h1 {
+    font-size: clamp(1.45rem, 6vw, 2rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .cv-heading > p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .cv-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+
+  .cv-tabs button {
+    min-width: 0;
+    padding: 10px 8px;
+  }
+
+  .cv-toolbar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .cv-toolbar button,
+  .cv-editor-actions button {
+    min-height: 42px;
+  }
+
+  .cv-document {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 18px 14px;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  .cv-document-top {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .cv-document-top h2 {
+    font-size: clamp(1.25rem, 5vw, 1.7rem);
+    overflow-wrap: anywhere;
+  }
+
+  .cv-document-top h3,
+  .cv-block > h3 {
+    overflow-wrap: anywhere;
+  }
+
+  .cv-skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .cv-portfolio-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cv-portfolio-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .cv-editor {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 16px 12px;
+  }
+
+  .cv-editor form {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .cv-editor label {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .cv-editor input,
+  .cv-editor textarea,
+  .cv-editor select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  .cv-editor-actions {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .scheduler-heading {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .scheduler-toolbar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .scheduler-navigation,
+  .scheduler-views {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  .scheduler-calendar {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .scheduler-appointment-form {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .scheduler-appointment-form input,
+  .scheduler-appointment-form textarea,
+  .scheduler-appointment-form select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  .scheduler-form-times,
+  .scheduler-form-actions {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .scheduler-work-list,
+  .scheduler-work-item {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  .cv-document {
+    padding: 14px 10px;
+  }
+
+  .cv-block {
+    margin-top: 18px;
+  }
+
+  .cv-editor {
+    padding: 14px 10px;
+  }
+
+  .scheduler-calendar {
+    font-size: 12px;
+  }
+}
+

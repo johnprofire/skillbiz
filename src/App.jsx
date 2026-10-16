@@ -564,7 +564,9 @@ function Dashboard({ user }) {
           { id: 'dashboard', label: 'Home', icon: '⌂' },
           { id: 'skills', label: 'Skills', icon: '◆' },
           { id: 'work', label: 'Work', icon: '▤' },
-          { id: 'business', label: 'Business', icon: '▦' },
+          { id: 'cv', label: 'CV', icon: '▣' },
+          { id: 'scheduler', label: 'Schedule', icon: '▦' },
+          { id: 'business', label: 'Business', icon: '▤' },
           { id: 'ai', label: 'AI Doctor', icon: '✦' },
         ].map((item) => (
           <button
