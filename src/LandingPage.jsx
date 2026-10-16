@@ -3,15 +3,15 @@ import './LandingPage.css'
 export default function LandingPage({ onGetStarted }) {
   return (
     <main className="landing-page">
-      <header className="lp-nav">
+      <nav className="lp-nav" aria-label="Main navigation">
         <a href="#home" className="lp-brand">
-          <span className="lp-logo">S</span>
+          <span className="lp-logo" aria-hidden="true">S</span>
           <span>SkillBiz <b>AI</b></span>
         </a>
         <button className="lp-login" onClick={onGetStarted}>
           Sign in →
         </button>
-      </header>
+      </nav>
 
       <section className="lp-hero" id="home">
         <span className="lp-eyebrow">
@@ -90,7 +90,7 @@ export default function LandingPage({ onGetStarted }) {
         </div>
       </section>
 
-      <section className="lp-section lp-products" id="how-it-works">
+      <section className="lp-section lp-products" id="how-it-works" tabIndex={-1}>
         <span className="lp-eyebrow">ONE PLATFORM. THREE PRODUCTS.</span>
         <h2>Everything you need to run and grow.</h2>
         <p className="lp-section-lead">
@@ -232,7 +232,7 @@ export default function LandingPage({ onGetStarted }) {
 
       <footer className="lp-footer">
         <a href="#home" className="lp-brand">
-          <span className="lp-logo">S</span>
+          <span className="lp-logo" aria-hidden="true">S</span>
           <span>SkillBiz <b>AI</b></span>
         </a>
         <p>SkillBiz AI · The Digital OS for Africa's Informal Economy · 2026</p>

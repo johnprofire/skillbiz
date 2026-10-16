@@ -24,3 +24,8 @@ dist-ssr
 *.sw?
 .env.local
 
+
+# Environment secrets
+.env
+.env.*
+!.env.example
