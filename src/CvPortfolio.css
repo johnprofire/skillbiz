@@ -974,3 +974,103 @@
   }
 }
 
+
+/* SkillBiz dark-card refinement */
+.cv-page {
+  color: #f1f5ff;
+}
+
+.cv-heading h1,
+.cv-editor h2,
+.cv-tabs strong {
+  color: #f1f5ff;
+}
+
+.cv-heading > p,
+.cv-editor > div > p {
+  color: #b6c3d9;
+}
+
+.cv-tabs button,
+.cv-toolbar,
+.cv-editor,
+.cv-portfolio-card {
+  background: #202e49;
+  color: #f1f5ff;
+  border-color: #354663;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+.cv-tabs button.selected {
+  background: #263957;
+  border-color: #2c7be5;
+}
+
+.cv-tabs small {
+  color: #b6c3d9;
+}
+
+.cv-toolbar p {
+  color: #b6c3d9;
+}
+
+.cv-editor label {
+  color: #e4ebf8;
+}
+
+.cv-editor input,
+.cv-editor textarea {
+  color: #f1f5ff;
+  background: #152239;
+  border-color: #405372;
+}
+
+.cv-editor input::placeholder,
+.cv-editor textarea::placeholder {
+  color: #a2b1c8;
+}
+
+.cv-editor input:focus,
+.cv-editor textarea:focus {
+  outline: 2px solid #2c7be5;
+  outline-offset: 1px;
+}
+
+.cv-portfolio-card h4,
+.cv-project-heading strong {
+  color: #f1f5ff;
+}
+
+.cv-portfolio-card p,
+.cv-portfolio-card small,
+.cv-project-heading span {
+  color: #c0cce0;
+}
+
+.cv-project-number {
+  background: #263957;
+  color: #bcd7ff;
+}
+
+.cv-portfolio-card:hover {
+  background: #263957;
+  border-color: #2c7be5;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 20%);
+}
+
+/* Keep the actual CV document clean for export and printing. */
+.cv-document {
+  background: #fff;
+  color: #263449;
+}
+
+.cv-document .cv-project-heading strong {
+  color: #1a2744;
+}
+
+@media print {
+  .cv-document {
+    background: #fff !important;
+    color: #263449 !important;
+  }
+}

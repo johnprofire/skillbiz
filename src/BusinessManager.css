@@ -449,3 +449,105 @@
     padding: 12px;
   }
 }
+
+/* SkillBiz dark-card refinement */
+.bm {
+  color: #f1f5ff;
+}
+
+.bm-header h2 {
+  color: #f1f5ff;
+}
+
+.bm-header p,
+.bm-panel p {
+  color: #b6c3d9;
+}
+
+.bm-panel {
+  background: #202e49;
+  color: #f1f5ff;
+  border: 1px solid #354663;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+.bm-panel h3,
+.bm-panel h4,
+.bm-panel strong {
+  color: #f1f5ff;
+}
+
+.bm-tabs button {
+  background: #202e49;
+  color: #dce6f7;
+  border-color: #354663;
+}
+
+.bm-tabs button.active {
+  background: #2c7be5;
+  color: #fff;
+  border-color: #2c7be5;
+}
+
+.bm-refresh {
+  background: #263957;
+  color: #f1f5ff;
+  border-color: #405372;
+}
+
+.bm-placeholder {
+  background: #18263e;
+  color: #c5d1e5;
+  border-color: #354663;
+}
+
+.bm-form label {
+  color: #e4ebf8;
+}
+
+.bm-form input,
+.bm-form select,
+.bm-form textarea {
+  background: #152239;
+  color: #f1f5ff;
+  border-color: #405372;
+}
+
+.bm-form input::placeholder,
+.bm-form textarea::placeholder {
+  color: #a2b1c8;
+}
+
+.bm-form input:focus,
+.bm-form select:focus,
+.bm-form textarea:focus {
+  outline: 2px solid #2c7be5;
+  outline-offset: 1px;
+}
+
+.bm-table {
+  color: #e4ebf8;
+}
+
+.bm-table th {
+  background: #18263e;
+  color: #cbd8ed;
+}
+
+.bm-table td {
+  border-color: #354663;
+}
+
+.bm-table tbody tr:hover {
+  background: #263957;
+}
+
+.bm-submit {
+  background: #2c7be5;
+  color: #fff;
+}
+
+.bm-submit:hover {
+  background: #1d65c1;
+}
