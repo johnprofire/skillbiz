@@ -612,7 +612,7 @@ function Dashboard({ user }) {
           type="button"
           onClick={() => setActive('skills')}
         >
-          <span>◆</span>
+          <span><BriefcaseBusiness size={20} aria-hidden="true" /></span>
           <strong>Manage Skills</strong>
           <small>Add or update your services</small>
         </button>
@@ -624,7 +624,7 @@ function Dashboard({ user }) {
             setShowWorkForm(true)
           }}
         >
-          <span>＋</span>
+          <span><Plus size={20} aria-hidden="true" /></span>
           <strong>Add Work Record</strong>
           <small>Track a completed job</small>
         </button>
@@ -633,7 +633,7 @@ function Dashboard({ user }) {
           type="button"
           onClick={() => setActive('business')}
         >
-          <span>▦</span>
+          <span><Store size={20} aria-hidden="true" /></span>
           <strong>Business Center</strong>
           <small>View your business activity</small>
         </button>
@@ -812,7 +812,7 @@ function Dashboard({ user }) {
 
       <section className="dashboard-grid">
               <article className="panel">
-                <span className="section-label">✦ AI INSIGHT</span>
+                <span className="section-label"><Sparkles size={15} aria-hidden="true" /> AI INSIGHT</span>
 
                 <h2>
                   {workRecords.length === 0
@@ -837,7 +837,7 @@ function Dashboard({ user }) {
                 </p>
 
                 <div className="recommendation">
-                  <strong>💡 AI Recommendation</strong>
+                  <strong><Lightbulb size={17} aria-hidden="true" /> AI Recommendation</strong>
                   <p>
                     {skills.length === 0
                       ? 'Add your skills to make your profile more useful to potential customers.'
@@ -849,7 +849,7 @@ function Dashboard({ user }) {
               </article>
 
               <article className="panel">
-                <span className="section-label">◉ PROFILE OVERVIEW</span>
+                <span className="section-label"><UserRound size={15} aria-hidden="true" /> PROFILE OVERVIEW</span>
                 <h2>{userName}</h2>
                 <p>{user?.email || 'SkillBiz member'}</p>
 
@@ -1261,7 +1261,7 @@ function Dashboard({ user }) {
 
               <div className="settings-card">
                 <div className="settings-card-heading">
-                  <div className="settings-card-icon">🔔</div>
+                  <div className="settings-card-icon"><Bell size={22} aria-hidden="true" /></div>
                   <div>
                     <h3>Notifications</h3>
                     <p>Control workspace notifications.</p>
