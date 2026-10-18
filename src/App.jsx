@@ -1,4 +1,8 @@
 import { useEffect, useState } from 'react'
+import {
+  LayoutDashboard, UserRound, Wrench, ClipboardList,
+  FileUser, CalendarDays, Store, Sparkles, Settings
+} from 'lucide-react'
 import Auth, { PasswordReset } from './Auth.jsx'
 import LandingPage from './LandingPage.jsx'
 import AiDoctor from './AiDoctor.jsx'
@@ -498,14 +502,14 @@ function Dashboard({ user }) {
 
 
   const navItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: '⌂' },
-    { id: 'profile', label: 'Profile', icon: '◉' },
-    { id: 'skills', label: 'My Skills', icon: '◆' },
-    { id: 'work', label: 'Work Records', icon: '▤' },
-    { id: 'cv', label: 'CV & Portfolio', icon: '▣' },
-    { id: 'scheduler', label: 'Scheduler', icon: '▦' },
-    { id: 'business', label: 'Business', icon: '▦' },
-    { id: 'ai', label: 'AI Doctor', icon: '✦' },
+    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'profile', label: 'Profile', icon: UserRound },
+    { id: 'skills', label: 'My Skills', icon: Wrench },
+    { id: 'work', label: 'Work Records', icon: ClipboardList },
+    { id: 'cv', label: 'CV & Portfolio', icon: FileUser },
+    { id: 'scheduler', label: 'Scheduler', icon: CalendarDays },
+    { id: 'business', label: 'Business', icon: Store },
+    { id: 'ai', label: 'AI Doctor', icon: Sparkles },
   ]
 
   return (
@@ -529,7 +533,7 @@ function Dashboard({ user }) {
               onClick={() => setActive(item.id)}
               type="button"
             >
-              <span className="sidebar-icon">{item.icon}</span>
+              <span className="sidebar-icon"><item.icon size={19} strokeWidth={1.8} aria-hidden="true" /></span>
               <span>{item.label}</span>
             </button>
           ))}
@@ -543,7 +547,7 @@ function Dashboard({ user }) {
             onClick={() => setActive('settings')}
             type="button"
           >
-            <span className="sidebar-icon">⚙</span>
+            <span className="sidebar-icon"><Settings size={19} strokeWidth={1.8} aria-hidden="true" /></span>
             <span>Settings</span>
           </button>
 
@@ -561,13 +565,13 @@ function Dashboard({ user }) {
 
       <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
         {[
-          { id: 'dashboard', label: 'Home', icon: '⌂' },
-          { id: 'skills', label: 'Skills', icon: '◆' },
-          { id: 'work', label: 'Work', icon: '▤' },
-          { id: 'cv', label: 'CV', icon: '▣' },
-          { id: 'scheduler', label: 'Schedule', icon: '▦' },
-          { id: 'business', label: 'Business', icon: '▤' },
-          { id: 'ai', label: 'AI Doctor', icon: '✦' },
+          { id: 'dashboard', label: 'Home', icon: LayoutDashboard },
+          { id: 'skills', label: 'Skills', icon: Wrench },
+          { id: 'work', label: 'Work', icon: ClipboardList },
+          { id: 'cv', label: 'CV', icon: FileUser },
+          { id: 'scheduler', label: 'Schedule', icon: CalendarDays },
+          { id: 'business', label: 'Business', icon: Store },
+          { id: 'ai', label: 'AI Doctor', icon: Sparkles },
         ].map((item) => (
           <button
             key={item.id}
@@ -577,7 +581,7 @@ function Dashboard({ user }) {
             aria-current={active === item.id ? 'page' : undefined}
           >
             <span className="mobile-nav-icon" aria-hidden="true">
-              {item.icon}
+              <item.icon size={18} strokeWidth={1.8} />
             </span>
             <span className="mobile-nav-label">{item.label}</span>
           </button>
