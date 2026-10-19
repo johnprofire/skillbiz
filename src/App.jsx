@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
-  LayoutDashboard, UserRound, Wrench, ClipboardList, Plus,
+  LayoutDashboard, UserRound, Wrench, ClipboardList, Plus, Coins,
   FileUser, CalendarDays, Store, Sparkles, Settings, Menu, Pencil, Trash2
 } from 'lucide-react'
 import Auth, { PasswordReset } from './Auth.jsx'
@@ -840,7 +840,7 @@ function Dashboard({ user }) {
               .reverse()
               .map((record, index) => (
                 <div className="activity-item" key={index}>
-                  <div className="activity-icon">₦</div>
+                  <div className="activity-icon"><Coins size={22} strokeWidth={1.9} aria-hidden="true" /></div>
 
                   <div className="activity-info">
                     <strong>{record.service}</strong>
