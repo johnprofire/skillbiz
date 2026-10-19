@@ -5733,3 +5733,60 @@ button {
     padding: 10px 8px;
   }
 }
+
+/* Mobile dashboard refinement */
+@media (max-width: 600px) {
+  .app-shell .quick-actions {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .app-shell .quick-actions button {
+    min-height: 82px;
+    padding: 13px 15px;
+    gap: 3px;
+    border-radius: 15px;
+  }
+
+  .app-shell .quick-actions button > span {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .app-shell .quick-actions button strong {
+    font-size: 13px;
+  }
+
+  .app-shell .quick-actions button small {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .app-shell .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .app-shell .stats .card {
+    min-width: 0;
+    padding: 15px 13px;
+    border-radius: 14px;
+  }
+
+  .app-shell .stats .card small {
+    font-size: 11px;
+  }
+
+  .app-shell .stats .card strong {
+    font-size: clamp(20px, 5.5vw, 27px);
+    overflow-wrap: anywhere;
+  }
+
+  .app-shell .stats .card > span {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+}

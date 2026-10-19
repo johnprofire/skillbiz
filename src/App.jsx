@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
-  LayoutDashboard, UserRound, Wrench, ClipboardList,
+  LayoutDashboard, UserRound, Wrench, ClipboardList, Plus,
   FileUser, CalendarDays, Store, Sparkles, Settings, Menu, Pencil, Trash2
 } from 'lucide-react'
 import Auth, { PasswordReset } from './Auth.jsx'
@@ -660,7 +660,7 @@ function Dashboard({ user }) {
           type="button"
           onClick={() => setActive('skills')}
         >
-          <span>◆</span>
+          <span><Wrench size={22} strokeWidth={1.9} /></span>
           <strong>Manage Skills</strong>
           <small>Add or update your services</small>
         </button>
@@ -672,7 +672,7 @@ function Dashboard({ user }) {
             setShowWorkForm(true)
           }}
         >
-          <span>＋</span>
+          <span><Plus size={22} strokeWidth={2} /></span>
           <strong>Add Work Record</strong>
           <small>Track a completed job</small>
         </button>
@@ -681,7 +681,7 @@ function Dashboard({ user }) {
           type="button"
           onClick={() => setActive('business')}
         >
-          <span>▦</span>
+          <span><Store size={22} strokeWidth={1.9} /></span>
           <strong>Business Center</strong>
           <small>View your business activity</small>
         </button>
