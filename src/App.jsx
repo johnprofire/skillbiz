@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   LayoutDashboard, UserRound, Wrench, ClipboardList,
-  FileUser, CalendarDays, Store, Sparkles, Settings
+  FileUser, CalendarDays, Store, Sparkles, Settings, Menu
 } from 'lucide-react'
 import Auth, { PasswordReset } from './Auth.jsx'
 import LandingPage from './LandingPage.jsx'
@@ -629,7 +629,7 @@ function Dashboard({ user }) {
             onClick={() => setMobileMoreOpen((open) => !open)}
           >
             <span className="mobile-nav-icon" aria-hidden="true">
-              <Settings size={19} strokeWidth={1.8} />
+              <Menu size={19} strokeWidth={1.8} />
             </span>
             <span className="mobile-nav-label">More</span>
           </button>
