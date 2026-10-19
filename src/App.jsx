@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   LayoutDashboard, UserRound, Wrench, ClipboardList,
-  FileUser, CalendarDays, Store, Sparkles, Settings, Menu
+  FileUser, CalendarDays, Store, Sparkles, Settings, Menu, Pencil, Trash2
 } from 'lucide-react'
 import Auth, { PasswordReset } from './Auth.jsx'
 import LandingPage from './LandingPage.jsx'
@@ -1246,7 +1246,8 @@ function Dashboard({ user }) {
                           setShowSkillForm(true)
                         }}
                       >
-                        Edit
+                        <Pencil size={15} aria-hidden="true" />
+                        <span>Edit</span>
                       </button>
 
                       <button
@@ -1262,7 +1263,8 @@ function Dashboard({ user }) {
                           }
                         }}
                       >
-                        Delete
+                        <Trash2 size={15} aria-hidden="true" />
+                        <span>Delete</span>
                       </button>
                     </div>
                   </div>
@@ -1648,6 +1650,7 @@ function Dashboard({ user }) {
                       {record.status || 'Completed'}
                     </span>
 
+                    <div className="work-actions">
                     <button
                       onClick={() => {
                         setNewWork({
@@ -1661,7 +1664,8 @@ function Dashboard({ user }) {
                         setShowWorkForm(true)
                       }}
                     >
-                      Edit
+                      <Pencil size={15} aria-hidden="true" />
+                      <span>Edit</span>
                     </button>
 
                     <button
@@ -1694,8 +1698,10 @@ function Dashboard({ user }) {
                         }
                       }}
                     >
-                      Delete
+                      <Trash2 size={15} aria-hidden="true" />
+                      <span>Delete</span>
                     </button>
+                    </div>
                   </div>
                   ))
                 )}

@@ -5664,3 +5664,72 @@ button {
     font-weight: 600;
   }
 }
+
+/* Compact action buttons for SkillBiz work and skills */
+.app-shell .work-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.app-shell .work-actions button,
+.app-shell .work-item > button,
+.app-shell .skill-item button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.app-shell .work-actions button svg,
+.app-shell .work-item > button svg,
+.app-shell .skill-item button svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .app-shell .work-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+
+  .app-shell .work-item-main {
+    min-width: 0;
+  }
+
+  .app-shell .work-item-amount {
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .app-shell .work-item > .work-status {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .app-shell .work-actions {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 10px;
+  }
+
+  .app-shell .work-item > button {
+    width: 100%;
+  }
+
+  .app-shell .work-actions button,
+  .app-shell .work-item > button,
+  .app-shell .skill-item button {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 8px;
+  }
+}
