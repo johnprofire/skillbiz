@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { Sparkles } from 'lucide-react'
 import { supabase } from './lib/supabase'
 import { useAuth } from './lib/AuthContext'
 
@@ -193,7 +192,7 @@ export default function AiDoctor() {
           <p className="ai-doctor-status">Loading your conversation...</p>
         ) : messages.length === 0 ? (
           <div className="ai-doctor-welcome">
-            <div className="ai-doctor-symbol"><Sparkles size={28} aria-hidden="true" /></div>
+            <div className="ai-doctor-symbol">✦</div>
             <h2>What can we improve in your business?</h2>
             <p>
               Ask about pricing, profit, expenses, customers, or growing

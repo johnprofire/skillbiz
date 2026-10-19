@@ -1,4 +1,3 @@
-import { Sparkles } from 'lucide-react'
 import './LandingPage.css'
 
 export default function LandingPage({ onGetStarted }) {
@@ -130,7 +129,7 @@ export default function LandingPage({ onGetStarted }) {
           </article>
 
           <article className="lp-card lp-product-card">
-            <span className="lp-product-icon purple"><Sparkles size={23} aria-hidden="true" /></span>
+            <span className="lp-product-icon purple">✦</span>
             <h3>AI Business Doctor</h3>
             <p>
               Understand your business information in plain,
