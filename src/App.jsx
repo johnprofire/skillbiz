@@ -366,6 +366,7 @@ function Dashboard({ user }) {
   }, [skills])
 
   const [compactSidebar, setCompactSidebar] = useState(false)
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false)
 
   const [profileSaved, setProfileSaved] = useState(false)
   const [profileMessage, setProfileMessage] = useState('')
@@ -563,30 +564,77 @@ function Dashboard({ user }) {
         </div>
       </aside>
 
-      <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
-        {[
-          { id: 'dashboard', label: 'Home', icon: LayoutDashboard },
-          { id: 'skills', label: 'Skills', icon: Wrench },
-          { id: 'work', label: 'Work', icon: ClipboardList },
-          { id: 'cv', label: 'CV', icon: FileUser },
-          { id: 'scheduler', label: 'Schedule', icon: CalendarDays },
-          { id: 'business', label: 'Business', icon: Store },
-          { id: 'ai', label: 'AI Doctor', icon: Sparkles },
-        ].map((item) => (
+      <div className="mobile-navigation">
+        {mobileMoreOpen && (
+          <>
+            <button
+              className="mobile-more-backdrop"
+              type="button"
+              aria-label="Close More menu"
+              onClick={() => setMobileMoreOpen(false)}
+            />
+            <div className="mobile-more-menu" role="menu" aria-label="More pages">
+              {[
+                { id: 'cv', label: 'CV & Portfolio', icon: FileUser },
+                { id: 'scheduler', label: 'Scheduler', icon: CalendarDays },
+                { id: 'ai', label: 'AI Doctor', icon: Sparkles },
+                { id: 'settings', label: 'Settings', icon: Settings },
+              ].map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="menuitem"
+                  className={active === item.id ? 'active' : ''}
+                  onClick={() => {
+                    setActive(item.id)
+                    setMobileMoreOpen(false)
+                  }}
+                >
+                  <item.icon size={19} strokeWidth={1.8} aria-hidden="true" />
+                  <span>{item.label}</span>
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+
+        <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
+          {[
+            { id: 'dashboard', label: 'Home', icon: LayoutDashboard },
+            { id: 'skills', label: 'Skills', icon: Wrench },
+            { id: 'work', label: 'Work', icon: ClipboardList },
+            { id: 'business', label: 'Business', icon: Store },
+          ].map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={active === item.id ? 'active' : ''}
+              onClick={() => {
+                setActive(item.id)
+                setMobileMoreOpen(false)
+              }}
+              aria-current={active === item.id ? 'page' : undefined}
+            >
+              <span className="mobile-nav-icon" aria-hidden="true">
+                <item.icon size={19} strokeWidth={1.8} />
+              </span>
+              <span className="mobile-nav-label">{item.label}</span>
+            </button>
+          ))}
           <button
-            key={item.id}
             type="button"
-            className={active === item.id ? 'active' : ''}
-            onClick={() => setActive(item.id)}
-            aria-current={active === item.id ? 'page' : undefined}
+            className={mobileMoreOpen || ['cv', 'scheduler', 'ai', 'settings'].includes(active) ? 'active' : ''}
+            aria-expanded={mobileMoreOpen}
+            aria-label="More navigation options"
+            onClick={() => setMobileMoreOpen((open) => !open)}
           >
             <span className="mobile-nav-icon" aria-hidden="true">
-              <item.icon size={18} strokeWidth={1.8} />
+              <Settings size={19} strokeWidth={1.8} />
             </span>
-            <span className="mobile-nav-label">{item.label}</span>
+            <span className="mobile-nav-label">More</span>
           </button>
-        ))}
-      </nav>
+        </nav>
+      </div>
 
       <main className="main-content">
 

@@ -5367,7 +5367,7 @@ button {
   }
 
   .mobile-bottom-nav {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(8, minmax(0, 1fr));
     gap: 0;
     padding: 7px 2px calc(7px + env(safe-area-inset-bottom));
   }
@@ -5599,3 +5599,68 @@ button {
   }
 }
 
+
+/* SkillBiz mobile More menu */
+.mobile-navigation {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .mobile-navigation {
+    display: block;
+  }
+
+  .mobile-bottom-nav {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+
+  .mobile-more-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 198;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: rgba(4, 12, 25, 0.32);
+  }
+
+  .mobile-more-menu {
+    position: fixed;
+    z-index: 201;
+    right: 12px;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    width: min(260px, calc(100vw - 24px));
+    padding: 8px;
+    border: 1px solid #30435f;
+    border-radius: 16px;
+    background: #101f35;
+    box-shadow: 0 16px 44px rgba(0, 0, 0, 0.3);
+  }
+
+  .mobile-more-menu button {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #e6edf8;
+    text-align: left;
+    font: inherit;
+  }
+
+  .mobile-more-menu button.active,
+  .mobile-more-menu button:focus-visible {
+    background: #203b60;
+    color: #8dcaff;
+    outline: none;
+  }
+
+  .mobile-more-menu button span {
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
