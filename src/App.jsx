@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   LayoutDashboard, UserRound, Wrench, ClipboardList, Plus, Coins,
-  FileUser, CalendarDays, Store, Sparkles, Settings, Menu, Pencil, Trash2
+  FileUser, CalendarDays, Store, Sparkles, Settings, Menu, Pencil, Trash2, UsersRound
 } from 'lucide-react'
 import Auth, { PasswordReset } from './Auth.jsx'
 import LandingPage from './LandingPage.jsx'
@@ -9,6 +9,7 @@ import AiDoctor from './AiDoctor.jsx'
 import Scheduler from './Scheduler.jsx'
 import CvPortfolio from './CvPortfolio.jsx'
 import BusinessManager from './BusinessManager.jsx'
+import TeamWorkspace from './TeamWorkspace.jsx'
 import { useAuth } from './lib/AuthContext.jsx'
 import { supabase } from './lib/supabase'
 import './App.css'
@@ -503,6 +504,7 @@ function Dashboard({ user }) {
 
 
   const navItems = [
+    { id: 'team', label: 'Team', icon: UsersRound },
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { id: 'profile', label: 'Profile', icon: UserRound },
     { id: 'skills', label: 'My Skills', icon: Wrench },
@@ -577,6 +579,7 @@ function Dashboard({ user }) {
               {[
                 { id: 'cv', label: 'CV & Portfolio', icon: FileUser },
                 { id: 'scheduler', label: 'Scheduler', icon: CalendarDays },
+                { id: 'team', label: 'Team Workspace', icon: UsersRound },
                 { id: 'ai', label: 'AI Doctor', icon: Sparkles },
                 { id: 'settings', label: 'Settings', icon: Settings },
               ].map((item) => (
@@ -623,7 +626,7 @@ function Dashboard({ user }) {
           ))}
           <button
             type="button"
-            className={mobileMoreOpen || ['cv', 'scheduler', 'ai', 'settings'].includes(active) ? 'active' : ''}
+            className={mobileMoreOpen || ['cv', 'scheduler', 'team', 'ai', 'settings'].includes(active) ? 'active' : ''}
             aria-expanded={mobileMoreOpen}
             aria-label="More navigation options"
             onClick={() => setMobileMoreOpen((open) => !open)}
@@ -1719,6 +1722,8 @@ function Dashboard({ user }) {
             workRecords={workRecords}
           />
         )}
+
+        {active === 'team' && <TeamWorkspace user={user} />}
 
         {active === 'ai' && (
           <section className="ai-doctor-page">
