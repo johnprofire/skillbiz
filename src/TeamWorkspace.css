@@ -500,3 +500,47 @@
     text-align: center;
   }
 }
+
+.team-invite-form {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(140px, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+  padding: 0 0 20px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.team-invite-form label {
+  display: grid;
+  gap: 7px;
+  color: var(--ui-muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.team-invite-form input,
+.team-invite-form select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--ui-card);
+  color: var(--ui-card-text);
+  font: inherit;
+}
+
+.team-invitation-card form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+@media (max-width: 800px) {
+  .team-invite-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

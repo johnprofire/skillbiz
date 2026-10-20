@@ -16,7 +16,10 @@ import './App.css'
 
 function App() {
   const { user, loading, passwordRecovery } = useAuth()
-  const [showAuth, setShowAuth] = useState(false)
+  const [showAuth, setShowAuth] = useState(() =>
+    new URLSearchParams(window.location.search).has('teamInvite') ||
+    new URLSearchParams(window.location.search).has('token')
+  )
 
   if (loading) {
     return (
@@ -101,7 +104,11 @@ function Dashboard({ user }) {
         ? 'Good afternoon'
         : 'Good evening'
 
-  const [active, setActive] = useState('dashboard')
+  const [active, setActive] = useState(() =>
+    new URLSearchParams(window.location.search).has('teamInvite')
+      ? 'team'
+      : 'dashboard'
+  )
   const [calendarDate, setCalendarDate] = useState(() => new Date())
   const [calendarView, setCalendarView] = useState('month')
   const [skills, setSkills] = useState(() => {

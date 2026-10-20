@@ -33,11 +33,22 @@ export function AuthProvider({ children }) {
     return () => subscription.unsubscribe()
   }, [])
 
+  const getAuthRedirectUrl = () => {
+    const params = new URLSearchParams(window.location.search)
+    const invite = params.get('teamInvite') || params.get('token')
+    return invite
+      ? `${window.location.origin}/?teamInvite=${encodeURIComponent(invite)}`
+      : `${window.location.origin}/`
+  }
+
   const signUp = (email, password, fullName) =>
     supabase.auth.signUp({
       email,
       password,
-      options: { data: { full_name: fullName } },
+      options: {
+        data: { full_name: fullName },
+        emailRedirectTo: getAuthRedirectUrl(),
+      },
     })
 
   const signIn = (email, password) =>
@@ -47,7 +58,7 @@ export function AuthProvider({ children }) {
     supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: window.location.origin,
+        redirectTo: getAuthRedirectUrl(),
       },
     })
 

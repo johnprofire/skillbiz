@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import {
   Users, FolderKanban, ListTodo, Plus, RefreshCw,
-  CalendarDays, CircleAlert, CheckCircle2, Clock3
+  CalendarDays, CircleAlert, CheckCircle2, Clock3, Mail
 } from 'lucide-react'
 import { supabase } from './lib/supabase'
 import './TeamWorkspace.css'
@@ -30,6 +30,11 @@ const ROLES = {
 
 export default function TeamWorkspace({ user }) {
   const [workspace, setWorkspace] = useState(null)
+  const [memberships, setMemberships] = useState([])
+  const [selectedWorkspaceId, setSelectedWorkspaceId] = useState(
+    () => localStorage.getItem(`skillbiz_team_workspace_${user?.id}`) || '',
+  )
+  const [joinCode, setJoinCode] = useState('')
   const [membership, setMembership] = useState(null)
   const [members, setMembers] = useState([])
   const [projects, setProjects] = useState([])
@@ -39,6 +44,13 @@ export default function TeamWorkspace({ user }) {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
+  const [inviteForm, setInviteForm] = useState({ email: '', role: 'member' })
+  const [teamInviteToken, setTeamInviteToken] = useState(() => {
+    const params = new URLSearchParams(window.location.search)
+    const token = params.get('teamInvite') || params.get('token')
+    if (token) sessionStorage.setItem('skillbizTeamInvite', token)
+    return token || sessionStorage.getItem('skillbizTeamInvite') || ''
+  })
   const [workspaceForm, setWorkspaceForm] = useState({
     name: '',
     description: '',
@@ -60,7 +72,7 @@ export default function TeamWorkspace({ user }) {
     membership?.role,
   )
 
-  const loadWorkspace = useCallback(async () => {
+  const loadWorkspace = useCallback(async (preferredWorkspaceId = selectedWorkspaceId) => {
     if (!user?.id) return
 
     setLoading(true)
@@ -75,20 +87,52 @@ export default function TeamWorkspace({ user }) {
 
       if (memberError) throw memberError
 
-      if (!ownMemberships?.length) {
+      const availableMemberships = ownMemberships || []
+
+      let membershipsWithNames = availableMemberships
+
+      if (availableMemberships.length > 0) {
+        const workspaceIds = availableMemberships.map(
+          (item) => item.workspace_id,
+        )
+
+        const { data: workspaceOptions, error: optionsError } = await supabase
+          .from('team_workspaces')
+          .select('id, name')
+          .in('id', workspaceIds)
+
+        if (optionsError) throw optionsError
+
+        membershipsWithNames = availableMemberships.map((item) => ({
+          ...item,
+          workspace_name:
+            workspaceOptions?.find(
+              (option) => option.id === item.workspace_id,
+            )?.name || 'Team workspace',
+        }))
+      }
+
+      setMemberships(membershipsWithNames)
+
+      if (!availableMemberships.length) {
         setWorkspace(null)
         setMembership(null)
         setMembers([])
         setProjects([])
         setTasks([])
+        setSelectedWorkspaceId('')
+        localStorage.removeItem(`skillbiz_team_workspace_${user.id}`)
         return
       }
 
-      const currentMembership = ownMemberships[0]
+      const chosenMembership =
+        availableMemberships.find((item) => item.workspace_id === preferredWorkspaceId)
+        || availableMemberships[0]
+
       const { data: currentWorkspace, error: workspaceError } = await supabase
         .from('team_workspaces')
-        .select('id, name, description, owner_id, created_at')
-        .eq('id', currentMembership.workspace_id)
+        .select('id, name, description, owner_id, created_at, team_code')
+        .eq('id', chosenMembership.workspace_id)
         .single()
 
       if (workspaceError) throw workspaceError
@@ -115,8 +159,10 @@ export default function TeamWorkspace({ user }) {
       if (projectsResult.error) throw projectsResult.error
       if (tasksResult.error) throw tasksResult.error
 
-      setMembership(currentMembership)
+      setMembership(chosenMembership)
       setWorkspace(currentWorkspace)
+      setSelectedWorkspaceId(currentWorkspace.id)
+      localStorage.setItem(`skillbiz_team_workspace_${user.id}`, currentWorkspace.id)
       setMembers(membersResult.data || [])
       setProjects(projectsResult.data || [])
       setTasks(tasksResult.data || [])
@@ -125,11 +171,135 @@ export default function TeamWorkspace({ user }) {
     } finally {
       setLoading(false)
     }
-  }, [user?.id])
+  }, [user?.id, selectedWorkspaceId])
 
   useEffect(() => {
     loadWorkspace()
   }, [loadWorkspace])
+
+  async function sendInvitation(event) {
+    event.preventDefault()
+    if (!workspace || !['owner', 'admin'].includes(membership?.role)) return
+
+    setSaving(true)
+    setError('')
+    setNotice('')
+
+    try {
+      const { data: sessionData, error: sessionError } =
+        await supabase.auth.getSession()
+      if (sessionError) throw sessionError
+
+      const accessToken = sessionData.session?.access_token
+      if (!accessToken) throw new Error('Please sign in again.')
+
+      const response = await fetch('/api/team-invitations', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${accessToken}`,
+        },
+        body: JSON.stringify({
+          workspace_id: workspace.id,
+          email: inviteForm.email.trim(),
+          role: inviteForm.role,
+        }),
+      })
+
+      const result = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(result.error || 'Could not send invitation.')
+
+      setInviteForm({ email: '', role: 'member' })
+      setNotice('Invitation email sent successfully.')
+    } catch (err) {
+      setError(err.message || 'Could not send invitation.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  async function acceptInvitation(event) {
+    event.preventDefault()
+    if (!teamInviteToken) return
+
+    setSaving(true)
+    setError('')
+    setNotice('')
+
+    try {
+      const { data: sessionData, error: sessionError } =
+        await supabase.auth.getSession()
+      if (sessionError) throw sessionError
+
+      const accessToken = sessionData.session?.access_token
+      if (!accessToken) throw new Error('Please sign in before accepting the invitation.')
+
+      const response = await fetch('/api/team-invitations-accept', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${accessToken}`,
+        },
+        body: JSON.stringify({ token: teamInviteToken }),
+      })
+
+      const result = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(result.error || 'Could not accept invitation.')
+
+      window.history.replaceState({}, '', window.location.pathname)
+      setTeamInviteToken('')
+      sessionStorage.removeItem('skillbizTeamInvite')
+      setNotice('You joined the team successfully.')
+      await loadWorkspace()
+    } catch (err) {
+      setError(err.message || 'Could not accept invitation.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  async function joinWorkspace(event) {
+    event.preventDefault()
+    const code = joinCode.trim().toUpperCase()
+
+    if (!/^[A-Z0-9]{9}$/.test(code)) {
+      setError('Enter the 9-character team code.')
+      return
+    }
+
+    setSaving(true)
+    setError('')
+    setNotice('')
+
+    try {
+      const { data, error: joinError } = await supabase.rpc(
+        'join_team_by_code',
+        { p_team_code: code },
+      )
+
+      if (joinError) throw joinError
+      if (!data?.success || !data?.workspace_id) {
+        throw new Error('Could not join this workspace. Check the code and try again.')
+      }
+
+      setJoinCode('')
+      setSelectedWorkspaceId(data.workspace_id)
+      localStorage.setItem(
+        `skillbiz_team_workspace_${user.id}`,
+        data.workspace_id,
+      )
+      setNotice(
+        data.already_member
+          ? `You're already a member of ${data.workspace_name}.`
+          : `You joined ${data.workspace_name} successfully.`,
+      )
+      await loadWorkspace(data.workspace_id)
+    } catch (err) {
+      setError(err.message || 'Could not join the workspace.')
+    } finally {
+      setSaving(false)
+    }
+  }
 
   async function createWorkspace(event) {
     event.preventDefault()
@@ -138,7 +308,7 @@ export default function TeamWorkspace({ user }) {
     setNotice('')
 
     try {
-      const { error: createError } = await supabase.rpc(
+      const { data: newWorkspaceId, error: createError } = await supabase.rpc(
         'create_team_workspace',
         {
           p_name: workspaceForm.name.trim(),
@@ -147,6 +317,14 @@ export default function TeamWorkspace({ user }) {
       )
 
       if (createError) throw createError
+
+      if (newWorkspaceId) {
+        setSelectedWorkspaceId(newWorkspaceId)
+        localStorage.setItem(
+          `skillbiz_team_workspace_${user.id}`,
+          newWorkspaceId,
+        )
+      }
 
       setWorkspaceForm({ name: '', description: '' })
       setNotice('Workspace created successfully.')
@@ -288,7 +466,55 @@ export default function TeamWorkspace({ user }) {
           <p>Bring your people, projects and daily work together.</p>
         </header>
 
-        {error && <div className="team-alert team-alert-error">{error}</div>}
+        {error && <div className="team-alert team-alert-error"><CircleAlert size={17} />{error}</div>}
+        {notice && <div className="team-alert team-alert-success"><CheckCircle2 size={17} />{notice}</div>}
+
+        {teamInviteToken && (
+          <section className="team-card team-invitation-card">
+            <h3>You've been invited to a team</h3>
+            <p>Sign in with the email address that received the invitation, then accept to join the workspace.</p>
+            <form onSubmit={acceptInvitation}>
+              <button className="team-primary" type="submit" disabled={saving}>
+                <CheckCircle2 size={17} />
+                {saving ? 'Accepting…' : 'Accept invitation'}
+              </button>
+              <button
+                className="team-secondary"
+                type="button"
+                disabled={saving}
+                onClick={() => {
+                  window.history.replaceState({}, '', window.location.pathname)
+                  setTeamInviteToken('')
+                }}
+              >
+                Dismiss
+              </button>
+            </form>
+          </section>
+        )}
+
+        <section className="team-card team-join-card">
+          <h3>Join an existing team</h3>
+          <p>Enter the 9-character code shared by your team owner.</p>
+          <form className="team-inline-form" onSubmit={joinWorkspace}>
+            <label>
+              Team code
+              <input
+                required
+                minLength={9}
+                maxLength={9}
+                autoCapitalize="characters"
+                autoComplete="off"
+                value={joinCode}
+                onChange={(event) => setJoinCode(event.target.value.toUpperCase())}
+                placeholder="ABC234XYZ"
+              />
+            </label>
+            <button className="team-primary" type="submit" disabled={saving}>
+              {saving ? 'Joining…' : 'Join team'}
+            </button>
+          </form>
+        </section>
 
         <div className="team-welcome">
           <div className="team-welcome-icon"><Users size={28} /></div>
@@ -347,6 +573,107 @@ export default function TeamWorkspace({ user }) {
 
       {error && <div className="team-alert team-alert-error"><CircleAlert size={17} />{error}</div>}
       {notice && <div className="team-alert team-alert-success"><CheckCircle2 size={17} />{notice}</div>}
+
+      <section className="team-card team-workspace-tools">
+        <div className="team-card-heading">
+          <div>
+            <h3>Your workspaces</h3>
+            <p>Switch between teams or join another workspace.</p>
+          </div>
+        </div>
+
+        {memberships.length > 1 && (
+          <label className="team-workspace-select">
+            Current workspace
+            <select
+              value={workspace.id}
+              onChange={async (event) => {
+                const nextId = event.target.value
+                setSelectedWorkspaceId(nextId)
+                localStorage.setItem(
+                  `skillbiz_team_workspace_${user.id}`,
+                  nextId,
+                )
+                await loadWorkspace(nextId)
+              }}
+              disabled={loading || saving}
+            >
+              {memberships.map((item) => (
+                <option key={item.workspace_id} value={item.workspace_id}>
+                  `${item.workspace_name || (item.workspace_id === workspace.id ? workspace.name : 'Team workspace')} (${ROLES[item.role] || item.role})`
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+
+        <div className="team-code-box">
+          <div>
+            <strong>Team join code</strong>
+            <p>Share this code with people you want to invite.</p>
+            <code>{workspace.team_code || 'Code unavailable'}</code>
+          </div>
+          <button
+            className="team-secondary"
+            type="button"
+            disabled={!workspace.team_code}
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(workspace.team_code)
+                setNotice('Team code copied.')
+                setError('')
+              } catch {
+                setError('Could not copy automatically. Select and copy the code instead.')
+              }
+            }}
+          >
+            Copy code
+          </button>
+        </div>
+
+        <form className="team-inline-form" onSubmit={joinWorkspace}>
+          <label>
+            Join another team
+            <input
+              required
+              minLength={9}
+              maxLength={9}
+              autoCapitalize="characters"
+              autoComplete="off"
+              value={joinCode}
+              onChange={(event) => setJoinCode(event.target.value.toUpperCase())}
+              placeholder="Enter 9-character code"
+            />
+          </label>
+          <button className="team-primary" type="submit" disabled={saving}>
+            {saving ? 'Joining…' : 'Join team'}
+          </button>
+        </form>
+      </section>
+
+      {teamInviteToken && (
+        <section className="team-card team-invitation-card">
+          <h3>Team invitation</h3>
+          <p>Accept this invitation using the account registered with the invited email address.</p>
+          <form onSubmit={acceptInvitation}>
+            <button className="team-primary" type="submit" disabled={saving}>
+              <CheckCircle2 size={17} />
+              {saving ? 'Accepting…' : 'Accept invitation'}
+            </button>
+            <button
+              className="team-secondary"
+              type="button"
+              disabled={saving}
+              onClick={() => {
+                window.history.replaceState({}, '', window.location.pathname)
+                setTeamInviteToken('')
+              }}
+            >
+              Dismiss
+            </button>
+          </form>
+        </section>
+      )}
 
       <div className="team-stats">
         <article className="team-stat">
@@ -491,7 +818,39 @@ export default function TeamWorkspace({ user }) {
 
       {view === 'members' && (
         <div className="team-card">
-          <div className="team-card-heading"><div><h3>Team members</h3><p>People who belong to this workspace.</p></div></div>
+          <div className="team-card-heading">
+            <div><h3>Team members</h3><p>People who belong to this workspace.</p></div>
+          </div>
+          {['owner', 'admin'].includes(membership?.role) && (
+            <form className="team-invite-form" onSubmit={sendInvitation}>
+              <label>
+                Email address
+                <input
+                  type="email"
+                  required
+                  maxLength={254}
+                  value={inviteForm.email}
+                  onChange={(event) => setInviteForm({ ...inviteForm, email: event.target.value })}
+                  placeholder="colleague@example.com"
+                />
+              </label>
+              <label>
+                Team role
+                <select
+                  value={inviteForm.role}
+                  onChange={(event) => setInviteForm({ ...inviteForm, role: event.target.value })}
+                >
+                  <option value="member">Member</option>
+                  <option value="project_manager">Project Manager</option>
+                  <option value="admin">Admin</option>
+                  <option value="viewer">Viewer</option>
+                </select>
+              </label>
+              <button className="team-primary" type="submit" disabled={saving}>
+                <Mail size={16} /> {saving ? 'Sending…' : 'Invite member'}
+              </button>
+            </form>
+          )}
           <div className="team-member-list">
             {members.map((member) => (
               <article className="team-member-row" key={member.id}>
@@ -504,7 +863,6 @@ export default function TeamWorkspace({ user }) {
               </article>
             ))}
           </div>
-          <p className="team-muted team-member-note">Invitations and role changes will be enabled after the secure onboarding flow is connected.</p>
         </div>
       )}
     </section>
