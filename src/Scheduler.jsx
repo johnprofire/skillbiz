@@ -54,6 +54,7 @@ export default function Scheduler({
     return {
       title: '',
       customer: '',
+      customer_email: '',
       description: '',
       location: '',
       start_time: toLocalDateTimeValue(start),
@@ -208,6 +209,7 @@ export default function Scheduler({
     setNewAppointment({
       title: '',
       customer: '',
+      customer_email: '',
       description: '',
       location: '',
       start_time: toLocalDateTimeValue(start),
@@ -223,6 +225,7 @@ export default function Scheduler({
     setNewAppointment({
       title: appointment.title || '',
       customer: appointment.customer || '',
+      customer_email: appointment.customer_email || '',
       description: appointment.description || '',
       location: appointment.location || '',
       start_time: toLocalDateTimeValue(new Date(appointment.start_time)),
@@ -368,6 +371,20 @@ export default function Scheduler({
                 customer: event.target.value,
               })}
               placeholder="Customer name"
+            />
+          </label>
+
+          <label>
+            Customer email
+            <input
+              type="email"
+              maxLength={254}
+              value={newAppointment.customer_email || ''}
+              onChange={(event) => setNewAppointment({
+                ...newAppointment,
+                customer_email: event.target.value,
+              })}
+              placeholder="customer@example.com"
             />
           </label>
 

@@ -81,6 +81,7 @@ export default async function handler(req, res) {
       const {
         title,
         customer,
+        customer_email,
         description,
         location,
         start_time,
@@ -113,6 +114,8 @@ export default async function handler(req, res) {
           title: title.trim(),
           customer: typeof customer === 'string'
             ? customer.trim().slice(0, 160) : null,
+          customer_email: typeof customer_email === 'string' && customer_email.trim()
+            ? customer_email.trim().slice(0, 254).toLowerCase() : null,
           description: typeof description === 'string'
             ? description.trim().slice(0, 2000) : null,
           location: typeof location === 'string'
@@ -167,6 +170,7 @@ export default async function handler(req, res) {
     const allowed = [
       'title',
       'customer',
+      'customer_email',
       'description',
       'location',
       'start_time',
@@ -180,6 +184,20 @@ export default async function handler(req, res) {
     for (const field of allowed) {
       if (Object.prototype.hasOwnProperty.call(input, field)) {
         update[field] = input[field]
+      }
+    }
+
+    if (update.customer_email !== undefined) {
+      if (typeof update.customer_email !== 'string' || !update.customer_email.trim()) {
+        update.customer_email = null
+      } else {
+        update.customer_email = update.customer_email.trim().toLowerCase()
+        if (
+          update.customer_email.length > 254 ||
+          !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(update.customer_email)
+        ) {
+          return res.status(400).json({ error: 'Enter a valid customer email address.' })
+        }
       }
     }
 
