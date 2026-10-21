@@ -40,7 +40,7 @@
   background: var(--bg);
 }
 
-[data-theme="blue"] {
+[data-theme="light"] {
   --text: #526071;
   --text-h: #102a43;
   --bg: #ffffff;
@@ -83,28 +83,6 @@
   --ui-button-text: #ffffff;
   --ui-success: #4ade80;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-}
-
-[data-theme="dark-red"] {
-  --text: #d1d5db;
-  --text-h: #f9fafb;
-  --bg: #120c0e;
-  --border: #3a2529;
-  --code-bg: #1c1215;
-  --accent: #ef4444;
-  --accent-bg: rgba(239, 68, 68, 0.14);
-  --accent-border: rgba(239, 68, 68, 0.45);
-  --social-bg: #24171b;
-  --ui-card: #1b1215;
-  --ui-card-text: #f9fafb;
-  --ui-muted: #b8aeb1;
-  --ui-input: #24171b;
-  --ui-input-text: #f9fafb;
-  --ui-soft: #180f12;
-  --ui-soft-border: #463035;
-  --ui-button: #dc2626;
-  --ui-button-text: #ffffff;
-  --ui-success: #86efac;
 }
 
 * {
@@ -220,5 +198,49 @@ a {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* SkillBiz theme foundation */
+html {
+  background: var(--bg);
+  color: var(--text);
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+body, #root {
+  min-height: 100vh;
+}
+
+input, select, textarea {
+  color: var(--ui-input-text);
+  background-color: var(--ui-input);
+  border-color: var(--ui-soft-border);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--ui-muted);
+  opacity: 1;
+}
+
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
   }
 }

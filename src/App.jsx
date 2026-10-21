@@ -88,11 +88,35 @@ function Dashboard({ user }) {
         : user?.email?.split('@')[0] || 'Member'
   })
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('skillbiz_theme') || 'blue'
+    const savedTheme = localStorage.getItem('skillbiz_theme')
+    return ['light', 'dark', 'system'].includes(savedTheme)
+      ? savedTheme
+      : 'light'
   })
+
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
+    const root = document.documentElement
+    const systemPreference = window.matchMedia(
+      '(prefers-color-scheme: dark)'
+    )
+
+    const applyTheme = () => {
+      const resolvedTheme =
+        theme === 'system'
+          ? systemPreference.matches ? 'dark' : 'light'
+          : theme
+
+      root.setAttribute('data-theme', resolvedTheme)
+      root.style.colorScheme = resolvedTheme
+    }
+
+    applyTheme()
     localStorage.setItem('skillbiz_theme', theme)
+
+    if (theme !== 'system') return undefined
+
+    systemPreference.addEventListener('change', applyTheme)
+    return () => systemPreference.removeEventListener('change', applyTheme)
   }, [theme])
 
   const currentHour = new Date().getHours()
@@ -1312,9 +1336,9 @@ function Dashboard({ user }) {
                     onChange={(e) => setTheme(e.target.value)}
                     aria-label="Choose theme"
                   >
-                    <option value="blue">Blue + White</option>
+                    <option value="light">Light Mode</option>
                     <option value="dark">Dark Mode</option>
-                    <option value="dark-red">Dark Red + Silver</option>
+                    <option value="system">System Default</option>
                   </select>
                 </label>
               </div>

@@ -1099,3 +1099,175 @@
     padding: 15px;
   }
 }
+
+/* SKILLBIZ APPEARANCE FIX — BUSINESS MANAGER */
+html[data-theme="light"] .bm {
+  color: #172b4d;
+}
+
+html[data-theme="light"] .bm-header h2,
+html[data-theme="light"] .bm-panel h3,
+html[data-theme="light"] .bm-panel h4,
+html[data-theme="light"] .bm-panel strong {
+  color: #172b4d;
+}
+
+html[data-theme="light"] .bm-header p,
+html[data-theme="light"] .bm-panel p {
+  color: #63758c;
+}
+
+html[data-theme="light"] .bm-panel,
+html[data-theme="light"] .bm-card {
+  background: #ffffff;
+  color: #172b4d;
+  border: 1px solid #d9e3f0;
+  box-shadow: 0 5px 20px rgba(24, 55, 95, 0.06);
+}
+
+html[data-theme="light"] .bm-tabs button {
+  background: #ffffff;
+  color: #405570;
+  border-color: #d9e3f0;
+}
+
+html[data-theme="light"] .bm-tabs button.active {
+  background: #1769d2;
+  color: #ffffff;
+  border-color: #1769d2;
+}
+
+html[data-theme="light"] .bm-refresh {
+  background: #ffffff;
+  color: #1756a9;
+  border-color: #cbd9eb;
+}
+
+html[data-theme="light"] .bm-placeholder,
+html[data-theme="light"] .bm-empty {
+  background: #f3f7fd;
+  color: #526780;
+  border-color: #d9e3f0;
+}
+
+html[data-theme="light"] .bm-error {
+  color: #a61b1b;
+  background: #fff1f0;
+  border-color: #ffd4d1;
+}
+
+html[data-theme="light"] .bm-form label {
+  color: #405570;
+}
+
+html[data-theme="light"] .bm-form input,
+html[data-theme="light"] .bm-form select,
+html[data-theme="light"] .bm-form textarea {
+  background: #ffffff;
+  color: #172b4d;
+  border-color: #cbd9eb;
+}
+
+html[data-theme="light"] .bm-form input::placeholder,
+html[data-theme="light"] .bm-form textarea::placeholder {
+  color: #7b8da5;
+}
+
+html[data-theme="light"] .bm-table {
+  color: #263d59;
+}
+
+html[data-theme="light"] .bm-table th {
+  background: #edf3fb;
+  color: #405570;
+}
+
+html[data-theme="light"] .bm-table td {
+  border-color: #d9e3f0;
+}
+
+html[data-theme="light"] .bm-table tbody tr:hover {
+  background: #f0f6ff;
+}
+
+html[data-theme="dark"] .bm {
+  color: #e7efff;
+}
+
+html[data-theme="dark"] .bm-header h2,
+html[data-theme="dark"] .bm-panel h3,
+html[data-theme="dark"] .bm-panel h4,
+html[data-theme="dark"] .bm-panel strong {
+  color: #f1f5ff;
+}
+
+html[data-theme="dark"] .bm-header p,
+html[data-theme="dark"] .bm-panel p {
+  color: #b6c7e0;
+}
+
+html[data-theme="dark"] .bm-panel,
+html[data-theme="dark"] .bm-card {
+  background: #142744;
+  color: #e7efff;
+  border-color: #2a4265;
+}
+
+html[data-theme="dark"] .bm-tabs button {
+  background: #142744;
+  color: #dce8ff;
+  border-color: #2a4265;
+}
+
+html[data-theme="dark"] .bm-tabs button.active {
+  background: #2c7be5;
+  color: #ffffff;
+  border-color: #2c7be5;
+}
+
+html[data-theme="dark"] .bm-refresh {
+  background: #1c3455;
+  color: #f1f5ff;
+  border-color: #39577e;
+}
+
+html[data-theme="dark"] .bm-placeholder,
+html[data-theme="dark"] .bm-empty {
+  background: #10213a;
+  color: #c5d8f4;
+  border-color: #2a4265;
+}
+
+html[data-theme="dark"] .bm-form label {
+  color: #dce8ff;
+}
+
+html[data-theme="dark"] .bm-form input,
+html[data-theme="dark"] .bm-form select,
+html[data-theme="dark"] .bm-form textarea {
+  background: #0d1b30;
+  color: #f1f5ff;
+  border-color: #39577e;
+}
+
+html[data-theme="dark"] .bm-form input::placeholder,
+html[data-theme="dark"] .bm-form textarea::placeholder {
+  color: #a2b7d5;
+}
+
+html[data-theme="dark"] .bm-table {
+  color: #e4ebf8;
+}
+
+html[data-theme="dark"] .bm-table th {
+  background: #10213a;
+  color: #cbd8ed;
+}
+
+html[data-theme="dark"] .bm-table td {
+  border-color: #2a4265;
+}
+
+html[data-theme="dark"] .bm-table tbody tr:hover {
+  background: #1c3455;
+}

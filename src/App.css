@@ -5790,3 +5790,197 @@ button {
     line-height: 1.5;
   }
 }
+
+/* SKILLBIZ APPEARANCE FIX — BLUE DARK MODE + LIGHT MODE */
+html[data-theme="light"] .app-shell {
+  --sb-bg: #f4f7fc;
+  --sb-panel: #ffffff;
+  --sb-border: #d9e3f0;
+  --sb-blue: #1769d2;
+  --sb-muted: #63758c;
+  background: var(--sb-bg);
+  color: #172b4d;
+}
+
+html[data-theme="light"] .sidebar {
+  background: #ffffff;
+  border-right: 1px solid #d9e3f0;
+}
+
+html[data-theme="light"] .sidebar-brand strong,
+html[data-theme="light"] .sidebar-user strong {
+  color: #172b4d;
+}
+
+html[data-theme="light"] .sidebar-brand span,
+html[data-theme="light"] .sidebar-label,
+html[data-theme="light"] .sidebar-user span {
+  color: #63758c;
+}
+
+html[data-theme="light"] .sidebar-nav button,
+html[data-theme="light"] .sidebar-bottom > button {
+  color: #526780;
+}
+
+html[data-theme="light"] .sidebar-nav button:hover,
+html[data-theme="light"] .sidebar-bottom > button:hover {
+  background: #edf4ff;
+  color: #1756a9;
+}
+
+html[data-theme="light"] .sidebar-nav button.active,
+html[data-theme="light"] .sidebar-bottom > button.active {
+  background: #e4efff;
+  color: #1756a9;
+}
+
+html[data-theme="light"] .sidebar-avatar {
+  background: #e4efff;
+  color: #1756a9;
+  border-color: #c4d9ff;
+}
+
+html[data-theme="light"] .main-content {
+  background: radial-gradient(ellipse at top left, #eaf2ff 0%, #f4f7fc 48%, #f4f7fc 100%);
+  color: #172b4d;
+}
+
+html[data-theme="light"] .topbar {
+  border-color: #d9e3f0;
+}
+
+html[data-theme="light"] .topbar h1,
+html[data-theme="light"] .app-shell .card strong,
+html[data-theme="light"] .app-shell .placeholder h2,
+html[data-theme="light"] .app-shell .earnings-main strong,
+html[data-theme="light"] .app-shell .skill-item strong,
+html[data-theme="light"] .app-shell .skills-list h3 {
+  color: #172b4d;
+}
+
+html[data-theme="light"] .topbar .eyebrow,
+html[data-theme="light"] .topbar .subtitle,
+html[data-theme="light"] .app-shell .card span,
+html[data-theme="light"] .app-shell .skill-item small,
+html[data-theme="light"] .app-shell .earnings-bar-item span,
+html[data-theme="light"] .app-shell .panel .earnings-header p {
+  color: #63758c;
+}
+
+html[data-theme="light"] .app-shell .card,
+html[data-theme="light"] .app-shell .panel,
+html[data-theme="light"] .app-shell .stats .card,
+html[data-theme="light"] .app-shell .skill-item,
+html[data-theme="light"] .app-shell .placeholder,
+html[data-theme="light"] .app-shell .work-records-list {
+  background: #ffffff;
+  color: #172b4d;
+  border-color: #d9e3f0;
+  box-shadow: 0 5px 20px rgba(24, 55, 95, 0.06);
+}
+
+html[data-theme="light"] .app-shell .card:hover {
+  border-color: #a9c8f5;
+  box-shadow: 0 8px 24px rgba(24, 75, 145, 0.09);
+}
+
+html[data-theme="light"] .app-shell .earnings-chart,
+html[data-theme="light"] .app-shell .earnings-bar-track {
+  background-color: #edf3fb;
+}
+
+html[data-theme="light"] .app-shell .earnings-chart-heading,
+html[data-theme="light"] .app-shell .earnings-bar-item strong {
+  color: #172b4d;
+}
+
+html[data-theme="light"] .app-shell .skill-item button {
+  color: #1756a9;
+  border-color: #c8d9f0;
+}
+
+html[data-theme="light"] .app-shell .skill-item button:hover {
+  background: #edf4ff;
+}
+
+html[data-theme="light"] .demo-nav button {
+  background: #ffffff;
+  color: #172b4d;
+  border-color: #d9e3f0;
+}
+
+html[data-theme="light"] .demo-nav button:hover,
+html[data-theme="light"] .demo-nav button.active {
+  background: #e4efff;
+  color: #1756a9;
+}
+
+html[data-theme="light"] .card,
+html[data-theme="light"] .panel {
+  background: #ffffff;
+  color: #172b4d;
+  border-color: #d9e3f0;
+}
+
+html[data-theme="light"] .panel p {
+  color: #63758c;
+}
+
+/* Keep Dark Mode distinctly blue/navy */
+html[data-theme="dark"] .app-shell {
+  --sb-bg: #07111f;
+  --sb-panel: #0d1b2d;
+  --sb-border: #20334c;
+  --sb-blue: #398bff;
+  --sb-muted: #9aacc4;
+  background: #07111f;
+  color: #f3f7ff;
+}
+
+html[data-theme="dark"] .main-content {
+  background: radial-gradient(ellipse at top left, #102746 0%, #09172a 42%, #07111f 100%);
+  color: #f3f7ff;
+}
+
+html[data-theme="dark"] .app-shell .card,
+html[data-theme="dark"] .app-shell .panel,
+html[data-theme="dark"] .app-shell .stats .card,
+html[data-theme="dark"] .app-shell .skill-item,
+html[data-theme="dark"] .app-shell .placeholder,
+html[data-theme="dark"] .app-shell .work-records-list {
+  background: #10213a;
+  color: #f3f7ff;
+  border-color: #263e5e;
+}
+
+html[data-theme="dark"] .app-shell .card strong,
+html[data-theme="dark"] .app-shell .placeholder h2,
+html[data-theme="dark"] .app-shell .earnings-main strong,
+html[data-theme="dark"] .app-shell .skill-item strong,
+html[data-theme="dark"] .app-shell .skills-list h3,
+html[data-theme="dark"] .app-shell .earnings-bar-item strong {
+  color: #f3f7ff;
+}
+
+html[data-theme="dark"] .app-shell .card span,
+html[data-theme="dark"] .app-shell .skill-item small,
+html[data-theme="dark"] .app-shell .earnings-bar-item span {
+  color: #a9bbd4;
+}
+
+html[data-theme="dark"] .app-shell .earnings-bar-track {
+  background-color: #1b304d;
+}
+
+html[data-theme="dark"] .demo-nav button {
+  background: #10213a;
+  color: #dce9ff;
+  border-color: #263e5e;
+}
+
+html[data-theme="dark"] .demo-nav button:hover,
+html[data-theme="dark"] .demo-nav button.active {
+  background: #1b477f;
+  color: #ffffff;
+}
