@@ -39,7 +39,7 @@ function App() {
       : <LandingPage onGetStarted={() => setShowAuth(true)} />
   }
 
-  return <Dashboard user={user} />
+  return <Dashboard key={user.id} user={user} />
 }
 
 function getEarningsChartData(workRecords) {
@@ -78,7 +78,7 @@ function Dashboard({ user }) {
   const { signOut } = useAuth()
 
   const [userName, setUserName] = useState(() => {
-    const savedName = localStorage.getItem('skillbiz_user_name')
+    const savedName = localStorage.getItem(`skillbiz_user_name_${user.id}`)
     const profileName = user?.user_metadata?.full_name
 
     return savedName && savedName.trim()
@@ -112,11 +112,11 @@ function Dashboard({ user }) {
   const [calendarDate, setCalendarDate] = useState(() => new Date())
   const [calendarView, setCalendarView] = useState('month')
   const [skills, setSkills] = useState(() => {
-    const saved = localStorage.getItem('skillbiz_skills')
+    const saved = localStorage.getItem(`skillbiz_skills_${user.id}`)
     try {
       return saved ? JSON.parse(saved) : []
     } catch {
-      localStorage.removeItem('skillbiz_skills')
+      localStorage.removeItem(`skillbiz_skills_${user.id}`)
       return []
     }
   })
@@ -135,11 +135,11 @@ function Dashboard({ user }) {
   const [workFormMessage, setWorkFormMessage] = useState('')
   const [workRecordsLoading, setWorkRecordsLoading] = useState(true)
   const [workRecords, setWorkRecords] = useState(() => {
-    const saved = localStorage.getItem('skillbiz_work_records')
+    const saved = localStorage.getItem(`skillbiz_work_records_${user.id}`)
     try {
       return saved ? JSON.parse(saved) : []
     } catch {
-      localStorage.removeItem('skillbiz_work_records')
+      localStorage.removeItem(`skillbiz_work_records_${user.id}`)
       return []
     }
   })
@@ -174,7 +174,7 @@ function Dashboard({ user }) {
           return
         }
 
-        const saved = localStorage.getItem('skillbiz_work_records')
+        const saved = localStorage.getItem(`skillbiz_work_records_${user.id}`)
         let localRecords = []
 
         try {
@@ -247,10 +247,10 @@ function Dashboard({ user }) {
     if (workRecordsLoading) return
 
     localStorage.setItem(
-      'skillbiz_work_records',
+      `skillbiz_work_records_${user.id}`,
       JSON.stringify(workRecords)
     )
-  }, [workRecords, workRecordsLoading])
+  }, [workRecords, workRecordsLoading, user.id])
 
 
   async function handleSaveWorkRecord() {
@@ -363,15 +363,15 @@ function Dashboard({ user }) {
 
 
   useEffect(() => {
-    localStorage.setItem('skillbiz_user_name', userName)
-  }, [userName])
+    localStorage.setItem(`skillbiz_user_name_${user.id}`, userName)
+  }, [userName, user.id])
 
   useEffect(() => {
     localStorage.setItem(
-      'skillbiz_skills',
+      `skillbiz_skills_${user.id}`,
       JSON.stringify(skills)
     )
-  }, [skills])
+  }, [skills, user.id])
 
   const [compactSidebar, setCompactSidebar] = useState(false)
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false)
@@ -1730,7 +1730,7 @@ function Dashboard({ user }) {
           />
         )}
 
-        {active === 'team' && <TeamWorkspace user={user} />}
+        {active === 'team' && <TeamWorkspace key={user.id} user={user} />}
 
         {active === 'ai' && (
           <section className="ai-doctor-page">
