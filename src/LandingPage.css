@@ -1252,3 +1252,78 @@
     transition: none;
   }
 }
+
+/* SkillBiz landing page — polished Lucide icons */
+.lp-product-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  min-width: 54px;
+  margin-bottom: 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(100, 170, 255, 0.24);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.lp-product-icon svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 2;
+}
+
+.lp-product-icon.blue {
+  color: #79c5ff;
+  background: linear-gradient(145deg, #124b8c, #0b2b53);
+  border-color: rgba(92, 177, 255, 0.32);
+}
+
+.lp-product-icon.green {
+  color: #5af0c4;
+  background: linear-gradient(145deg, #096b59, #064338);
+  border-color: rgba(54, 229, 178, 0.3);
+}
+
+.lp-product-icon.purple {
+  color: #d7b5ff;
+  background: linear-gradient(145deg, #54318b, #302052);
+  border-color: rgba(200, 161, 255, 0.3);
+}
+
+.lp-trust-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 19px;
+  border: 1px solid rgba(71, 150, 255, 0.25);
+  border-radius: 15px;
+  color: #70bdff;
+  background: linear-gradient(
+    145deg,
+    rgba(24, 104, 196, 0.25),
+    rgba(14, 44, 83, 0.55)
+  );
+}
+
+.lp-trust-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.9;
+}
+
+@media (hover: hover) {
+  .lp-product-card:hover .lp-product-icon {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(22, 133, 255, 0.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-product-icon {
+    transition: none;
+  }
+}
