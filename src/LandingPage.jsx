@@ -1,3 +1,21 @@
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BadgeCheck,
+  BriefcaseBusiness,
+  CalendarDays,
+  Check,
+  CheckCircle2,
+  ClipboardCheck,
+  FileUser,
+  LockKeyhole,
+  Package,
+  ShieldCheck,
+  Sparkles,
+  TrendingUp,
+  Wallet,
+  Zap,
+} from 'lucide-react'
 import './LandingPage.css'
 
 export default function LandingPage({ onGetStarted }) {
@@ -13,29 +31,120 @@ export default function LandingPage({ onGetStarted }) {
         </button>
       </nav>
 
+      {/* SKILLBIZ HERO REDESIGN */}
       <section className="lp-hero" id="home">
-        <span className="lp-eyebrow">
-          BUILT FOR AFRICA'S INFORMAL ECONOMY
-        </span>
-        <h1>
-          The digital OS for <span>46 million businesses</span> the world ignores.
-        </h1>
-        <p className="lp-lead">
-          Track your business, prove your skills, and get AI-powered
-          insights — all in one simple platform built for real work.
-        </p>
-        <div className="lp-actions">
-          <button className="lp-primary" onClick={onGetStarted}>
-            Start for free <span>→</span>
-          </button>
-          <a className="lp-secondary" href="#how-it-works">
-            See how it works ↓
-          </a>
+        <div className="lp-hero-copy">
+          <span className="lp-eyebrow lp-hero-badge">
+            <Sparkles size={14} aria-hidden="true" />
+            BUILT FOR AFRICA'S INFORMAL ECONOMY
+          </span>
+
+          <h1>
+            Your skills.
+            <br />
+            Your business.
+            <br />
+            <span>Your next level.</span>
+          </h1>
+
+          <p className="lp-lead">
+            Run your business with confidence, prove the value of your
+            work, and make smarter decisions with AI — all in one place.
+          </p>
+
+          <div className="lp-actions">
+            <button className="lp-primary" onClick={onGetStarted}>
+              Get started free <ArrowRight size={18} aria-hidden="true" />
+            </button>
+            <a className="lp-secondary" href="#how-it-works">
+              Explore SkillBiz <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="lp-trust-line">
+            <span><CheckCircle2 size={15} /> Simple business tools</span>
+            <span><CheckCircle2 size={15} /> AI-powered insights</span>
+            <span><CheckCircle2 size={15} /> Built for mobile</span>
+          </div>
         </div>
-        <div className="lp-trust-line">
-          <span>✓ No bank account required</span>
-          <span>✓ Simple to use</span>
-          <span>✓ Your data matters</span>
+
+        <div className="lp-hero-visual" aria-label="Illustration of the SkillBiz business dashboard">
+          <div className="lp-orbit lp-orbit-one" />
+          <div className="lp-orbit lp-orbit-two" />
+
+          <div className="lp-floating-note lp-note-top">
+            <span className="lp-note-icon"><Sparkles size={17} /></span>
+            <span>
+              <strong>Smarter decisions</strong>
+              <small>Your business, made clearer</small>
+            </span>
+          </div>
+
+          <div className="lp-dashboard-preview">
+            <div className="lp-preview-topbar">
+              <div className="lp-preview-brand">
+                <span className="lp-preview-logo">S</span>
+                <span>SkillBiz <b>AI</b></span>
+              </div>
+              <span className="lp-preview-status">
+                <span /> Business overview
+              </span>
+            </div>
+
+            <div className="lp-preview-welcome">
+              <div>
+                <small>YOUR BUSINESS AT A GLANCE</small>
+                <h3>Know your numbers.</h3>
+              </div>
+              <span className="lp-preview-sparkle"><Sparkles size={19} /></span>
+            </div>
+
+            <div className="lp-preview-metrics">
+              <article>
+                <span className="lp-metric-icon"><Wallet size={16} /></span>
+                <small>Sales & records</small>
+                <strong>Stay organised</strong>
+                <span className="lp-metric-caption">Every transaction counts</span>
+              </article>
+              <article>
+                <span className="lp-metric-icon lp-metric-green"><TrendingUp size={16} /></span>
+                <small>Business insights</small>
+                <strong>See the bigger picture</strong>
+                <span className="lp-metric-caption">Make informed decisions</span>
+              </article>
+            </div>
+
+            <div className="lp-preview-work">
+              <div className="lp-preview-work-heading">
+                <span><ClipboardCheck size={16} /> Your work matters</span>
+                <span className="lp-preview-live">Organised</span>
+              </div>
+              <div className="lp-preview-work-row">
+                <span className="lp-work-symbol"><BriefcaseBusiness size={16} /></span>
+                <span><strong>Work records</strong><small>Keep track of completed jobs</small></span>
+                <CheckCircle2 size={18} className="lp-work-check" />
+              </div>
+              <div className="lp-preview-work-row">
+                <span className="lp-work-symbol lp-work-symbol-purple"><BadgeCheck size={16} /></span>
+                <span><strong>Your professional profile</strong><small>Showcase your skills and experience</small></span>
+                <ArrowUpRight size={17} className="lp-work-arrow" />
+              </div>
+            </div>
+
+            <div className="lp-preview-ai">
+              <span className="lp-ai-icon"><Sparkles size={17} /></span>
+              <span><strong>Meet your AI Business Doctor</strong><small>Turn business information into useful insights.</small></span>
+              <ArrowRight size={17} />
+            </div>
+          </div>
+
+          <div className="lp-floating-note lp-note-bottom">
+            <span className="lp-note-icon lp-note-green"><ShieldCheck size={18} /></span>
+            <span>
+              <strong>Your work has value.</strong>
+              <small>Make it visible with SkillBiz</small>
+            </span>
+          </div>
         </div>
       </section>
 
@@ -100,21 +209,21 @@ export default function LandingPage({ onGetStarted }) {
 
         <div className="lp-grid lp-product-grid">
           <article className="lp-card lp-product-card">
-            <span className="lp-product-icon blue">▥</span>
+            <span className="lp-product-icon blue"><BriefcaseBusiness size={23} /></span>
             <h3>Street Business OS</h3>
             <p>
               Run your everyday business without needing to be an accountant.
             </p>
             <ul>
-              <li>Sales and expense tracking</li>
-              <li>Inventory and low-stock reminders</li>
-              <li>Credit sales and payment records</li>
-              <li>Understandable profit summaries</li>
+              <li><Check size={15} /> Sales and expense tracking</li>
+              <li><Check size={15} /> Inventory and low-stock reminders</li>
+              <li><Check size={15} /> Credit sales and payment records</li>
+              <li><Check size={15} /> Understandable profit summaries</li>
             </ul>
           </article>
 
           <article className="lp-card lp-product-card">
-            <span className="lp-product-icon green">✓</span>
+            <span className="lp-product-icon green"><BadgeCheck size={23} /></span>
             <h3>SkillProof</h3>
             <p>
               Build a professional identity that can travel from
@@ -129,7 +238,7 @@ export default function LandingPage({ onGetStarted }) {
           </article>
 
           <article className="lp-card lp-product-card">
-            <span className="lp-product-icon purple">✦</span>
+            <span className="lp-product-icon purple"><Sparkles size={23} /></span>
             <h3>AI Business Doctor</h3>
             <p>
               Understand your business information in plain,
@@ -199,22 +308,22 @@ export default function LandingPage({ onGetStarted }) {
         </p>
         <div className="lp-grid lp-trust-grid">
           <article className="lp-card">
-            <span className="lp-trust-icon">◇</span>
+            <span className="lp-trust-icon"><LockKeyhole size={24} /></span>
             <h3>Privacy first</h3>
             <p>Collect only what is needed. Keep control over what is shared.</p>
           </article>
           <article className="lp-card">
-            <span className="lp-trust-icon">✓</span>
+            <span className="lp-trust-icon"><ShieldCheck size={24} /></span>
             <h3>Clear verification</h3>
             <p>Self-reported details and verified information are labelled clearly.</p>
           </article>
           <article className="lp-card">
-            <span className="lp-trust-icon">↻</span>
+            <span className="lp-trust-icon"><Zap size={24} /></span>
             <h3>Designed for real connectivity</h3>
             <p>We aim to support offline workflows and syncing when connected.</p>
           </article>
           <article className="lp-card">
-            <span className="lp-trust-icon">▯</span>
+            <span className="lp-trust-icon"><CalendarDays size={24} /></span>
             <h3>Mobile first</h3>
             <p>Designed around simple screens and everyday mobile devices.</p>
           </article>
