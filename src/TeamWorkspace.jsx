@@ -37,6 +37,7 @@ export default function TeamWorkspace({ user }) {
   const [joinCode, setJoinCode] = useState('')
   const [membership, setMembership] = useState(null)
   const [members, setMembers] = useState([])
+  const [memberNames, setMemberNames] = useState({})
   const [projects, setProjects] = useState([])
   const [tasks, setTasks] = useState([])
   const [view, setView] = useState('overview')
@@ -156,6 +157,30 @@ export default function TeamWorkspace({ user }) {
       ])
 
       if (membersResult.error) throw membersResult.error
+
+      const workspaceMemberIds = (membersResult.data || [])
+        .map((member) => member.user_id)
+        .filter(Boolean)
+
+      let loadedMemberNames = {}
+      if (workspaceMemberIds.length) {
+        const profileNamesResult = await supabase
+          .from('worker_profiles')
+          .select('user_id, full_name')
+          .in('user_id', workspaceMemberIds)
+
+        if (profileNamesResult.error) {
+          console.warn('Could not load team profile names:', profileNamesResult.error.message)
+        } else {
+          loadedMemberNames = Object.fromEntries(
+            (profileNamesResult.data || [])
+              .filter((profile) => profile.full_name?.trim())
+              .map((profile) => [profile.user_id, profile.full_name.trim()])
+          )
+        }
+      }
+
+      if (projectsResult.error) throw projectsResult.error
       if (projectsResult.error) throw projectsResult.error
       if (tasksResult.error) throw tasksResult.error
 
@@ -164,6 +189,7 @@ export default function TeamWorkspace({ user }) {
       setSelectedWorkspaceId(currentWorkspace.id)
       localStorage.setItem(`skillbiz_team_workspace_${user.id}`, currentWorkspace.id)
       setMembers(membersResult.data || [])
+      setMemberNames(loadedMemberNames)
       setProjects(projectsResult.data || [])
       setTasks(tasksResult.data || [])
     } catch (err) {
@@ -432,10 +458,15 @@ export default function TeamWorkspace({ user }) {
   }
 
   function displayName(userId) {
+    if (!userId) return 'Unassigned'
+    if (memberNames[userId]) return memberNames[userId]
     if (userId === user.id) {
       return user.user_metadata?.full_name || user.email || 'You'
     }
-    return `Team member · ${String(userId).slice(0, 8)}`
+    const member = members.find((item) => item.user_id === userId)
+    return member?.user_id === user.id
+      ? (user.user_metadata?.full_name || user.email || 'You')
+      : `Team member · ${String(userId).slice(0, 8)}`
   }
 
   const completedTasks = tasks.filter((task) => task.status === 'completed').length
