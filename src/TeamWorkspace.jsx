@@ -631,7 +631,7 @@ export default function TeamWorkspace({ user }) {
             >
               {memberships.map((item) => (
                 <option key={item.workspace_id} value={item.workspace_id}>
-                  `${item.workspace_name || (item.workspace_id === workspace.id ? workspace.name : 'Team workspace')} (${ROLES[item.role] || item.role})`
+                  {`${item.workspace_name || (item.workspace_id === workspace.id ? workspace.name : 'Team workspace')} (${ROLES[item.role] || item.role})`}
                 </option>
               ))}
             </select>
