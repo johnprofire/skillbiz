@@ -675,3 +675,30 @@
     padding: 9px 10px;
   }
 }
+
+/* Mobile heading layout fix */
+.team-heading > div {
+  min-width: 0;
+}
+
+.team-heading h2 {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+@media (max-width: 560px) {
+  .team-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .team-heading > div {
+    width: 100%;
+  }
+
+  .team-heading > .team-secondary {
+    align-self: flex-start;
+  }
+}

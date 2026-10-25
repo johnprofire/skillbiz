@@ -492,9 +492,11 @@ export default function TeamWorkspace({ user }) {
     return (
       <section className="team-page">
         <header className="team-heading">
-          <span className="section-label">COLLABORATION</span>
-          <h2>Team Workspace</h2>
-          <p>Bring your people, projects and daily work together.</p>
+          <div>
+            <span className="section-label">COLLABORATION</span>
+            <h2>Team Workspace</h2>
+            <p>Bring your people, projects and daily work together.</p>
+          </div>
         </header>
 
         {error && <div className="team-alert team-alert-error"><CircleAlert size={17} />{error}</div>}
