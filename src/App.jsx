@@ -13,6 +13,7 @@ import TeamWorkspace from './TeamWorkspace.jsx'
 import { useAuth } from './lib/AuthContext.jsx'
 import { supabase } from './lib/supabase'
 import './App.css'
+import WhatsAppSupport from './WhatsAppSupport.jsx'
 
 function App() {
   const { user, loading, passwordRecovery } = useAuth()
@@ -34,12 +35,22 @@ function App() {
   }
 
   if (!user) {
-    return showAuth
-      ? <Auth />
-      : <LandingPage onGetStarted={() => setShowAuth(true)} />
+    return (
+      <>
+        {showAuth
+          ? <Auth />
+          : <LandingPage onGetStarted={() => setShowAuth(true)} />}
+        <WhatsAppSupport />
+      </>
+    )
   }
 
-  return <Dashboard key={user.id} user={user} />
+  return (
+    <>
+      <Dashboard key={user.id} user={user} />
+      <WhatsAppSupport />
+    </>
+  )
 }
 
 function getEarningsChartData(workRecords) {
