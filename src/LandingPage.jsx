@@ -18,7 +18,7 @@ import {
 } from 'lucide-react'
 import './LandingPage.css'
 
-export default function LandingPage({ onGetStarted }) {
+export default function LandingPage({ onGetStarted, onSignIn }) {
   return (
     <main className="landing-page">
       <nav className="lp-nav" aria-label="Main navigation">
@@ -26,7 +26,7 @@ export default function LandingPage({ onGetStarted }) {
           <span className="lp-logo" aria-hidden="true">S</span>
           <span>SkillBiz <b>AI</b></span>
         </a>
-        <button className="lp-login" onClick={onGetStarted}>
+        <button className="lp-login" onClick={onSignIn}>
           Sign in →
         </button>
       </nav>

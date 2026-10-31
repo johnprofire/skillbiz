@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import { useAuth } from './lib/AuthContext.jsx'
 
-function Auth() {
+function Auth({ initialMode = 'signin' } = {}) {
   const {
     signIn,
     signUp,
     sendPasswordReset,
   } = useAuth()
 
-  const [mode, setMode] = useState('signin')
+  const [mode, setMode] = useState(initialMode)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)

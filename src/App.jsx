@@ -15,6 +15,10 @@ import { supabase } from './lib/supabase'
 import './App.css'
 import WhatsAppSupport from './WhatsAppSupport.jsx'
 import Onboarding from './Onboarding.jsx'
+import ThemeSelection from './ThemeSelection.jsx'
+import DemoScreen from './DemoScreen.jsx'
+import PreSignupSurvey from './PreSignupSurvey.jsx'
+import { claimPendingPreSignupSurvey } from './lib/preSignupSurvey'
 
 function App() {
   const { user, loading, passwordRecovery } = useAuth()
@@ -64,10 +68,44 @@ function App() {
     }
   }, [user])
 
-  const [showAuth, setShowAuth] = useState(() =>
+  const hasInvitation = () =>
     new URLSearchParams(window.location.search).has('teamInvite') ||
     new URLSearchParams(window.location.search).has('token')
-  )
+
+  const [showAuth, setShowAuth] = useState(hasInvitation)
+  const [entryStep, setEntryStep] = useState('landing')
+  const [authMode, setAuthMode] = useState('signin')
+
+  const openSignIn = () => {
+    setAuthMode('signin')
+    setShowAuth(true)
+  }
+
+  const openSignUp = () => {
+    setAuthMode('signup')
+    setShowAuth(true)
+  }
+
+  // Claim a previously saved anonymous survey after authentication.
+  useEffect(() => {
+    if (!user) return
+
+    let active = true
+
+    claimPendingPreSignupSurvey()
+      .then(result => {
+        if (active && result.claimed) {
+          console.info('Pre-registration survey linked to account.')
+        }
+      })
+      .catch(error => {
+        console.error('Survey claim failed:', error)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [user])
 
   if (loading) {
     return (
@@ -84,9 +122,32 @@ function App() {
   if (!user) {
     return (
       <>
-        {showAuth
-          ? <Auth />
-          : <LandingPage onGetStarted={() => setShowAuth(true)} />}
+        {showAuth ? (
+          <Auth initialMode={authMode} />
+        ) : entryStep === 'theme' ? (
+          <ThemeSelection
+            onContinue={() => setEntryStep('demo')}
+            onSignIn={openSignIn}
+          />
+        ) : entryStep === 'demo' ? (
+          <DemoScreen
+            onBack={() => setEntryStep('theme')}
+            onContinue={() => setEntryStep('survey')}
+            onCreateAccount={() => setEntryStep('survey')}
+            onSignIn={openSignIn}
+          />
+        ) : entryStep === 'survey' ? (
+          <PreSignupSurvey
+            onBack={() => setEntryStep('demo')}
+            onContinue={openSignUp}
+            onSignIn={openSignIn}
+          />
+        ) : (
+          <LandingPage
+            onGetStarted={() => setEntryStep('theme')}
+            onSignIn={openSignIn}
+          />
+        )}
         <WhatsAppSupport />
       </>
     )
@@ -155,34 +216,18 @@ function Dashboard({ user }) {
   })
   const [theme, setTheme] = useState(() => {
     const savedTheme = localStorage.getItem('skillbiz_theme')
-    return ['light', 'dark', 'system'].includes(savedTheme)
+    return ['light', 'dark', 'street'].includes(savedTheme)
       ? savedTheme
-      : 'light'
+      : 'dark'
   })
 
   useEffect(() => {
     const root = document.documentElement
-    const systemPreference = window.matchMedia(
-      '(prefers-color-scheme: dark)'
-    )
 
-    const applyTheme = () => {
-      const resolvedTheme =
-        theme === 'system'
-          ? systemPreference.matches ? 'dark' : 'light'
-          : theme
+    root.setAttribute('data-theme', theme)
+    root.style.colorScheme = theme === 'light' ? 'light' : 'dark'
 
-      root.setAttribute('data-theme', resolvedTheme)
-      root.style.colorScheme = resolvedTheme
-    }
-
-    applyTheme()
     localStorage.setItem('skillbiz_theme', theme)
-
-    if (theme !== 'system') return undefined
-
-    systemPreference.addEventListener('change', applyTheme)
-    return () => systemPreference.removeEventListener('change', applyTheme)
   }, [theme])
 
   const currentHour = new Date().getHours()
@@ -1473,7 +1518,7 @@ function Dashboard({ user }) {
                   >
                     <option value="light">Light Mode</option>
                     <option value="dark">Dark Mode</option>
-                    <option value="system">System Default</option>
+                    <option value="street">Street Mode</option>
                   </select>
                 </label>
               </div>
@@ -1536,7 +1581,12 @@ function Dashboard({ user }) {
                 <button
                   className="sign-out-btn"
                   type="button"
-                  onClick={signOut}
+                  onClick={async () => {
+                    await signOut()
+                    localStorage.removeItem('skillbiz_theme')
+                    document.documentElement.removeAttribute('data-theme')
+                    document.documentElement.style.colorScheme = 'dark'
+                  }}
                 >
                   Sign out
                 </button>

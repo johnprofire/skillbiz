@@ -5984,3 +5984,282 @@ html[data-theme="dark"] .demo-nav button.active {
   background: #1b477f;
   color: #ffffff;
 }
+
+/* SkillBiz Street theme: black surfaces with yellow accents */
+html[data-theme="street"] .app-shell {
+  --sb-bg: #101010;
+  --sb-panel: #1c1c1c;
+  --sb-border: #363636;
+  --sb-blue: #facc15;
+  --sb-muted: #a3a3a3;
+  background: #101010;
+  color: #ffffff;
+}
+
+html[data-theme="street"] .main-content {
+  background: radial-gradient(ellipse at top left, #29240e 0%, #171717 42%, #101010 100%);
+  color: #ffffff;
+}
+
+html[data-theme="street"] .app-shell .card,
+html[data-theme="street"] .app-shell .panel,
+html[data-theme="street"] .app-shell .stats .card,
+html[data-theme="street"] .app-shell .skill-item,
+html[data-theme="street"] .app-shell .placeholder,
+html[data-theme="street"] .app-shell .work-records-list {
+  background: #1c1c1c;
+  color: #ffffff;
+  border-color: #363636;
+}
+
+html[data-theme="street"] .app-shell .card strong,
+html[data-theme="street"] .app-shell .placeholder h2,
+html[data-theme="street"] .app-shell .earnings-main strong,
+html[data-theme="street"] .app-shell .skill-item strong,
+html[data-theme="street"] .app-shell .skills-list h3,
+html[data-theme="street"] .app-shell .earnings-bar-item strong {
+  color: #ffffff;
+}
+
+html[data-theme="street"] .app-shell .card span,
+html[data-theme="street"] .app-shell .skill-item small,
+html[data-theme="street"] .app-shell .earnings-bar-item span {
+  color: #c4c4c4;
+}
+
+html[data-theme="street"] .app-shell .earnings-bar-track {
+  background-color: #363636;
+}
+
+html[data-theme="street"] .demo-nav button {
+  background: #1c1c1c;
+  color: #eeeeee;
+  border-color: #363636;
+}
+
+html[data-theme="street"] .demo-nav button:hover,
+html[data-theme="street"] .demo-nav button.active {
+  background: #facc15;
+  color: #111111;
+  border-color: #facc15;
+}
+
+html[data-theme="street"] .sidebar-nav button.active,
+html[data-theme="street"] .sidebar-bottom > button.active {
+  background: #facc15;
+  color: #111111;
+}
+
+/* =========================================
+   SKILLBIZ AUTH — THEME INTEGRATION
+========================================= */
+
+/* LIGHT THEME */
+html[data-theme="light"] .auth-page {
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(37, 99, 235, .10), transparent 42%),
+    radial-gradient(ellipse at 90% 85%, rgba(59, 130, 246, .08), transparent 38%),
+    #f5f8ff;
+  color: #172033;
+}
+
+html[data-theme="light"] .auth-page::before {
+  background-image: radial-gradient(rgba(71, 85, 105, .15) 1px, transparent 1px);
+  opacity: .2;
+}
+
+html[data-theme="light"] .auth-card {
+  background: rgba(255, 255, 255, .96);
+  border-color: #e2e8f0;
+  box-shadow: 0 24px 65px rgba(15, 23, 42, .10);
+}
+
+html[data-theme="light"] .auth-brand span {
+  color: #2563eb;
+}
+
+html[data-theme="light"] .auth-brand small {
+  color: #64748b;
+}
+
+html[data-theme="light"] .auth-heading h1 {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .auth-heading p {
+  color: #64748b;
+}
+
+html[data-theme="light"] .auth-form label {
+  color: #334155;
+}
+
+html[data-theme="light"] .auth-form input {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .auth-form input::placeholder {
+  color: #94a3b8;
+}
+
+html[data-theme="light"] .auth-form input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .13);
+}
+
+html[data-theme="light"] .auth-submit {
+  background: linear-gradient(110deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+}
+
+html[data-theme="light"] .auth-message {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1e40af;
+}
+
+html[data-theme="light"] .auth-switch {
+  color: #64748b;
+}
+
+html[data-theme="light"] .auth-switch button {
+  color: #2563eb;
+}
+
+html[data-theme="light"] .confirmation-icon {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+html[data-theme="light"] .confirmation-email {
+  color: #1d4ed8;
+}
+
+html[data-theme="light"] .confirmation-help,
+html[data-theme="light"] .confirmation-note {
+  color: #64748b;
+}
+
+/* DARK THEME — NAVY AND BLUE */
+html[data-theme="dark"] .auth-page {
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(37, 99, 235, .20), transparent 42%),
+    radial-gradient(ellipse at 90% 85%, rgba(13, 148, 136, .13), transparent 38%),
+    #080f20;
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] .auth-card {
+  background: rgba(15, 23, 42, .94);
+  border-color: rgba(148, 163, 184, .2);
+}
+
+html[data-theme="dark"] .auth-submit {
+  background: linear-gradient(110deg, #2563eb, #0d9488);
+  color: #ffffff;
+}
+
+/* STREET THEME — BLACK AND YELLOW */
+html[data-theme="street"] .auth-page {
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(250, 204, 21, .13), transparent 42%),
+    radial-gradient(ellipse at 90% 85%, rgba(250, 204, 21, .07), transparent 38%),
+    #050505;
+  color: #fafafa;
+}
+
+html[data-theme="street"] .auth-page::before {
+  background-image: radial-gradient(rgba(250, 204, 21, .18) 1px, transparent 1px);
+  opacity: .2;
+}
+
+html[data-theme="street"] .auth-card {
+  background: rgba(16, 16, 16, .97);
+  border-color: rgba(250, 204, 21, .25);
+  box-shadow: 0 25px 75px rgba(0, 0, 0, .55);
+}
+
+html[data-theme="street"] .auth-brand span {
+  color: #facc15;
+}
+
+html[data-theme="street"] .auth-brand small {
+  color: #a3a3a3;
+}
+
+html[data-theme="street"] .auth-heading h1 {
+  color: #fafafa;
+}
+
+html[data-theme="street"] .auth-heading p {
+  color: #a3a3a3;
+}
+
+html[data-theme="street"] .auth-form label {
+  color: #e5e5e5;
+}
+
+html[data-theme="street"] .auth-form input {
+  background: #090909;
+  border-color: #404040;
+  color: #fafafa;
+}
+
+html[data-theme="street"] .auth-form input::placeholder {
+  color: #737373;
+}
+
+html[data-theme="street"] .auth-form input:focus {
+  border-color: #facc15;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, .14);
+}
+
+html[data-theme="street"] .auth-submit {
+  background: #facc15;
+  color: #111111;
+  box-shadow: 0 8px 22px rgba(250, 204, 21, .13);
+}
+
+html[data-theme="street"] .auth-submit:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+html[data-theme="street"] .auth-message {
+  background: rgba(250, 204, 21, .08);
+  border-color: rgba(250, 204, 21, .25);
+  color: #fde68a;
+}
+
+html[data-theme="street"] .auth-switch {
+  color: #a3a3a3;
+}
+
+html[data-theme="street"] .auth-switch button {
+  color: #facc15;
+}
+
+html[data-theme="street"] .auth-switch button:hover {
+  color: #fef08a;
+}
+
+html[data-theme="street"] .auth-submit:focus-visible,
+html[data-theme="street"] .auth-switch button:focus-visible {
+  outline-color: #facc15;
+}
+
+html[data-theme="street"] .confirmation-icon {
+  background: rgba(250, 204, 21, .12);
+  color: #facc15;
+}
+
+html[data-theme="street"] .confirmation-email {
+  color: #facc15;
+}
+
+html[data-theme="street"] .confirmation-help,
+html[data-theme="street"] .confirmation-note {
+  color: #a3a3a3;
+}
+
