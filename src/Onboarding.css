@@ -1,0 +1,182 @@
+.onboarding-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-primary, #050b18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1rem;
+}
+
+.onboarding-card {
+  background: var(--surface-1, #0f1923);
+  border: 1px solid var(--border, #1e2d3d);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 420px;
+}
+
+.onboarding-dots {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 2rem;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border, #1e2d3d);
+  transition: background 0.2s;
+}
+
+.dot.active {
+  background: var(--accent, #3b82f6);
+}
+
+.onboarding-step h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text-primary, #fff);
+  margin: 0 0 0.4rem;
+}
+
+.onboarding-step p {
+  color: var(--text-secondary, #8899aa);
+  margin: 0 0 1.5rem;
+  font-size: 0.95rem;
+}
+
+.onboarding-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border, #1e2d3d);
+  background: var(--surface-0, #080f18);
+  color: var(--text-primary, #fff);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.onboarding-input:focus {
+  border-color: var(--accent, #3b82f6);
+}
+
+.onboarding-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.onboarding-chip {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border, #1e2d3d);
+  background: var(--surface-0, #080f18);
+  color: var(--text-secondary, #8899aa);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.onboarding-chip.selected {
+  background: var(--accent, #3b82f6);
+  border-color: var(--accent, #3b82f6);
+  color: #fff;
+}
+
+.onboarding-goals {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.onboarding-goal-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border, #1e2d3d);
+  background: var(--surface-0, #080f18);
+  color: var(--text-primary, #fff);
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+}
+
+.onboarding-goal-btn.selected {
+  border-color: var(--accent, #3b82f6);
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.goal-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border, #1e2d3d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: var(--accent, #3b82f6);
+  flex-shrink: 0;
+  background: var(--surface-1, #0f1923);
+}
+
+.onboarding-goal-btn.selected .goal-check {
+  background: var(--accent, #3b82f6);
+  border-color: var(--accent, #3b82f6);
+  color: #fff;
+}
+
+.onboarding-btn {
+  width: 100%;
+  padding: 0.9rem;
+  border-radius: 10px;
+  border: none;
+  background: var(--accent, #3b82f6);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.onboarding-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.onboarding-nav {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.onboarding-nav .onboarding-btn {
+  flex: 1;
+}
+
+.onboarding-btn-back {
+  padding: 0.9rem 1.2rem;
+  border-radius: 10px;
+  border: 1px solid var(--border, #1e2d3d);
+  background: transparent;
+  color: var(--text-secondary, #8899aa);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.onboarding-error {
+  color: #ef4444;
+  font-size: 0.85rem;
+  margin: -0.5rem 0 0.75rem;
+}

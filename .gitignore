@@ -29,3 +29,34 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Backup files
+*.backup
+*.bak
+*.bak2
+*.before-*
+*.backup2
+*.clear-chat-backup
+*.profile-backup
+*.theme-*-backup
+*.ui-backup
+*.mobile-backup
+*.supabase-profile-backup
+*.date-chart-backup
+*.failed-patch-*
+*.account-isolation-*.bak
+*.before-whatsapp-support-*.bak
+
+# Python patch scripts
+*.py
+add_mobile_nav.py
+fix_*.py
+patch_*.py
+recover_*.py
+redesign_*.py
+skillbiz_theme_patch.py
+
+# Misc
+index.html.backup
+api/*.backup
+api/*.gemini-backup

@@ -14,6 +14,7 @@ import { useAuth } from './lib/AuthContext.jsx'
 import { supabase } from './lib/supabase'
 import './App.css'
 import WhatsAppSupport from './WhatsAppSupport.jsx'
+import Onboarding from './Onboarding.jsx'
 
 function App() {
   const { user, loading, passwordRecovery } = useAuth()
@@ -43,6 +44,13 @@ function App() {
         <WhatsAppSupport />
       </>
     )
+  }
+
+  const isOnboarded = false // TESTING: force onboarding
+  const [onboarded, setOnboarded] = useState(isOnboarded)
+
+  if (!onboarded) {
+    return <Onboarding user={user} onComplete={() => setOnboarded(true)} />
   }
 
   return (
