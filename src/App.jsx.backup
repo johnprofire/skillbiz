@@ -1,10 +1,17 @@
 import { useEffect, useState } from 'react'
-import Auth from './Auth.jsx'
+import Auth, { PasswordReset } from './Auth.jsx'
+import LandingPage from './LandingPage.jsx'
+import AiDoctor from './AiDoctor.jsx'
+import Scheduler from './Scheduler.jsx'
+import CvPortfolio from './CvPortfolio.jsx'
+import BusinessManager from './BusinessManager.jsx'
 import { useAuth } from './lib/AuthContext.jsx'
+import { supabase } from './lib/supabase'
 import './App.css'
 
 function App() {
-  const { user, loading, signOut } = useAuth()
+  const { user, loading, passwordRecovery } = useAuth()
+  const [showAuth, setShowAuth] = useState(false)
 
   if (loading) {
     return (
@@ -14,17 +21,66 @@ function App() {
     )
   }
 
-  if (!user) {
-    return <Auth />
+  if (passwordRecovery) {
+    return <PasswordReset />
   }
+
+  if (!user) {
+    return showAuth
+      ? <Auth />
+      : <LandingPage onGetStarted={() => setShowAuth(true)} />
+  }
+
+  return <Dashboard user={user} />
+}
+
+function getEarningsChartData(workRecords) {
+  const dailyTotals = new Map()
+
+  workRecords.forEach((work) => {
+    if (String(work.status).toLowerCase() !== 'completed') return
+
+    const date = work.workDate || work.work_date || work.date
+    if (!date || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) return
+
+    const amount =
+      Number(String(work.amount || 0).replace(/,/g, '')) || 0
+
+    dailyTotals.set(date, (dailyTotals.get(date) || 0) + amount)
+  })
+
+  const recent = [...dailyTotals.entries()]
+    .sort(([dateA], [dateB]) => dateA.localeCompare(dateB))
+    .slice(-7)
+
+  const maxAmount = Math.max(1, ...recent.map(([, amount]) => amount))
+
+  return recent.map(([date, amount]) => ({
+    label: new Date(`${date}T12:00:00`).toLocaleDateString('en-NG', {
+      day: 'numeric',
+      month: 'short',
+    }),
+    date,
+    amount,
+    height: Math.max(5, (amount / maxAmount) * 100),
+  }))
+}
+
+function Dashboard({ user }) {
+  const { signOut } = useAuth()
+
   const [userName, setUserName] = useState(() => {
     const savedName = localStorage.getItem('skillbiz_user_name')
-    return savedName && savedName.trim() ? savedName : 'Alex'
-  })
-  const [editingName, setEditingName] = useState(false)
+    const profileName = user?.user_metadata?.full_name
 
+    return savedName && savedName.trim()
+      ? savedName
+      : profileName && profileName.trim()
+        ? profileName
+        : user?.email?.split('@')[0] || 'Member'
+  })
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('skillbiz_theme') || 'dark-red'
+    return localStorage.getItem('skillbiz_theme') || 'blue'
   })
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -41,9 +97,16 @@ function App() {
         : 'Good evening'
 
   const [active, setActive] = useState('dashboard')
+  const [calendarDate, setCalendarDate] = useState(() => new Date())
+  const [calendarView, setCalendarView] = useState('month')
   const [skills, setSkills] = useState(() => {
     const saved = localStorage.getItem('skillbiz_skills')
-    return saved ? JSON.parse(saved) : []
+    try {
+      return saved ? JSON.parse(saved) : []
+    } catch {
+      localStorage.removeItem('skillbiz_skills')
+      return []
+    }
   })
 
   const [showSkillForm, setShowSkillForm] = useState(false)
@@ -58,23 +121,234 @@ function App() {
   const [showWorkForm, setShowWorkForm] = useState(false)
   const [editingWork, setEditingWork] = useState(null)
   const [workFormMessage, setWorkFormMessage] = useState('')
+  const [workRecordsLoading, setWorkRecordsLoading] = useState(true)
   const [workRecords, setWorkRecords] = useState(() => {
     const saved = localStorage.getItem('skillbiz_work_records')
-    return saved ? JSON.parse(saved) : []
+    try {
+      return saved ? JSON.parse(saved) : []
+    } catch {
+      localStorage.removeItem('skillbiz_work_records')
+      return []
+    }
   })
   const [newWork, setNewWork] = useState({
     service: '',
     customer: '',
     amount: '',
     status: 'Completed',
+    workDate: '',
   })
 
   useEffect(() => {
+    let cancelled = false
+
+    async function loadWorkRecords() {
+      try {
+        const { data, error } = await supabase
+          .from('work_records')
+          .select('*')
+          .eq('user_id', user.id)
+          .order('work_date', { ascending: false })
+
+        if (error) throw error
+        if (cancelled) return
+
+        if (data && data.length > 0) {
+          setWorkRecords(data.map((record) => ({
+            ...record,
+            workDate: record.work_date,
+            date: record.work_date,
+          })))
+          return
+        }
+
+        const saved = localStorage.getItem('skillbiz_work_records')
+        let localRecords = []
+
+        try {
+          localRecords = saved ? JSON.parse(saved) : []
+        } catch {
+          localRecords = []
+        }
+
+        if (localRecords.length > 0) {
+          const rows = localRecords.map((record) => {
+            const candidate = record.workDate || record.work_date
+            const workDate =
+              /^\d{4}-\d{2}-\d{2}$/.test(candidate || '')
+                ? candidate
+                : null
+
+            return {
+              user_id: user.id,
+              service: String(record.service || 'Untitled job'),
+              customer: String(record.customer || 'Not provided'),
+              amount: Number(
+                String(record.amount || 0).replace(/,/g, '')
+              ) || 0,
+              status: ['Completed', 'Pending', 'Cancelled'].includes(
+                record.status
+              ) ? record.status : 'Completed',
+              work_date: workDate,
+            }
+          })
+
+          const { data: migrated, error: migrationError } = await supabase
+            .from('work_records')
+            .insert(rows)
+            .select('*')
+
+          if (cancelled) return
+
+          if (migrationError) {
+            setWorkFormMessage(
+              'Cloud migration failed. Your device records are preserved.'
+            )
+            return
+          }
+
+          setWorkRecords((migrated || []).map((record) => ({
+            ...record,
+            workDate: record.work_date,
+            date: record.work_date,
+          })))
+        }
+      } catch (error) {
+        if (!cancelled) {
+          setWorkFormMessage(
+            'Could not load cloud records. Your device copy is preserved.'
+          )
+          console.error('Work records loading failed:', error)
+        }
+      } finally {
+        if (!cancelled) setWorkRecordsLoading(false)
+      }
+    }
+
+    loadWorkRecords()
+    return () => {
+      cancelled = true
+    }
+  }, [user.id])
+
+  useEffect(() => {
+    if (workRecordsLoading) return
+
     localStorage.setItem(
       'skillbiz_work_records',
       JSON.stringify(workRecords)
     )
-  }, [workRecords])
+  }, [workRecords, workRecordsLoading])
+
+
+  async function handleSaveWorkRecord() {
+    if (
+      !newWork.service.trim() ||
+      !newWork.customer.trim() ||
+      newWork.amount === ''
+    ) {
+      setWorkFormMessage(
+        'Please fill in the service, customer, and amount.'
+      )
+      return
+    }
+
+    const amount = Number(
+      String(newWork.amount).replace(/,/g, '')
+    )
+
+    if (!Number.isFinite(amount) || amount < 0) {
+      setWorkFormMessage('Please enter a valid amount.')
+      return
+    }
+
+    const payload = {
+      user_id: user.id,
+      service: newWork.service.trim(),
+      customer: newWork.customer.trim(),
+      amount,
+      status: newWork.status,
+      work_date: newWork.workDate || null,
+    }
+
+    setWorkFormMessage('Saving work record...')
+
+    try {
+      let savedRecord
+
+      if (editingWork !== null) {
+        const existing = workRecords[editingWork]
+
+        if (!existing?.id) {
+          setWorkFormMessage(
+            'This record has no cloud ID. Please refresh and try again.'
+          )
+          return
+        }
+
+        const { data, error } = await supabase
+          .from('work_records')
+          .update({
+            ...payload,
+            updated_at: new Date().toISOString(),
+          })
+          .eq('id', existing.id)
+          .eq('user_id', user.id)
+          .select()
+          .single()
+
+        if (error) throw error
+        savedRecord = data
+
+        setWorkRecords((current) =>
+          current.map((record) =>
+            record.id === savedRecord.id
+              ? {
+                  ...savedRecord,
+                  workDate: savedRecord.work_date,
+                  date: savedRecord.work_date,
+                }
+              : record
+          )
+        )
+      } else {
+        const { data, error } = await supabase
+          .from('work_records')
+          .insert(payload)
+          .select()
+          .single()
+
+        if (error) throw error
+        savedRecord = data
+
+        setWorkRecords((current) => [
+          {
+            ...savedRecord,
+            workDate: savedRecord.work_date,
+            date: savedRecord.work_date,
+          },
+          ...current,
+        ])
+      }
+
+      setNewWork({
+        service: '',
+        customer: '',
+        amount: '',
+        status: 'Completed',
+        workDate: '',
+      })
+      setEditingWork(null)
+      setShowWorkForm(false)
+      setWorkFormMessage('Work record saved successfully.')
+    } catch (error) {
+      console.error('Saving work record failed:', error)
+      setWorkFormMessage(
+        'Could not save to the database. Your existing records are preserved.'
+      )
+    }
+  }
+
 
   useEffect(() => {
     localStorage.setItem('skillbiz_user_name', userName)
@@ -87,15 +361,204 @@ function App() {
     )
   }, [skills])
 
+  const [compactSidebar, setCompactSidebar] = useState(false)
+
+  const [profileSaved, setProfileSaved] = useState(false)
+  const [profileMessage, setProfileMessage] = useState('')
+  const [profileSaving, setProfileSaving] = useState(false)
+  const [profileLoading, setProfileLoading] = useState(true)
+
+  const [profile, setProfile] = useState(() => {
+    const key = `skillbiz_profile_${user.id}`
+    try {
+      const saved = localStorage.getItem(key)
+      return saved ? JSON.parse(saved) : {
+        fullName: userName,
+        title: '',
+        location: '',
+        bio: '',
+        experience: 'Beginner',
+        portfolio: '',
+      }
+    } catch {
+      return {
+        fullName: userName,
+        title: '',
+        location: '',
+        bio: '',
+        experience: 'Beginner',
+        portfolio: '',
+      }
+    }
+  })
+
+  useEffect(() => {
+    localStorage.setItem(
+      `skillbiz_profile_${user.id}`,
+      JSON.stringify(profile)
+    )
+  }, [profile, user.id])
+
+  useEffect(() => {
+    let cancelled = false
+
+    async function loadProfile() {
+      const { data, error } = await supabase
+        .from('worker_profiles')
+        .select('*')
+        .eq('user_id', user.id)
+        .maybeSingle()
+
+      if (cancelled) return
+
+      if (error) {
+        setProfileMessage(
+          'Could not load the cloud profile. Your device copy is preserved.'
+        )
+      } else if (data) {
+        setProfile({
+          fullName: data.full_name ?? '',
+          title: data.title ?? '',
+          location: data.location ?? '',
+          bio: data.bio ?? '',
+          experience: data.experience ?? 'Beginner',
+          portfolio: data.portfolio ?? '',
+        })
+      }
+
+      setProfileLoading(false)
+    }
+
+    loadProfile()
+
+    return () => {
+      cancelled = true
+    }
+  }, [user.id])
+
+  const updateProfile = (field, value) => {
+    setProfileSaved(false)
+    setProfileMessage('')
+    setProfile((current) => ({
+      ...current,
+      [field]: value,
+    }))
+  }
+
+  const handleProfileSave = async (event) => {
+    event.preventDefault()
+
+    const fullName = profile.fullName.trim()
+    if (!fullName) return
+
+    setProfileSaving(true)
+    setProfileSaved(false)
+    setProfileMessage('')
+
+    try {
+      const { error } = await supabase
+        .from('worker_profiles')
+        .upsert({
+          user_id: user.id,
+          full_name: fullName,
+          title: profile.title,
+          location: profile.location,
+          bio: profile.bio,
+          experience: profile.experience,
+          portfolio: profile.portfolio,
+          updated_at: new Date().toISOString(),
+        }, { onConflict: 'user_id' })
+
+      if (error) throw error
+
+      setUserName(fullName)
+      setProfileSaved(true)
+      setProfileMessage('Profile saved successfully to Supabase.')
+    } catch (error) {
+      setProfileMessage(
+        `Cloud save failed: ${error.message || 'Please try again.'}`
+      )
+    } finally {
+      setProfileSaving(false)
+    }
+  }
+
+  const profileFields = [
+    profile.fullName,
+    profile.title,
+    profile.location,
+    profile.bio,
+    profile.experience,
+    profile.portfolio,
+    skills.length ? 'has-skills' : '',
+  ]
+  const profileCompletion = Math.round(
+    (profileFields.filter((value) => String(value || '').trim()).length / profileFields.length) * 100
+  )
+
+
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: '⌂' },
-    { id: 'skills', label: 'My Skills', icon: '✦' },
-    { id: 'work', label: 'Work Records', icon: '✓' },
-    { id: 'business', label: 'Business', icon: '▣' },
+    { id: 'profile', label: 'Profile', icon: '◉' },
+    { id: 'skills', label: 'My Skills', icon: '◆' },
+    { id: 'work', label: 'Work Records', icon: '▤' },
+    { id: 'cv', label: 'CV & Portfolio', icon: '▣' },
+    { id: 'scheduler', label: 'Scheduler', icon: '▦' },
+    { id: 'business', label: 'Business', icon: '▦' },
+    { id: 'ai', label: 'AI Doctor', icon: '✦' },
   ]
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${compactSidebar ? 'sidebar-compact' : ''}`}>
+      <aside className="sidebar">
+        <div className="sidebar-brand">
+          <div className="sidebar-logo">S</div>
+          <div>
+            <strong>SkillBiz</strong>
+            <span>AI WORKSPACE</span>
+          </div>
+        </div>
+
+        <nav className="sidebar-nav" aria-label="Main navigation">
+          <div className="sidebar-label">WORKSPACE</div>
+
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              className={active === item.id ? 'active' : ''}
+              onClick={() => setActive(item.id)}
+              type="button"
+            >
+              <span className="sidebar-icon">{item.icon}</span>
+              <span>{item.label}</span>
+            </button>
+          ))}
+        </nav>
+
+        <div className="sidebar-bottom">
+          <div className="sidebar-label">ACCOUNT</div>
+
+          <button
+            className={active === 'settings' ? 'active' : ''}
+            onClick={() => setActive('settings')}
+            type="button"
+          >
+            <span className="sidebar-icon">⚙</span>
+            <span>Settings</span>
+          </button>
+
+          <div className="sidebar-user">
+            <div className="sidebar-avatar">
+              {(userName || 'A').charAt(0).toUpperCase()}
+            </div>
+            <div>
+              <strong>{userName}</strong>
+              <span>SkillBiz member</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
       <main className="main-content">
 
         <header className="topbar">
@@ -104,67 +567,50 @@ function App() {
           <div className="welcome-row">
             <h1>{greeting}, {userName}.</h1>
 
-            {!editingName && (
-              <button
-                className="change-name-btn"
-                type="button"
-                onClick={() => setEditingName(true)}
-              >
-                Edit name
-              </button>
-            )}
           </div>
 
-          {editingName && (
-            <div className="name-editor">
-              <input
-                value={userName}
-                onChange={(e) => setUserName(e.target.value)}
-                aria-label="Your name"
-                placeholder="Enter your name"
-                autoFocus
-              />
-              <button
-                type="button"
-                onClick={() => setEditingName(false)}
-              >
-                Done
-              </button>
-            </div>
-          )}
           <p className="subtitle">
             Here's a quick look at your business performance.
           </p>
 
-          <div className="theme-switcher">
-            <span>Theme</span>
-            <select
-              value={theme}
-              onChange={(e) => setTheme(e.target.value)}
-              aria-label="Choose theme"
-            >
-              <option value="dark-red">Dark Red + Silver</option>
-              <option value="dark">Dark Mode</option>
-              <option value="blue">Blue + White</option>
-            </select>
-          </div>
         </header>
 
-        <nav className="demo-nav">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              className={active === item.id ? 'active' : ''}
-              onClick={() => setActive(item.id)}
-            >
-              {item.icon} {item.label}
-            </button>
-          ))}
-        </nav>
 
         {active === 'dashboard' && (
           <>
-            <section className="stats">
+            <section className="quick-actions">
+        <button
+          type="button"
+          onClick={() => setActive('skills')}
+        >
+          <span>◆</span>
+          <strong>Manage Skills</strong>
+          <small>Add or update your services</small>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            setActive('work')
+            setShowWorkForm(true)
+          }}
+        >
+          <span>＋</span>
+          <strong>Add Work Record</strong>
+          <small>Track a completed job</small>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActive('business')}
+        >
+          <span>▦</span>
+          <strong>Business Center</strong>
+          <small>View your business activity</small>
+        </button>
+      </section>
+
+      <section className="stats">
               <div className="card">
                 <small>Total Earnings</small>
                 <strong>
@@ -184,55 +630,219 @@ function App() {
               </div>
 
               <div className="card">
-                <small>Jobs Completed</small>
-                <strong>{workRecords.filter((work) => work.status === 'Completed').length}</strong>
-                <span>Completed jobs</span>
-              </div>
-              <div className="card">
-                <small>Skill Score</small>
-                <strong>{Math.min(skills.length * 10, 100)}/100</strong>
-                <span>{skills.length} skill{skills.length === 1 ? '' : 's'} listed</span>
+                <small>Active Jobs</small>
+                <strong>
+                  {workRecords.filter(
+                    (work) =>
+                      String(work.status).toLowerCase() === 'pending'
+                  ).length}
+                </strong>
+                <span>Jobs currently pending</span>
               </div>
 
               <div className="card">
-                <small>Customer Rating</small>
-                <strong>—</strong>
-                <span>Reviews coming soon</span>
+                <small>Jobs Completed</small>
+                <strong>
+                  {workRecords.filter(
+                    (work) =>
+                      String(work.status).toLowerCase() === 'completed'
+                  ).length}
+                </strong>
+                <span>Successfully completed</span>
+              </div>
+
+              <div className="card">
+                <small>Skills Listed</small>
+                <strong>{skills.length}</strong>
+                <span>
+                  {skills.length === 1 ? 'Skill on profile' : 'Skills on profile'}
+                </span>
               </div>
             </section>
 
-            <section className="dashboard-grid">
+            <section className="earnings-overview panel">
+        <div className="earnings-header">
+          <div>
+            <span className="section-label">EARNINGS OVERVIEW</span>
+            <h2>Business earnings</h2>
+            <p>Based on completed work records.</p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setActive('work')}
+          >
+            View records
+          </button>
+        </div>
+
+        <div className="earnings-main">
+          <strong>
+            ₦{workRecords
+              .filter(
+                (work) =>
+                  String(work.status).toLowerCase() === 'completed'
+              )
+              .reduce(
+                (total, work) =>
+                  total +
+                  Number(String(work.amount || 0).replace(/,/g, '')),
+                0
+              )
+              .toLocaleString()}
+          </strong>
+
+          <span>
+            {workRecords.filter(
+              (work) =>
+                String(work.status).toLowerCase() === 'completed'
+            ).length}{' '}
+            completed{' '}
+            {workRecords.filter(
+              (work) =>
+                String(work.status).toLowerCase() === 'completed'
+            ).length === 1
+              ? 'job'
+              : 'jobs'}
+          </span>
+        </div>
+        <div className="earnings-chart">
+          <div className="earnings-chart-heading">
+            <span>Daily earnings</span>
+            <small>Last 7 dates with completed work</small>
+          </div>
+
+          {getEarningsChartData(workRecords).length === 0 ? (
+            <p className="earnings-chart-empty">
+              Complete a work record to see your earnings chart here.
+            </p>
+          ) : (
+            <div className="earnings-bars">
+              {getEarningsChartData(workRecords).map((item, index) => (
+                <div className="earnings-bar-item" key={`${item.label}-${index}`}>
+                  <div className="earnings-bar-track">
+                    <div
+                      className="earnings-bar-fill"
+                      style={{ height: `${item.height}%` }}
+                      title={`₦${item.amount.toLocaleString()}`}
+                    />
+                  </div>
+                  <strong>₦{item.amount.toLocaleString()}</strong>
+                  <span title={item.date}>{item.label}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="activity-panel panel">
+        <div className="activity-header">
+          <div>
+            <span className="section-label">RECENT ACTIVITY</span>
+            <h2>Latest work</h2>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setActive('work')}
+          >
+            View all
+          </button>
+        </div>
+
+        <div className="activity-list">
+          {workRecords.length === 0 ? (
+            <div className="activity-empty">
+              <strong>No activity yet</strong>
+              <span>Your latest work records will appear here.</span>
+            </div>
+          ) : (
+            workRecords
+              .slice(-5)
+              .reverse()
+              .map((record, index) => (
+                <div className="activity-item" key={index}>
+                  <div className="activity-icon">₦</div>
+
+                  <div className="activity-info">
+                    <strong>{record.service}</strong>
+                    <span>
+                      {record.customer} · {record.date}
+                    </span>
+                  </div>
+
+                  <div className="activity-value">
+                    ₦{Number(record.amount || 0).toLocaleString()}
+                  </div>
+                </div>
+              ))
+          )}
+        </div>
+      </section>
+
+      <section className="dashboard-grid">
               <article className="panel">
                 <span className="section-label">✦ AI INSIGHT</span>
-                <h2>Your business is growing.</h2>
+
+                <h2>
+                  {workRecords.length === 0
+                    ? 'Start building your business.'
+                    : workRecords.filter(
+                        (work) =>
+                          String(work.status).toLowerCase() === 'completed'
+                      ).length > 0
+                      ? 'Your business is active.'
+                      : 'Your next job is an opportunity.'}
+                </h2>
+
                 <p>
-                  Completed jobs increased by 20% this month.
-                  Weekends are your strongest earning period.
+                  {workRecords.length === 0 ? (
+                    'Add your first work record to start tracking jobs, earnings, and business activity.'
+                  ) : (
+                    <>
+                      You currently have {workRecords.length} work record
+                      {workRecords.length === 1 ? '' : 's'} in your SkillBiz workspace.
+                    </>
+                  )}
                 </p>
 
                 <div className="recommendation">
                   <strong>💡 AI Recommendation</strong>
                   <p>
-                    Add one extra appointment slot on Saturday
-                    to serve more customers.
+                    {skills.length === 0
+                      ? 'Add your skills to make your profile more useful to potential customers.'
+                      : workRecords.length === 0
+                        ? 'Record your completed jobs so SkillBiz can help you understand your earnings.'
+                        : 'Keep your work records updated to build a clearer picture of your business performance.'}
                   </p>
                 </div>
               </article>
 
               <article className="panel">
-                <span className="section-label">✓ VERIFIED PROFILE</span>
-                <h2>Alex Okafor</h2>
-                <p>Professional Barber · Lagos</p>
+                <span className="section-label">◉ PROFILE OVERVIEW</span>
+                <h2>{userName}</h2>
+                <p>{user?.email || 'SkillBiz member'}</p>
 
                 <div className="score">
-                  <strong>87%</strong>
-                  <div className="progress"><div></div></div>
+                  <strong>{Math.min(skills.length * 10, 100)}%</strong>
+                  <div className="progress">
+                    <div
+                      style={{
+                        width: Math.min(skills.length * 10, 100) + '%'
+                      }}
+                    ></div>
+                  </div>
                 </div>
 
                 <div className="tags">
-                  <span>Haircut</span>
-                  <span>Beard Grooming</span>
-                  <span>Styling</span>
+                  {skills.length > 0 ? (
+                    skills.slice(0, 3).map((skill, index) => (
+                      <span key={index}>{skill.name}</span>
+                    ))
+                  ) : (
+                    <span>Add skills to complete your profile</span>
+                  )}
                 </div>
               </article>
             </section>
@@ -253,6 +863,7 @@ function App() {
                     }
                   />
 
+                  <label>Customer name</label>
                   <input
                     type="text"
                     placeholder="Customer name"
@@ -262,7 +873,6 @@ function App() {
                     }
                   />
 
-                  <label>Amount</label>
                   <label>Amount earned</label>
                   <input
                     type="number"
@@ -270,6 +880,15 @@ function App() {
                     value={newWork.amount}
                     onChange={(e) =>
                       setNewWork({ ...newWork, amount: e.target.value })
+                    }
+                  />
+
+                  <label>Work Date (optional)</label>
+                  <input
+                    type="date"
+                    value={newWork.workDate || ''}
+                    onChange={(e) =>
+                      setNewWork({ ...newWork, workDate: e.target.value })
                     }
                   />
 
@@ -287,31 +906,7 @@ function App() {
 
                   <button
                     className="add-work-btn"
-                    onClick={() => {
-                      if (!newWork.service || !newWork.customer || !newWork.amount) {
-          setWorkFormMessage('Please fill in the service, customer, and amount.')
-          return
-        }
-
-        setWorkFormMessage('')
-
-                      setWorkRecords([
-                        ...workRecords,
-                        {
-                          ...newWork,
-                          date: 'Just now',
-                        },
-                      ])
-
-                      setNewWork({
-                        service: '',
-                        customer: '',
-                        amount: '',
-                        status: 'Completed',
-                      })
-
-                      setShowWorkForm(false)
-                    }}
+                    onClick={handleSaveWorkRecord}
                   >
                     {editingWork !== null ? 'Update Work Record' : 'Save Work Record'}
                   </button>
@@ -346,6 +941,109 @@ function App() {
               </div>
             </section>
           </>
+        )}
+
+        {active === 'profile' && (
+          <section className="profile-page">
+            <div className="page-heading">
+              <span className="section-label">MY PROFILE</span>
+              <h2>Professional Profile</h2>
+              <p>Show clients who you are and what you can do.</p>
+            </div>
+
+            <section className="profile-summary card">
+              <div className="profile-avatar">
+                {(profile.fullName || 'M').charAt(0).toUpperCase()}
+              </div>
+              <div className="profile-summary-info">
+                <h3>{profile.fullName || 'Your name'}</h3>
+                <p>{profile.title || 'Add your professional title'}</p>
+                <span>{profile.location || 'Add your location'}</span>
+              </div>
+              <div className="profile-progress">
+                <strong>{profileCompletion}%</strong>
+                <span>Profile complete</span>
+                <div className="profile-progress-track">
+                  <div style={{ width: `${profileCompletion}%` }} />
+                </div>
+              </div>
+            </section>
+
+            <form className="profile-form card" onSubmit={handleProfileSave}>
+              <h3>Basic information</h3>
+              <label>Full name
+                <input value={profile.fullName}
+                  onChange={(e) => updateProfile('fullName', e.target.value)}
+                  placeholder="Enter your full name" maxLength={100} required />
+              </label>
+              <label>Professional title
+                <input value={profile.title}
+                  onChange={(e) => updateProfile('title', e.target.value)}
+                  placeholder="e.g. Electrician, Tailor, Web Developer" maxLength={120} />
+              </label>
+              <label>Location
+                <input value={profile.location}
+                  onChange={(e) => updateProfile('location', e.target.value)}
+                  placeholder="City or state" maxLength={100} />
+              </label>
+              <label>About me
+                <textarea value={profile.bio}
+                  onChange={(e) => updateProfile('bio', e.target.value)}
+                  placeholder="Describe your experience and services"
+                  rows={5} maxLength={1000} />
+              </label>
+              <label>Experience level
+                <select value={profile.experience}
+                  onChange={(e) => updateProfile('experience', e.target.value)}>
+                  <option>Beginner</option>
+                  <option>Intermediate</option>
+                  <option>Experienced</option>
+                  <option>Expert</option>
+                </select>
+              </label>
+              <label>Portfolio link (optional)
+                <input type="url" value={profile.portfolio}
+                  onChange={(e) => updateProfile('portfolio', e.target.value)}
+                  placeholder="https://..." maxLength={500} />
+              </label>
+
+              <h3>My skills</h3>
+              {skills.length ? (
+                <div className="profile-skill-list">
+                  {skills.map((skill, i) => (
+                    <span key={skill.id || `${skill.name}-${i}`}>{skill.name}</span>
+                  ))}
+                </div>
+              ) : (
+                <p>No skills added yet. Add skills in My Skills.</p>
+              )}
+              <button
+                type="submit"
+                className="profile-save-button"
+                disabled={profileLoading || profileSaving}
+              >
+                {profileLoading
+                  ? 'Loading profile...'
+                  : profileSaving
+                    ? 'Saving...'
+                    : 'Save profile'}
+              </button>
+              {profileMessage && (
+                <p className="profile-save-status" role="status">
+                  {profileMessage}
+                </p>
+              )}
+            </form>
+          </section>
+        )}
+
+        {active === 'cv' && (
+          <CvPortfolio
+            user={user}
+            profile={profile}
+            skills={skills}
+            workRecords={workRecords}
+          />
         )}
 
         {active === 'skills' && (
@@ -498,6 +1196,107 @@ function App() {
           </section>
         )}
 
+        {active === 'settings' && (
+          <section className="page-section settings-page">
+            <div className="section-heading">
+              <div>
+                <span className="eyebrow">ACCOUNT</span>
+                <h2>Settings</h2>
+                <p>Manage your SkillBiz workspace and preferences.</p>
+              </div>
+            </div>
+
+            <div className="settings-grid">
+              <div className="settings-card">
+                <div className="settings-card-heading">
+                  <div className="settings-card-icon">🎨</div>
+                  <div>
+                    <h3>Appearance</h3>
+                    <p>Choose how SkillBiz looks.</p>
+                  </div>
+                </div>
+
+                <label className="settings-field">
+                  <span>Theme</span>
+                  <select
+                    value={theme}
+                    onChange={(e) => setTheme(e.target.value)}
+                    aria-label="Choose theme"
+                  >
+                    <option value="blue">Blue + White</option>
+                    <option value="dark">Dark Mode</option>
+                    <option value="dark-red">Dark Red + Silver</option>
+                  </select>
+                </label>
+              </div>
+
+              <div className="settings-card">
+                <div className="settings-card-heading">
+                  <div className="settings-card-icon">🔔</div>
+                  <div>
+                    <h3>Notifications</h3>
+                    <p>Control workspace notifications.</p>
+                  </div>
+                </div>
+
+                <div className="settings-option">
+                  <div>
+                    <strong>Workspace updates</strong>
+                    <span>Receive updates about your SkillBiz activity.</span>
+                  </div>
+                  <input type="checkbox" defaultChecked />
+                </div>
+
+                <div className="settings-option">
+                  <div>
+                    <strong>New opportunities</strong>
+                    <span>Get notified when relevant opportunities appear.</span>
+                  </div>
+                  <input type="checkbox" defaultChecked />
+                </div>
+              </div>
+
+              <div className="settings-card">
+                <div className="settings-card-heading">
+                  <div className="settings-card-icon">🔐</div>
+                  <div>
+                    <h3>Account</h3>
+                    <p>Information connected to this account.</p>
+                  </div>
+                </div>
+
+                <div className="account-detail">
+                  <span>Email</span>
+                  <strong>{user?.email || 'No email available'}</strong>
+                </div>
+
+                <div className="account-detail">
+                  <span>Account status</span>
+                  <strong className="account-status">Active</strong>
+                </div>
+              </div>
+
+              <div className="settings-card danger-card">
+                <div className="settings-card-heading">
+                  <div className="settings-card-icon">🚪</div>
+                  <div>
+                    <h3>Sign out</h3>
+                    <p>Sign out of this SkillBiz account.</p>
+                  </div>
+                </div>
+
+                <button
+                  className="sign-out-btn"
+                  type="button"
+                  onClick={signOut}
+                >
+                  Sign out
+                </button>
+              </div>
+            </div>
+          </section>
+        )}
+
         {active === 'business' && (
           <section className="business-page">
             <div className="page-heading">
@@ -554,9 +1353,13 @@ function App() {
                 <span className="section-label">YOUR BUSINESS</span>
                 <h2>{userName}'s Skills</h2>
                 <p>
-                  {skills.length === 0
-                    ? 'Add your first skill to start building your business profile.'
-                    : `${skills.length} skill${skills.length === 1 ? '' : 's'} currently listed.`}
+                  {skills.length === 0 ? (
+                    'Add your first skill to start building your business profile.'
+                  ) : (
+                    <>
+                      {skills.length} skill{skills.length === 1 ? '' : 's'} currently listed.
+                    </>
+                  )}
                 </p>
 
                 <div className="tags">
@@ -579,9 +1382,14 @@ function App() {
                 </h2>
                 <p>
                   {workRecords.length === 0
-                    ? 'Add your first work record to start tracking earnings and completed jobs.'
-                    : `You currently have ${workRecords.length} work record${workRecords.length === 1 ? '' : 's'} and ${skills.length} skill${skills.length === 1 ? '' : 's'} listed.`}
-                </p>
+                    ? 'Start building your records'
+                    : (
+                        <>
+                          You currently have {workRecords.length} work record
+                          {workRecords.length === 1 ? '' : 's'} and {skills.length} skill
+                          {skills.length === 1 ? '' : 's'} listed.
+                        </>
+                      )}                </p>
 
                 <div className="recommendation">
                   <strong>💡 Next step</strong>
@@ -605,6 +1413,55 @@ function App() {
               <h2>Work Records</h2>
               <p>Track completed jobs, earnings, and customer activity.</p>
             </div>
+
+            <section className="stats work-summary">
+              <div className="card">
+                <small>Total Records</small>
+                <strong>{workRecords.length}</strong>
+                <span>All recorded jobs</span>
+              </div>
+
+              <div className="card">
+                <small>Completed</small>
+                <strong>
+                  {workRecords.filter(
+                    (work) =>
+                      String(work.status).toLowerCase() === 'completed'
+                  ).length}
+                </strong>
+                <span>Finished jobs</span>
+              </div>
+
+              <div className="card">
+                <small>Pending</small>
+                <strong>
+                  {workRecords.filter(
+                    (work) =>
+                      String(work.status).toLowerCase() === 'pending'
+                  ).length}
+                </strong>
+                <span>Awaiting completion</span>
+              </div>
+
+              <div className="card">
+                <small>Total Earnings</small>
+                <strong>
+                  ₦{workRecords
+                    .filter(
+                      (work) =>
+                        String(work.status).toLowerCase() === 'completed'
+                    )
+                    .reduce(
+                      (total, work) =>
+                        total +
+                        Number(String(work.amount || 0).replace(/,/g, '')),
+                      0
+                    )
+                    .toLocaleString()}
+                </strong>
+                <span>Completed work</span>
+              </div>
+            </section>
 
             <section className="panel work-section">
               <div className="work-header">
@@ -646,6 +1503,15 @@ function App() {
                     }
                   />
 
+                  <label>Work Date (optional)</label>
+                  <input
+                    type="date"
+                    value={newWork.workDate || ''}
+                    onChange={(e) =>
+                      setNewWork({ ...newWork, workDate: e.target.value })
+                    }
+                  />
+
                   <label>Status</label>
                   <select
                     value={newWork.status}
@@ -664,34 +1530,7 @@ function App() {
 
                   <button
                     className="add-work-btn"
-                    onClick={() => {
-                      if (!newWork.service || !newWork.customer || !newWork.amount) return
-
-                      if (editingWork !== null) {
-                        setWorkRecords(
-                          workRecords.map((record, index) =>
-                            index === editingWork
-                              ? {...newWork, date: record.date}
-                              : record
-                          )
-                        )
-                      } else {
-                        setWorkRecords([
-                          ...workRecords,
-                          {...newWork, date: 'Just now'}
-                        ])
-                      }
-
-                      setNewWork({
-                        service: '',
-                        customer: '',
-                        amount: '',
-                        status: 'Completed'
-                      })
-
-                      setEditingWork(null)
-                      setShowWorkForm(false)
-                    }}
+                    onClick={handleSaveWorkRecord}
                   >
                     {editingWork !== null ? 'Update Work Record' : 'Save Work Record'}
                   </button>
@@ -712,9 +1551,23 @@ function App() {
                 ) : (
                   workRecords.map((record, index) => (
                     <div className="work-item" key={index}>
-                    <strong>{record.service}</strong>
-                    <small>{record.customer} · {record.date}</small>
-                    <span>₦{Number(record.amount).toLocaleString()}</span>
+                    <div className="work-item-main">
+                      <strong>{record.service}</strong>
+                      <small>{record.customer} · {record.date}</small>
+                    </div>
+
+                    <span className="work-item-amount">
+                      ₦{Number(record.amount).toLocaleString()}
+                    </span>
+
+                    <span
+                      className={
+                        'work-status work-status-' +
+                        String(record.status || 'Completed').toLowerCase()
+                      }
+                    >
+                      {record.status || 'Completed'}
+                    </span>
 
                     <button
                       onClick={() => {
@@ -722,7 +1575,8 @@ function App() {
                           service: record.service,
                           customer: record.customer,
                           amount: record.amount,
-                          status: record.status || 'Completed'
+                          status: record.status || 'Completed',
+                          workDate: record.workDate || record.work_date || new Date().toLocaleDateString('en-CA')
                         })
                         setEditingWork(index)
                         setShowWorkForm(true)
@@ -732,11 +1586,32 @@ function App() {
                     </button>
 
                     <button
-                      onClick={() => {
-                        if (window.confirm('Are you sure you want to delete this record?')) {
-                          setWorkRecords(
-                            workRecords.filter((_, i) => i !== index)
+                      onClick={async () => {
+                        if (!window.confirm('Are you sure you want to delete this record?')) {
+                          return
+                        }
+
+                        if (!record.id) {
+                          window.alert('This record has no cloud ID. Refresh your records before deleting it.')
+                          return
+                        }
+
+                        try {
+                          const { error } = await supabase
+                            .from('work_records')
+                            .delete()
+                            .eq('id', record.id)
+                            .eq('user_id', user.id)
+
+                          if (error) throw error
+
+                          setWorkRecords((current) =>
+                            current.filter((item) => item.id !== record.id)
                           )
+                          setWorkFormMessage('Work record deleted successfully.')
+                        } catch (error) {
+                          console.error('Deleting work record failed:', error)
+                          window.alert('Could not delete the record from the database. Please try again.')
                         }
                       }}
                     >
@@ -747,6 +1622,27 @@ function App() {
                 )}
               </div>
             </section>
+          </section>
+        )}
+
+        {active === 'scheduler' && (
+          <Scheduler
+            calendarDate={calendarDate}
+            setCalendarDate={setCalendarDate}
+            calendarView={calendarView}
+            setCalendarView={setCalendarView}
+            workRecords={workRecords}
+          />
+        )}
+
+        {active === 'ai' && (
+          <section className="ai-doctor-page">
+            <div className="page-heading">
+              <span className="section-label">SKILLBIZ AI</span>
+              <h2>AI Business Doctor</h2>
+              <p>Ask questions and get practical advice for your business.</p>
+            </div>
+            <AiDoctor />
           </section>
         )}
 
