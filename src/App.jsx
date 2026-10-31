@@ -18,6 +18,52 @@ import Onboarding from './Onboarding.jsx'
 
 function App() {
   const { user, loading, passwordRecovery } = useAuth()
+  const [onboarded, setOnboarded] = useState(false)
+  const [checkingOnboarding, setCheckingOnboarding] = useState(true)
+
+  useEffect(() => {
+    let active = true
+
+    async function checkOnboarding() {
+      if (!user) {
+        if (active) {
+          setOnboarded(false)
+          setCheckingOnboarding(false)
+        }
+        return
+      }
+
+      try {
+        const { data, error } = await supabase
+          .from('worker_profiles')
+          .select('onboarded, full_name')
+          .eq('user_id', user.id)
+          .maybeSingle()
+
+        if (error) throw error
+
+        if (active) {
+          setOnboarded(
+            data?.onboarded === true
+          )
+          setCheckingOnboarding(false)
+        }
+      } catch (error) {
+        console.error('Onboarding status check failed:', error)
+        if (active) {
+          setOnboarded(false)
+          setCheckingOnboarding(false)
+        }
+      }
+    }
+
+    checkOnboarding()
+
+    return () => {
+      active = false
+    }
+  }, [user])
+
   const [showAuth, setShowAuth] = useState(() =>
     new URLSearchParams(window.location.search).has('teamInvite') ||
     new URLSearchParams(window.location.search).has('token')
@@ -46,8 +92,9 @@ function App() {
     )
   }
 
-  const isOnboarded = false // TESTING: force onboarding
-  const [onboarded, setOnboarded] = useState(isOnboarded)
+  if (checkingOnboarding) {
+    return <div className="auth-loading">Preparing your SkillBiz workspace...</div>
+  }
 
   if (!onboarded) {
     return <Onboarding user={user} onComplete={() => setOnboarded(true)} />
@@ -163,6 +210,7 @@ function Dashboard({ user }) {
       return []
     }
   })
+  const [skillsLoaded, setSkillsLoaded] = useState(false)
 
   const [showSkillForm, setShowSkillForm] = useState(false)
   const [editingSkill, setEditingSkill] = useState(null)
@@ -416,6 +464,35 @@ function Dashboard({ user }) {
     )
   }, [skills, user.id])
 
+  useEffect(() => {
+    if (!skillsLoaded) return
+
+    let cancelled = false
+
+    async function saveSkillsToCloud() {
+      const { error } = await supabase
+        .from('worker_profiles')
+        .upsert(
+          {
+            user_id: user.id,
+            skills,
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: 'user_id' }
+        )
+
+      if (error && !cancelled) {
+        console.error('Saving skills to cloud failed:', error)
+      }
+    }
+
+    saveSkillsToCloud()
+
+    return () => {
+      cancelled = true
+    }
+  }, [skills, skillsLoaded, user.id])
+
   const [compactSidebar, setCompactSidebar] = useState(false)
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false)
 
@@ -471,18 +548,57 @@ function Dashboard({ user }) {
         setProfileMessage(
           'Could not load the cloud profile. Your device copy is preserved.'
         )
-      } else if (data) {
-        setProfile({
-          fullName: data.full_name ?? '',
-          title: data.title ?? '',
-          location: data.location ?? '',
-          bio: data.bio ?? '',
-          experience: data.experience ?? 'Beginner',
-          portfolio: data.portfolio ?? '',
-        })
+      } else {
+        const localSkillsKey = `skillbiz_skills_${user.id}`
+        let localSkills = []
+
+        try {
+          const savedSkills = localStorage.getItem(localSkillsKey)
+          localSkills = savedSkills ? JSON.parse(savedSkills) : []
+          if (!Array.isArray(localSkills)) localSkills = []
+        } catch {
+          localSkills = []
+        }
+
+        if (data) {
+          setProfile({
+            fullName: data.full_name ?? '',
+            title: data.title ?? '',
+            location: data.location ?? '',
+            bio: data.bio ?? '',
+            experience: data.experience ?? 'Beginner',
+            portfolio: data.portfolio ?? '',
+          })
+
+          const cloudSkills = Array.isArray(data.skills) ? data.skills : []
+
+          if (cloudSkills.length > 0) {
+            setSkills(cloudSkills)
+          } else if (localSkills.length > 0) {
+            setSkills(localSkills)
+
+            const { error: migrationError } = await supabase
+              .from('worker_profiles')
+              .update({
+                skills: localSkills,
+                updated_at: new Date().toISOString(),
+              })
+              .eq('user_id', user.id)
+
+            if (migrationError) {
+              console.error('Migrating skills to cloud failed:', migrationError)
+            }
+          } else {
+            setSkills([])
+          }
+        } else {
+          setSkills(localSkills)
+        }
+
+        if (!cancelled) setSkillsLoaded(true)
       }
 
-      setProfileLoading(false)
+      if (!cancelled) setProfileLoading(false)
     }
 
     loadProfile()

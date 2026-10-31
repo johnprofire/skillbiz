@@ -46,13 +46,32 @@ export default function Onboarding({ user, onComplete }) {
     setError('')
 
     try {
-      await supabase.from('worker_profiles').upsert({
-        user_id: user.id,
+      const { data: existingProfile, error: fetchError } = await supabase
+        .from('worker_profiles')
+        .select('user_id')
+        .eq('user_id', user.id)
+        .maybeSingle()
+
+      if (fetchError) throw fetchError
+
+      const profileData = {
         full_name: name.trim(),
         business_type: businessType,
-        goals: goals,
+        goals,
         onboarded: true,
-      }, { onConflict: 'user_id' })
+        updated_at: new Date().toISOString(),
+      }
+
+      const { error: saveError } = existingProfile
+        ? await supabase
+            .from('worker_profiles')
+            .update(profileData)
+            .eq('user_id', user.id)
+        : await supabase
+            .from('worker_profiles')
+            .insert({ user_id: user.id, ...profileData })
+
+      if (saveError) throw saveError
 
       localStorage.setItem(`skillbiz_user_name_${user.id}`, name.trim())
       localStorage.setItem(`skillbiz_onboarded_${user.id}`, 'true')
