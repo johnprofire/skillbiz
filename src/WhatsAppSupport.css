@@ -141,3 +141,66 @@
 @media(prefers-reduced-motion:reduce) {
   .skillbiz-support * { scroll-behavior: auto; }
 }
+
+/* STREET MODE — WHATSAPP SUPPORT */
+html[data-theme="street"] .skillbiz-support-bubble {
+  background: linear-gradient(135deg, #facc15, #eab308);
+  border-color: #ffffff;
+  color: #111111;
+  box-shadow: 0 10px 32px rgba(250, 204, 21, .20);
+}
+
+html[data-theme="street"] .skillbiz-support-bubble-icon {
+  background: #111111;
+  color: #facc15;
+}
+
+html[data-theme="street"] .skillbiz-support-move {
+  background: #facc15;
+  border-color: #111111;
+  color: #111111;
+}
+
+html[data-theme="street"] .skillbiz-support-panel {
+  background: #171717;
+  border-color: #5a4b0b;
+  color: #ffffff;
+}
+
+html[data-theme="street"] .skillbiz-support-header {
+  background: linear-gradient(120deg, #111111, #3b3108);
+  color: #ffffff;
+}
+
+html[data-theme="street"] .skillbiz-support-avatar {
+  background: rgba(250, 204, 21, .15);
+  color: #facc15;
+}
+
+html[data-theme="street"] .skillbiz-support-body h3 {
+  color: #ffffff;
+}
+
+html[data-theme="street"] .skillbiz-support-body p {
+  color: #c4c4c4;
+}
+
+html[data-theme="street"] .skillbiz-support-eyebrow {
+  color: #facc15;
+}
+
+html[data-theme="street"] .skillbiz-support-preview {
+  background: #242424;
+  border-color: #51450e;
+  color: #eeeeee;
+}
+
+html[data-theme="street"] .skillbiz-support-footer {
+  background: #111111;
+  border-color: #383838;
+  color: #a3a3a3;
+}
+
+html[data-theme="street"] .skillbiz-support-body small {
+  color: #a3a3a3;
+}

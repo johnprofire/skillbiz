@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
-import './BusinessManager.css'
 
 export default function BusinessManager({ user }) {
   const [tab, setTab] = useState('Overview')

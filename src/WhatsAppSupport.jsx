@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { Headset, X, Minus, Move, Send } from 'lucide-react'
-import './WhatsAppSupport.css'
 
 const NUMBER = '2349047651983'
 const MESSAGE = 'Hello SkillBiz Support, I need help with SkillBiz.'

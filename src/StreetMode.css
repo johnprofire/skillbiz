@@ -1,0 +1,232 @@
+/* ==================================================
+   SKILLBIZ — STREET MODE
+   Independent premium charcoal and gold theme
+   Only active when html[data-theme="street"]
+================================================== */
+
+html[data-theme="street"] {
+  color-scheme: dark;
+
+  --text: #E8E8E2;
+  --text-h: #FFFDF5;
+  --bg: #171A1B;
+  --border: #3D4545;
+  --code-bg: #292F30;
+
+  --accent: #E7B94D;
+  --accent-bg: rgba(231, 185, 77, 0.13);
+  --accent-border: rgba(231, 185, 77, 0.38);
+
+  --social-bg: #303738;
+
+  --ui-card: #252B2C;
+  --ui-card-text: #F5F3EB;
+  --ui-muted: #AEB7B3;
+  --ui-input: #202627;
+  --ui-input-text: #F5F3EB;
+  --ui-soft: #202627;
+  --ui-soft-border: #3D4545;
+  --ui-button: #E7B94D;
+  --ui-button-text: #191A18;
+  --ui-success: #69C995;
+
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.20);
+}
+
+/* Page foundation */
+
+html[data-theme="street"],
+html[data-theme="street"] body,
+html[data-theme="street"] #root {
+  background: #171A1B !important;
+  color: #E8E8E2;
+}
+
+html[data-theme="street"] body {
+  color-scheme: dark;
+}
+
+html[data-theme="street"] .app-shell {
+  background: #171A1B !important;
+  color: #E8E8E2;
+}
+
+/* Main workspace */
+
+html[data-theme="street"] .main-content {
+  background:
+    radial-gradient(
+      circle at 15% 0%,
+      rgba(231, 185, 77, 0.07),
+      transparent 32%
+    ),
+    #171A1B !important;
+  color: #E8E8E2;
+}
+
+/* Sidebar */
+
+html[data-theme="street"] .sidebar {
+  background: #202526 !important;
+  border-right: 1px solid #3D4545;
+  color: #E8E8E2;
+}
+
+html[data-theme="street"] .sidebar-brand strong,
+html[data-theme="street"] .sidebar-user strong {
+  color: #FFFDF5;
+}
+
+html[data-theme="street"] .sidebar-brand span,
+html[data-theme="street"] .sidebar-label,
+html[data-theme="street"] .sidebar-user span {
+  color: #AEB7B3;
+}
+
+html[data-theme="street"] .sidebar-nav button,
+html[data-theme="street"] .sidebar-bottom > button {
+  color: #B8C0BC;
+  border-radius: 10px;
+}
+
+html[data-theme="street"] .sidebar-nav button:hover,
+html[data-theme="street"] .sidebar-bottom > button:hover {
+  background: #303839;
+  color: #FFFDF5;
+}
+
+html[data-theme="street"] .sidebar-nav button.active,
+html[data-theme="street"] .sidebar-bottom > button.active {
+  background: #E7B94D;
+  color: #191A18;
+}
+
+html[data-theme="street"] .sidebar-user {
+  border-color: #3D4545;
+}
+
+html[data-theme="street"] .sidebar-avatar {
+  background: rgba(231, 185, 77, 0.15);
+  color: #E7B94D;
+}
+
+/* Cards and panels */
+
+html[data-theme="street"] .app-shell .card,
+html[data-theme="street"] .app-shell .panel,
+html[data-theme="street"] .app-shell .stats .card,
+html[data-theme="street"] .app-shell .skill-item,
+html[data-theme="street"] .app-shell .placeholder,
+html[data-theme="street"] .app-shell .work-records-list,
+html[data-theme="street"] .app-shell .settings-card,
+html[data-theme="street"] .app-shell .work-item {
+  background: #252B2C !important;
+  color: #E8E8E2;
+  border: 1px solid #3D4545;
+  box-shadow: var(--shadow);
+  border-radius: 14px;
+}
+
+html[data-theme="street"] .app-shell .card h1,
+html[data-theme="street"] .app-shell .card h2,
+html[data-theme="street"] .app-shell .card h3,
+html[data-theme="street"] .app-shell .panel h1,
+html[data-theme="street"] .app-shell .panel h2,
+html[data-theme="street"] .app-shell .panel h3,
+html[data-theme="street"] .app-shell .settings-card h3 {
+  color: #FFFDF5;
+}
+
+html[data-theme="street"] .app-shell .card p,
+html[data-theme="street"] .app-shell .panel p,
+html[data-theme="street"] .app-shell .card span,
+html[data-theme="street"] .app-shell .settings-card p,
+html[data-theme="street"] .app-shell .skill-item small {
+  color: #AEB7B3;
+}
+
+/* Nested surfaces */
+
+html[data-theme="street"] .app-shell .work-list,
+html[data-theme="street"] .app-shell .work-record-item,
+html[data-theme="street"] .app-shell .earnings-bar-track {
+  background: #303738;
+  border-color: #414A4A;
+}
+
+/* Form controls */
+
+html[data-theme="street"] .app-shell input,
+html[data-theme="street"] .app-shell select,
+html[data-theme="street"] .app-shell textarea {
+  background: #202627 !important;
+  color: #F5F3EB !important;
+  border: 1px solid #414A4A;
+}
+
+html[data-theme="street"] .app-shell input::placeholder,
+html[data-theme="street"] .app-shell textarea::placeholder {
+  color: #929D98;
+}
+
+html[data-theme="street"] .app-shell input:focus,
+html[data-theme="street"] .app-shell select:focus,
+html[data-theme="street"] .app-shell textarea:focus {
+  border-color: #E7B94D;
+  box-shadow: 0 0 0 3px rgba(231, 185, 77, 0.13);
+  outline: none;
+}
+
+/* Buttons */
+
+html[data-theme="street"] .app-shell button.primary,
+html[data-theme="street"] .app-shell .add-work-btn,
+html[data-theme="street"] .app-shell .empty-state-btn {
+  background: #E7B94D;
+  color: #191A18;
+  border-color: #E7B94D;
+}
+
+html[data-theme="street"] .app-shell button.primary:hover,
+html[data-theme="street"] .app-shell .add-work-btn:hover {
+  background: #F0C968;
+  border-color: #F0C968;
+}
+
+/* Tables and separators */
+
+html[data-theme="street"] .app-shell table,
+html[data-theme="street"] .app-shell th,
+html[data-theme="street"] .app-shell td {
+  border-color: #3D4545;
+}
+
+html[data-theme="street"] .app-shell th {
+  color: #D9DCD5;
+}
+
+html[data-theme="street"] .app-shell td {
+  color: #BFC6C1;
+}
+
+/* Mobile navigation */
+
+html[data-theme="street"] .app-shell .mobile-bottom-nav,
+html[data-theme="street"] .app-shell .mobile-more-menu {
+  background: #202526 !important;
+  border-color: #3D4545;
+}
+
+html[data-theme="street"] .app-shell .mobile-bottom-nav button {
+  color: #B8C0BC;
+}
+
+html[data-theme="street"] .app-shell .mobile-bottom-nav button.active {
+  color: #E7B94D;
+}
+
+/* Scrollbars */
+
+html[data-theme="street"] * {
+  scrollbar-color: #59615D #202526;
+}

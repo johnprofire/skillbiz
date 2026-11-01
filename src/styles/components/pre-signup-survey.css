@@ -1,0 +1,590 @@
+/* ===== SECTION: PreSignupSurvey.css ===== */
+
+.presurvey-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 28px 18px 60px;
+  background: var(--bg, #0b1220);
+  color: var(--text-primary, #f8fafc);
+}
+
+.presurvey-container {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.presurvey-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary, #aab7cc);
+  font: inherit;
+  cursor: pointer;
+  padding: 8px 0;
+}
+
+.presurvey-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0 28px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.presurvey-brand-icon,
+.presurvey-privacy-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(59, 130, 246, .14);
+  color: #60a5fa;
+  flex-shrink: 0;
+}
+
+.presurvey-progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 9px;
+  color: var(--text-secondary, #aab7cc);
+  font-size: 12px;
+}
+
+.presurvey-progress-info strong {
+  color: #60a5fa;
+  font-size: 13px;
+}
+
+.presurvey-progress {
+  height: 7px;
+  background: var(--border, #26344b);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.presurvey-progress span {
+  display: block;
+  height: 100%;
+  background: #3b82f6;
+  border-radius: inherit;
+  transition: width 220ms ease;
+}
+
+.presurvey-step-info {
+  margin-top: 10px;
+  color: var(--text-secondary, #aab7cc);
+  font-size: 11px;
+}
+
+.presurvey-heading {
+  padding: 36px 0 26px;
+}
+
+.presurvey-eyebrow {
+  color: #60a5fa;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.presurvey-heading h1 {
+  margin: 10px 0;
+  font-size: clamp(28px, 5vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -1.2px;
+}
+
+.presurvey-heading p,
+.presurvey-hint {
+  color: var(--text-secondary, #aab7cc);
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+.presurvey-section {
+  margin: 0 0 25px;
+}
+
+.presurvey-default-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 13px;
+  color: var(--text-secondary, #aab7cc);
+  font-size: 12px;
+}
+
+.presurvey-default-note svg {
+  color: #60a5fa;
+  flex-shrink: 0;
+}
+
+.presurvey-options {
+  display: grid;
+  gap: 11px;
+}
+
+.presurvey-option {
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border, #29364a);
+  border-radius: 13px;
+  background: var(--card, #131f33);
+  color: var(--text-primary, #f8fafc);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.presurvey-option:hover {
+  border-color: #60a5fa;
+}
+
+.presurvey-option.selected {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, .13);
+  color: #60a5fa;
+}
+
+.presurvey-recommended {
+  margin-left: auto;
+  padding: 4px 8px;
+  border-radius: 20px;
+  background: rgba(59, 130, 246, .13);
+  color: #60a5fa;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.presurvey-other {
+  border-style: dashed;
+}
+
+.presurvey-label {
+  display: block;
+  margin: 0 0 11px;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.presurvey-second-label {
+  margin-top: 23px;
+}
+
+.presurvey-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 50px;
+  padding: 13px 14px;
+  border: 1px solid var(--border, #29364a);
+  border-radius: 12px;
+  background: var(--card, #131f33);
+  color: var(--text-primary, #f8fafc);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.presurvey-input:focus {
+  border-color: #3b82f6;
+}
+
+.presurvey-section > small {
+  display: block;
+  margin-top: 9px;
+  color: var(--text-secondary, #aab7cc);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.presurvey-privacy {
+  display: flex;
+  gap: 13px;
+  padding: 17px;
+  margin: 28px 0 20px;
+  border: 1px solid var(--border, #29364a);
+  border-radius: 15px;
+  background: var(--card, #131f33);
+}
+
+.presurvey-privacy strong {
+  font-size: 14px;
+}
+
+.presurvey-privacy p {
+  margin: 8px 0;
+  color: var(--text-secondary, #aab7cc);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.presurvey-consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 15px;
+  font-size: 12px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.presurvey-consent input {
+  width: 17px;
+  height: 17px;
+  margin: 1px 0 0;
+  accent-color: #3b82f6;
+  flex-shrink: 0;
+}
+
+.presurvey-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.presurvey-continue,
+.presurvey-previous {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.presurvey-continue {
+  flex: 1;
+  padding: 0 20px;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.presurvey-previous {
+  padding: 0 17px;
+  border: 1px solid var(--border, #29364a);
+  background: var(--card, #131f33);
+  color: var(--text-primary, #f8fafc);
+}
+
+.presurvey-continue:disabled,
+.presurvey-previous:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.presurvey-skip-save {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--border, #29364a);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-secondary, #aab7cc);
+  font: inherit;
+  cursor: pointer;
+}
+
+.presurvey-error {
+  margin: 15px 0;
+  padding: 12px 14px;
+  border: 1px solid #dc6464;
+  border-radius: 10px;
+  background: rgba(220, 70, 70, .1);
+  color: #fca5a5;
+  font-size: 13px;
+}
+
+.presurvey-footer {
+  margin-top: 20px;
+  color: var(--text-secondary, #aab7cc);
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.entry-signin {
+  margin: 16px 0;
+  text-align: center;
+  color: var(--text-secondary, #aab7cc);
+  font-size: 13px;
+}
+
+.entry-signin button {
+  border: 0;
+  background: transparent;
+  color: #60a5fa;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* Light theme */
+[data-theme="light"] .presurvey-page {
+  background: #f7f9fc;
+  color: #172033;
+  --card: #ffffff;
+  --border: #e0e6ef;
+  --text-primary: #172033;
+  --text-secondary: #64748b;
+}
+
+/* Street theme */
+[data-theme="street"] .presurvey-page {
+  background: #101010;
+  color: #ffffff;
+  --card: #1c1c1c;
+  --border: #383838;
+  --text-primary: #ffffff;
+  --text-secondary: #a3a3a3;
+}
+
+[data-theme="street"] .presurvey-brand-icon,
+[data-theme="street"] .presurvey-privacy-icon {
+  background: rgba(250, 204, 21, .13);
+  color: #facc15;
+}
+
+[data-theme="street"] .presurvey-eyebrow,
+[data-theme="street"] .presurvey-option.selected,
+[data-theme="street"] .presurvey-progress-info strong {
+  color: #facc15;
+}
+
+[data-theme="street"] .presurvey-progress span {
+  background: #eab308;
+}
+
+[data-theme="street"] .presurvey-continue {
+  background: #eab308;
+  color: #111111;
+}
+
+[data-theme="street"] .presurvey-recommended {
+  background: rgba(250, 204, 21, .13);
+  color: #facc15;
+}
+
+[data-theme="street"] .entry-signin button {
+  color: #facc15;
+}
+
+@media (max-width: 520px) {
+  .presurvey-page {
+    padding: 18px 15px 40px;
+  }
+
+  .presurvey-heading {
+    padding-top: 29px;
+  }
+
+  .presurvey-option {
+    min-height: 56px;
+    font-size: 13px;
+  }
+
+  .presurvey-privacy {
+    padding: 14px;
+  }
+}
+
+/* =========================================
+   SKILLBIZ STREET MODE — CHARCOAL & GOLD
+   Isolated from Light and Blue Dark themes
+========================================= */
+
+html[data-theme="street"] {
+  color-scheme: dark;
+
+  --text: #E5E5DF;
+  --text-h: #FAF8F1;
+  --bg: #181A1B;
+  --border: #414849;
+  --code-bg: #292D2E;
+
+  --accent: #E8B83F;
+  --accent-bg: rgba(232, 184, 63, 0.13);
+  --accent-border: rgba(232, 184, 63, 0.4);
+
+  --social-bg: #323738;
+
+  --ui-card: #292D2E;
+  --ui-card-text: #FAF8F1;
+  --ui-muted: #B0B6B3;
+  --ui-input: #222627;
+  --ui-input-text: #F5F3EB;
+  --ui-soft: #222627;
+  --ui-soft-border: #414849;
+  --ui-button: #E8B83F;
+  --ui-button-text: #191919;
+  --ui-success: #65C994;
+
+  --shadow:
+    0 12px 32px rgba(0, 0, 0, 0.2),
+    0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+html[data-theme="street"],
+html[data-theme="street"] body,
+html[data-theme="street"] #root {
+  background: #181A1B;
+  color: #E5E5DF;
+}
+
+html[data-theme="street"] .app-shell {
+  --sb-bg: #202324;
+  --sb-panel: #292D2E;
+  --sb-border: #414849;
+  --sb-blue: #E8B83F;
+
+  background: #181A1B;
+  color: #E5E5DF;
+}
+
+html[data-theme="street"] .sidebar {
+  background: #202324;
+  border-right: 1px solid #414849;
+}
+
+html[data-theme="street"] .main-content {
+  background:
+    radial-gradient(
+      ellipse at 12% 0%,
+      rgba(232, 184, 63, 0.055),
+      transparent 38%
+    ),
+    #181A1B;
+  color: #E5E5DF;
+}
+
+html[data-theme="street"] .app-shell .card,
+html[data-theme="street"] .app-shell .panel,
+html[data-theme="street"] .app-shell .stats .card,
+html[data-theme="street"] .app-shell .skill-item,
+html[data-theme="street"] .app-shell .placeholder,
+html[data-theme="street"] .app-shell .work-records-list,
+html[data-theme="street"] .app-shell .settings-card {
+  background: #292D2E;
+  color: #E5E5DF;
+  border: 1px solid #414849;
+  box-shadow: var(--shadow);
+}
+
+html[data-theme="street"] .app-shell .card strong,
+html[data-theme="street"] .app-shell .panel h2,
+html[data-theme="street"] .app-shell .panel h3,
+html[data-theme="street"] .app-shell .card h2,
+html[data-theme="street"] .app-shell .card h3,
+html[data-theme="street"] .app-shell .settings-card h3,
+html[data-theme="street"] .app-shell .placeholder h2,
+html[data-theme="street"] .app-shell .earnings-main strong,
+html[data-theme="street"] .app-shell .skill-item strong {
+  color: #FAF8F1;
+}
+
+html[data-theme="street"] .app-shell .card span,
+html[data-theme="street"] .app-shell .panel p,
+html[data-theme="street"] .app-shell .skill-item small,
+html[data-theme="street"] .app-shell .earnings-bar-item span,
+html[data-theme="street"] .app-shell .settings-card p {
+  color: #B0B6B3;
+}
+
+html[data-theme="street"] .sidebar-brand strong,
+html[data-theme="street"] .sidebar-user strong {
+  color: #FAF8F1;
+}
+
+html[data-theme="street"] .sidebar-brand span,
+html[data-theme="street"] .sidebar-label,
+html[data-theme="street"] .sidebar-user span {
+  color: #AEB5B2;
+}
+
+html[data-theme="street"] .sidebar-nav button,
+html[data-theme="street"] .sidebar-bottom > button {
+  color: #B0B6B3;
+}
+
+html[data-theme="street"] .sidebar-nav button:hover,
+html[data-theme="street"] .sidebar-bottom > button:hover {
+  background: #323738;
+  color: #FAF8F1;
+}
+
+html[data-theme="street"] .sidebar-nav button.active,
+html[data-theme="street"] .sidebar-bottom > button.active {
+  background: #E8B83F;
+  color: #191919;
+}
+
+html[data-theme="street"] .sidebar-user {
+  border-color: #414849;
+}
+
+html[data-theme="street"] .sidebar-avatar {
+  background: rgba(232, 184, 63, 0.15);
+  color: #E8B83F;
+}
+
+html[data-theme="street"] .app-shell input,
+html[data-theme="street"] .app-shell select,
+html[data-theme="street"] .app-shell textarea {
+  background: #222627;
+  color: #F5F3EB;
+  border-color: #414849;
+}
+
+html[data-theme="street"] .app-shell input::placeholder,
+html[data-theme="street"] .app-shell textarea::placeholder {
+  color: #929B97;
+}
+
+html[data-theme="street"] .app-shell input:focus,
+html[data-theme="street"] .app-shell select:focus,
+html[data-theme="street"] .app-shell textarea:focus {
+  border-color: #E8B83F;
+  box-shadow: 0 0 0 3px rgba(232, 184, 63, 0.12);
+}
+
+html[data-theme="street"] .app-shell button.primary,
+html[data-theme="street"] .app-shell .add-work-btn,
+html[data-theme="street"] .app-shell .empty-state-btn {
+  background: #E8B83F;
+  color: #191919;
+  border-color: #E8B83F;
+}
+
+html[data-theme="street"] .app-shell .earnings-bar-track {
+  background: #414849;
+}
+
+html[data-theme="street"] .app-shell .work-item {
+  background: #292D2E;
+  border-color: #414849;
+}
+
+html[data-theme="street"] .app-shell .mobile-bottom-nav,
+html[data-theme="street"] .app-shell .mobile-more-menu {
+  background: #202324;
+  border-color: #414849;
+}
+

@@ -7,7 +7,6 @@ import {
   Sparkles
 } from 'lucide-react'
 import { savePreSignupSurvey } from './lib/preSignupSurvey'
-import './PreSignupSurvey.css'
 
 const questions = [
   {

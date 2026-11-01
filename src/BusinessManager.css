@@ -1271,3 +1271,284 @@ html[data-theme="dark"] .bm-table td {
 html[data-theme="dark"] .bm-table tbody tr:hover {
   background: #1c3455;
 }
+
+/* =========================================
+   BUSINESS MANAGER — COMPLETE THEME SUPPORT
+   ========================================= */
+
+/* Shared theme surfaces */
+html[data-theme="light"] .bm,
+html[data-theme="dark"] .bm,
+html[data-theme="street"] .bm {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html[data-theme="light"] .bm {
+  color: #263d59;
+}
+
+html[data-theme="light"] .bm-panel,
+html[data-theme="light"] .bm-card {
+  background: #ffffff !important;
+  color: #263d59 !important;
+  border-color: #d9e3f0 !important;
+}
+
+html[data-theme="light"] .bm-header h2,
+html[data-theme="light"] .bm-panel h3,
+html[data-theme="light"] .bm-panel h4,
+html[data-theme="light"] .bm-panel strong {
+  color: #172b46;
+}
+
+html[data-theme="light"] .bm-header p,
+html[data-theme="light"] .bm-panel p {
+  color: #647891;
+}
+
+html[data-theme="light"] .bm-tabs button {
+  background: #f1f5fb;
+  color: #405570;
+  border-color: #d9e3f0;
+}
+
+html[data-theme="light"] .bm-tabs button.active {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+html[data-theme="light"] .bm-refresh {
+  background: #e8f1ff;
+  color: #1d4ed8;
+  border-color: #c7dcff;
+}
+
+html[data-theme="light"] .bm-placeholder,
+html[data-theme="light"] .bm-empty {
+  background: #f5f8fd;
+  color: #647891;
+  border-color: #d9e3f0;
+}
+
+html[data-theme="light"] .bm-form label {
+  color: #405570;
+}
+
+html[data-theme="light"] .bm-form input,
+html[data-theme="light"] .bm-form select,
+html[data-theme="light"] .bm-form textarea {
+  background: #ffffff;
+  color: #263d59;
+  border-color: #cbd8e8;
+}
+
+html[data-theme="light"] .bm-form input::placeholder,
+html[data-theme="light"] .bm-form textarea::placeholder {
+  color: #91a0b5;
+}
+
+html[data-theme="light"] .bm-table {
+  color: #263d59;
+}
+
+html[data-theme="light"] .bm-table th {
+  background: #edf3fb;
+  color: #405570;
+}
+
+html[data-theme="light"] .bm-table td {
+  border-color: #d9e3f0;
+}
+
+html[data-theme="light"] .bm-table tbody tr:hover {
+  background: #f0f6ff;
+}
+
+/* Dark — existing navy and blue identity */
+html[data-theme="dark"] .bm {
+  color: #e7efff;
+}
+
+html[data-theme="dark"] .bm-header h2,
+html[data-theme="dark"] .bm-panel h3,
+html[data-theme="dark"] .bm-panel h4,
+html[data-theme="dark"] .bm-panel strong {
+  color: #f1f5ff;
+}
+
+html[data-theme="dark"] .bm-header p,
+html[data-theme="dark"] .bm-panel p {
+  color: #b6c7e0;
+}
+
+html[data-theme="dark"] .bm-panel,
+html[data-theme="dark"] .bm-card {
+  background: #142744 !important;
+  color: #e7efff !important;
+  border-color: #2a4265 !important;
+}
+
+html[data-theme="dark"] .bm-tabs button {
+  background: #142744;
+  color: #dce8ff;
+  border-color: #2a4265;
+}
+
+html[data-theme="dark"] .bm-tabs button.active {
+  background: #2c7be5;
+  color: #ffffff;
+  border-color: #2c7be5;
+}
+
+html[data-theme="dark"] .bm-refresh {
+  background: #1c3455;
+  color: #f1f5ff;
+  border-color: #39577e;
+}
+
+html[data-theme="dark"] .bm-placeholder,
+html[data-theme="dark"] .bm-empty {
+  background: #10213a;
+  color: #c5d8f4;
+  border-color: #2a4265;
+}
+
+html[data-theme="dark"] .bm-form label {
+  color: #dce8ff;
+}
+
+html[data-theme="dark"] .bm-form input,
+html[data-theme="dark"] .bm-form select,
+html[data-theme="dark"] .bm-form textarea {
+  background: #0d1b30;
+  color: #f1f5ff;
+  border-color: #39577e;
+}
+
+html[data-theme="dark"] .bm-form input::placeholder,
+html[data-theme="dark"] .bm-form textarea::placeholder {
+  color: #a2b7d5;
+}
+
+html[data-theme="dark"] .bm-table {
+  color: #e4ebf8;
+}
+
+html[data-theme="dark"] .bm-table th {
+  background: #10213a;
+  color: #cbd8ed;
+}
+
+html[data-theme="dark"] .bm-table td {
+  border-color: #2a4265;
+}
+
+html[data-theme="dark"] .bm-table tbody tr:hover {
+  background: #1c3455;
+}
+
+/* Street — black surfaces and yellow accents */
+html[data-theme="street"] .bm {
+  color: #f5f5f5;
+}
+
+html[data-theme="street"] .bm-header h2,
+html[data-theme="street"] .bm-panel h3,
+html[data-theme="street"] .bm-panel h4,
+html[data-theme="street"] .bm-panel strong {
+  color: #ffffff;
+}
+
+html[data-theme="street"] .bm-header p,
+html[data-theme="street"] .bm-panel p {
+  color: #b8b8b8;
+}
+
+html[data-theme="street"] .bm-panel,
+html[data-theme="street"] .bm-card {
+  background: #171717 !important;
+  color: #f5f5f5 !important;
+  border-color: #383838 !important;
+}
+
+html[data-theme="street"] .bm-tabs button {
+  background: #202020;
+  color: #e5e5e5;
+  border-color: #404040;
+}
+
+html[data-theme="street"] .bm-tabs button.active {
+  background: #facc15;
+  color: #111111;
+  border-color: #facc15;
+}
+
+html[data-theme="street"] .bm-refresh {
+  background: #292929;
+  color: #facc15;
+  border-color: #555555;
+}
+
+html[data-theme="street"] .bm-placeholder,
+html[data-theme="street"] .bm-empty {
+  background: #111111;
+  color: #cccccc;
+  border-color: #383838;
+}
+
+html[data-theme="street"] .bm-form label {
+  color: #eeeeee;
+}
+
+html[data-theme="street"] .bm-form input,
+html[data-theme="street"] .bm-form select,
+html[data-theme="street"] .bm-form textarea {
+  background: #101010;
+  color: #ffffff;
+  border-color: #494949;
+}
+
+html[data-theme="street"] .bm-form input::placeholder,
+html[data-theme="street"] .bm-form textarea::placeholder {
+  color: #999999;
+}
+
+html[data-theme="street"] .bm-table {
+  color: #eeeeee;
+}
+
+html[data-theme="street"] .bm-table th {
+  background: #242424;
+  color: #facc15;
+}
+
+html[data-theme="street"] .bm-table td {
+  border-color: #383838;
+}
+
+html[data-theme="street"] .bm-table tbody tr:hover {
+  background: #292929;
+}
+
+/* Keep interactive focus visible in every theme */
+html[data-theme="light"] .bm-form input:focus,
+html[data-theme="light"] .bm-form select:focus,
+html[data-theme="light"] .bm-form textarea:focus {
+  border-color: #2563eb;
+  outline-color: #2563eb;
+}
+
+html[data-theme="dark"] .bm-form input:focus,
+html[data-theme="dark"] .bm-form select:focus,
+html[data-theme="dark"] .bm-form textarea:focus {
+  border-color: #3b82f6;
+  outline-color: #3b82f6;
+}
+
+html[data-theme="street"] .bm-form input:focus,
+html[data-theme="street"] .bm-form select:focus,
+html[data-theme="street"] .bm-form textarea:focus {
+  border-color: #facc15;
+  outline-color: #facc15;
+}

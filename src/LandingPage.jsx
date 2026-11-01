@@ -16,7 +16,6 @@ import {
   Wallet,
   Zap,
 } from 'lucide-react'
-import './LandingPage.css'
 
 export default function LandingPage({ onGetStarted, onSignIn }) {
   return (

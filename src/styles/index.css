@@ -1,0 +1,17 @@
+/* SkillBiz CSS architecture.
+   Preserve this import order to maintain the original cascade.
+*/
+@import './global.css';
+@import './components/landing-page.css';
+@import './components/cv-portfolio.css';
+@import './components/business-manager.css';
+@import './components/team-workspace.css';
+@import './app-overrides.css';
+@import './components/whatsapp-support.css';
+@import './components/onboarding.css';
+@import './components/theme-selection.css';
+@import './components/demo-screen.css';
+@import './components/pre-signup-survey.css';
+
+/* Street Mode must remain last so its theme overrides take precedence. */
+@import '../StreetMode.css';

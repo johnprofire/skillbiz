@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { supabase } from './lib/supabase'
-import './Onboarding.css'
 
 const BUSINESS_TYPES = [
   'Tailor / Fashion',

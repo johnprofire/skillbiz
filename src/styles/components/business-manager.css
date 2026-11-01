@@ -1,0 +1,1558 @@
+/* ===== SECTION: BusinessManager.css ===== */
+
+.bm {
+  width: 100%;
+  color: var(--text, #1a2744);
+}
+
+.bm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.bm-eyebrow {
+  color: #2c7be5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.bm-header h2 {
+  margin: 8px 0;
+  font-size: 28px;
+}
+
+.bm-header p,
+.bm-panel p {
+  color: var(--muted, #718096);
+  line-height: 1.6;
+}
+
+.bm-refresh {
+  padding: 10px 16px;
+  border: 1px solid #d8e2f0;
+  border-radius: 10px;
+  background: white;
+  color: #1a2744;
+  cursor: pointer;
+}
+
+.bm-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-bottom: 22px;
+  padding-bottom: 5px;
+}
+
+.bm-tabs button {
+  padding: 11px 17px;
+  border: 1px solid #e0e7f0;
+  border-radius: 10px;
+  background: var(--card, white);
+  color: var(--text, #1a2744);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.bm-tabs button.active {
+  background: #2c7be5;
+  color: white;
+  border-color: #2c7be5;
+}
+
+.bm-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.bm-card,
+.bm-panel {
+  padding: 20px;
+  border: 1px solid var(--border, #e4eaf2);
+  border-radius: 16px;
+  background: var(--card, white);
+  box-shadow: 0 4px 16px #1a274408;
+}
+
+.bm-card span,
+.bm-card small {
+  display: block;
+  color: var(--muted, #718096);
+}
+
+.bm-card strong {
+  display: block;
+  margin: 12px 0 8px;
+  font-size: clamp(18px, 3vw, 25px);
+  overflow-wrap: anywhere;
+}
+
+.bm-card small {
+  font-size: 12px;
+}
+
+.bm-panel h3 {
+  margin-top: 0;
+}
+
+.bm-placeholder,
+.bm-empty,
+.bm-error {
+  padding: 18px;
+  margin-top: 14px;
+  border-radius: 12px;
+  background: var(--surface, #f5f8fc);
+  line-height: 1.8;
+}
+
+.bm-error {
+  margin-bottom: 16px;
+  color: #b42318;
+  background: #fff1f0;
+  overflow-wrap: anywhere;
+}
+
+.bm-table-wrap {
+  overflow-x: auto;
+}
+
+.bm-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.bm-table th,
+.bm-table td {
+  padding: 13px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border, #e4eaf2);
+  white-space: nowrap;
+}
+
+.bm-table th {
+  font-size: 12px;
+  color: var(--muted, #718096);
+}
+
+@media (max-width: 520px) {
+  .bm-header {
+    align-items: flex-start;
+  }
+
+  .bm-header h2 {
+    font-size: 23px;
+  }
+
+  .bm-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .bm-card,
+  .bm-panel {
+    padding: 16px;
+  }
+}
+
+.bm-form {
+  display: grid;
+  gap: 16px;
+  margin: 22px 0;
+}
+
+.bm-form label {
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bm-form input,
+.bm-form select,
+.bm-form textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid var(--border, #dce4ef);
+  border-radius: 10px;
+  background: var(--card, white);
+  color: var(--text, #1a2744);
+  font: inherit;
+}
+
+.bm-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.bm-submit {
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #2c7be5;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bm-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@media (max-width: 420px) {
+  .bm-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   SkillBiz Business Manager - Mobile polish
+   ========================================= */
+
+.bm,
+.bm * {
+  box-sizing: border-box;
+}
+
+.bm {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.bm-header {
+  align-items: center;
+  min-width: 0;
+}
+
+.bm-header > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.bm-header h2 {
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.bm-header p {
+  margin-bottom: 0;
+}
+
+.bm-refresh {
+  flex-shrink: 0;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.bm-tabs {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  gap: 8px;
+  padding: 4px 2px 10px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.bm-tabs button {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 10px 15px;
+  font-size: 14px;
+  font-weight: 650;
+  touch-action: manipulation;
+}
+
+.bm-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+.bm-card,
+.bm-panel {
+  min-width: 0;
+  max-width: 100%;
+  padding: 17px;
+  border-radius: 14px;
+}
+
+.bm-card span {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.bm-card strong {
+  margin: 10px 0 7px;
+  font-size: clamp(16px, 4.3vw, 23px);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.bm-card small {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.bm-panel h3 {
+  font-size: 17px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.bm-form {
+  min-width: 0;
+  gap: 14px;
+}
+
+.bm-form label {
+  min-width: 0;
+  line-height: 1.5;
+}
+
+.bm-form input,
+.bm-form select,
+.bm-form textarea {
+  min-height: 46px;
+  font-size: 16px;
+}
+
+.bm-form textarea {
+  resize: vertical;
+}
+
+.bm-form-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+}
+
+.bm-submit {
+  width: 100%;
+  min-height: 48px;
+  touch-action: manipulation;
+}
+
+.bm-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.bm-table {
+  width: 100%;
+  min-width: 540px;
+}
+
+.bm-table th,
+.bm-table td {
+  padding: 12px 10px;
+  line-height: 1.5;
+}
+
+.bm-placeholder,
+.bm-empty,
+.bm-error {
+  min-width: 0;
+  padding: 15px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+  .bm-header {
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .bm-header h2 {
+    font-size: 23px;
+  }
+
+  .bm-eyebrow {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .bm-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .bm-card {
+    padding: 13px 12px;
+  }
+
+  .bm-panel {
+    padding: 15px;
+  }
+
+  .bm-card strong {
+    font-size: clamp(15px, 4.1vw, 21px);
+  }
+
+  .bm-tabs {
+    margin-right: -2px;
+  }
+}
+
+@media (max-width: 360px) {
+  .bm-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .bm-header > div {
+    flex-basis: 100%;
+  }
+
+  .bm-refresh {
+    width: 100%;
+  }
+
+  .bm-stats {
+    gap: 8px;
+  }
+
+  .bm-card {
+    padding: 12px 10px;
+  }
+
+  .bm-card strong {
+    font-size: 15px;
+  }
+
+  .bm-card span {
+    font-size: 12px;
+  }
+
+  .bm-form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bm-panel {
+    padding: 12px;
+  }
+}
+
+/* SkillBiz dark-card refinement */
+.bm {
+  color: #f1f5ff;
+}
+
+.bm-header h2 {
+  color: #f1f5ff;
+}
+
+.bm-header p,
+.bm-panel p {
+  color: #b6c3d9;
+}
+
+.bm-panel {
+  background: #202e49;
+  color: #f1f5ff;
+  border: 1px solid #354663;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+.bm-panel h3,
+.bm-panel h4,
+.bm-panel strong {
+  color: #f1f5ff;
+}
+
+.bm-tabs button {
+  background: #202e49;
+  color: #dce6f7;
+  border-color: #354663;
+}
+
+.bm-tabs button.active {
+  background: #2c7be5;
+  color: #fff;
+  border-color: #2c7be5;
+}
+
+.bm-refresh {
+  background: #263957;
+  color: #f1f5ff;
+  border-color: #405372;
+}
+
+.bm-placeholder {
+  background: #18263e;
+  color: #c5d1e5;
+  border-color: #354663;
+}
+
+.bm-form label {
+  color: #e4ebf8;
+}
+
+.bm-form input,
+.bm-form select,
+.bm-form textarea {
+  background: #152239;
+  color: #f1f5ff;
+  border-color: #405372;
+}
+
+.bm-form input::placeholder,
+.bm-form textarea::placeholder {
+  color: #a2b1c8;
+}
+
+.bm-form input:focus,
+.bm-form select:focus,
+.bm-form textarea:focus {
+  outline: 2px solid #2c7be5;
+  outline-offset: 1px;
+}
+
+.bm-table {
+  color: #e4ebf8;
+}
+
+.bm-table th {
+  background: #18263e;
+  color: #cbd8ed;
+}
+
+.bm-table td {
+  border-color: #354663;
+}
+
+.bm-table tbody tr:hover {
+  background: #263957;
+}
+
+.bm-submit {
+  background: #2c7be5;
+  color: #fff;
+}
+
+.bm-submit:hover {
+  background: #1d65c1;
+}
+
+/* ==========================================
+   BUSINESS MANAGER — FINAL UI/UX POLISH
+   ========================================== */
+
+.bm {
+  width: 100%;
+  min-width: 0;
+  color: #f1f5ff;
+  -webkit-font-smoothing: antialiased;
+}
+
+.bm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.bm-header h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.bm-header p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.bm-panel {
+  min-width: 0;
+  padding: clamp(16px, 2.5vw, 24px);
+  margin-bottom: 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.bm-panel h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.bm-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding: 5px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  border: 1px solid #354663;
+  border-radius: 13px;
+  background: #152239;
+}
+
+.bm-tabs button {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 10px 15px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease,
+    border-color 160ms ease, transform 160ms ease;
+}
+
+.bm-tabs button:hover {
+  border-color: #405372;
+}
+
+.bm-tabs button.active {
+  box-shadow: 0 3px 10px rgba(44, 123, 229, 0.25);
+}
+
+.bm button {
+  transition: background-color 160ms ease, border-color 160ms ease,
+    color 160ms ease, box-shadow 160ms ease;
+}
+
+.bm button:focus-visible {
+  outline: 2px solid #69a7ff;
+  outline-offset: 3px;
+}
+
+.bm-form {
+  display: grid;
+  gap: 16px;
+}
+
+.bm-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.bm-form input,
+.bm-form select,
+.bm-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid #405372;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.95rem;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.bm-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.bm-form input:focus,
+.bm-form select:focus,
+.bm-form textarea:focus {
+  outline: none;
+  border-color: #2c7be5;
+  box-shadow: 0 0 0 3px rgba(44, 123, 229, 0.2);
+}
+
+.bm-submit,
+.bm-refresh {
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bm-submit:hover {
+  box-shadow: 0 5px 14px rgba(44, 123, 229, 0.25);
+}
+
+.bm-submit:active,
+.bm-refresh:active {
+  transform: translateY(1px);
+}
+
+.bm-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+}
+
+.bm-table th,
+.bm-table td {
+  padding: 13px 15px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid #354663;
+}
+
+.bm-table th {
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.bm-table tbody tr {
+  transition: background-color 150ms ease;
+}
+
+.bm-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.bm-table tbody tr:hover {
+  background: #263957;
+}
+
+.bm-placeholder {
+  padding: 22px;
+  border: 1px dashed #405372;
+  border-radius: 12px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.bm input:disabled,
+.bm select:disabled,
+.bm textarea:disabled,
+.bm button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (min-width: 900px) {
+  .bm-panel {
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .bm-header {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 18px;
+  }
+
+  .bm-header button {
+    max-width: 100%;
+  }
+
+  .bm-tabs {
+    margin-right: -2px;
+    margin-bottom: 18px;
+  }
+
+  .bm-panel {
+    padding: 15px;
+    margin-bottom: 16px;
+    border-radius: 13px;
+  }
+
+  .bm-table {
+    font-size: 0.84rem;
+  }
+
+  .bm-table th,
+  .bm-table td {
+    padding: 11px 12px;
+  }
+
+  .bm-submit,
+  .bm-refresh {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bm *,
+  .bm *::before,
+  .bm *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Business Reports: dark cards, readable numbers, mobile-safe layout */
+.bm .bm-panel,
+.bm .bm-panel * {
+  box-sizing: border-box;
+}
+
+.bm .bm-panel {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Report summary cards */
+.bm .bm-panel .bm-stats,
+.bm .bm-panel .bm-report-stats,
+.bm .bm-panel .bm-report-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.bm .bm-panel .bm-stats > *,
+.bm .bm-panel .bm-report-stats > *,
+.bm .bm-panel .bm-report-grid > *,
+.bm .bm-panel .bm-stat-card,
+.bm .bm-panel .bm-report-card,
+.bm .bm-panel .stat-card {
+  min-width: 0;
+  max-width: 100%;
+  background: #18263e !important;
+  color: #f1f5ff !important;
+  border: 1px solid #354663;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
+  overflow-wrap: anywhere;
+}
+
+.bm .bm-panel .bm-stats > *,
+.bm .bm-panel .bm-report-stats > *,
+.bm .bm-panel .bm-report-grid > * {
+  padding: 16px;
+}
+
+.bm .bm-panel .bm-stats *,
+.bm .bm-panel .bm-report-stats *,
+.bm .bm-panel .bm-report-grid *,
+.bm .bm-panel .bm-stat-card *,
+.bm .bm-panel .bm-report-card *,
+.bm .bm-panel .stat-card * {
+  max-width: 100%;
+}
+
+.bm .bm-panel .bm-stats strong,
+.bm .bm-panel .bm-report-stats strong,
+.bm .bm-panel .bm-report-grid strong,
+.bm .bm-panel .bm-stat-card strong,
+.bm .bm-panel .bm-report-card strong,
+.bm .bm-panel .stat-card strong {
+  color: #ffffff !important;
+  font-size: clamp(17px, 4vw, 25px);
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.bm .bm-panel .bm-stats p,
+.bm .bm-panel .bm-report-stats p,
+.bm .bm-panel .bm-report-grid p,
+.bm .bm-panel .bm-stat-card p,
+.bm .bm-panel .bm-report-card p,
+.bm .bm-panel .stat-card p {
+  color: #c5d1e5 !important;
+}
+
+/* Prevent charts and trend rows from forcing page-wide overflow */
+.bm .bm-panel > *,
+.bm .bm-panel section,
+.bm .bm-panel .bm-chart,
+.bm .bm-panel .bm-trend {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bm .bm-panel {
+  overflow-x: hidden;
+}
+
+/* Keep report tabs usable on narrow phones */
+.bm .bm-tabs {
+  display: flex;
+  gap: 10px;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.bm .bm-tabs button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* Smaller screens */
+@media (max-width: 480px) {
+  .bm .bm-panel .bm-stats,
+  .bm .bm-panel .bm-report-stats,
+  .bm .bm-panel .bm-report-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .bm .bm-panel .bm-stats > *,
+  .bm .bm-panel .bm-report-stats > *,
+  .bm .bm-panel .bm-report-grid > * {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 350px) {
+  .bm .bm-panel .bm-stats,
+  .bm .bm-panel .bm-report-stats,
+  .bm .bm-panel .bm-report-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Preserve the existing report panel's readable headings */
+.bm .bm-panel h3,
+.bm .bm-panel h4 {
+  color: #f1f5ff;
+}
+
+
+/* Business Manager overview: consistent dark cards and readable figures */
+.bm .bm-panel {
+  color: #f1f5ff;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bm .bm-panel > div {
+  min-width: 0;
+}
+
+/* Overview summary cards */
+.bm .bm-panel > div > div,
+.bm .bm-panel [class*="stat"],
+.bm .bm-panel [class*="metric"],
+.bm .bm-panel [class*="summary"] {
+  min-width: 0;
+}
+
+/* Ensure common summary-card elements use the dark theme */
+.bm .bm-panel [class*="stat"] > *,
+.bm .bm-panel [class*="metric"] > *,
+.bm .bm-panel [class*="summary"] > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bm .bm-panel [class*="stat"],
+.bm .bm-panel [class*="metric"],
+.bm .bm-panel [class*="summary"] {
+  color: #f1f5ff;
+}
+
+.bm .bm-panel [class*="stat"] strong,
+.bm .bm-panel [class*="metric"] strong,
+.bm .bm-panel [class*="summary"] strong,
+.bm .bm-panel [class*="stat"] h2,
+.bm .bm-panel [class*="metric"] h2 {
+  color: #ffffff !important;
+}
+
+/* Keep business tables readable */
+.bm .bm-panel table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bm .bm-panel th {
+  background: #18263e;
+  color: #dce6f7;
+}
+
+.bm .bm-panel td {
+  color: #e4ebf8;
+  border-color: #354663;
+}
+
+/* Mobile-safe page and panels */
+.bm,
+.bm * {
+  box-sizing: border-box;
+}
+
+.bm {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.bm .bm-panel {
+  overflow-x: auto;
+}
+
+.bm .bm-tabs {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.bm .bm-tabs button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .bm {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .bm .bm-panel {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .bm .bm-panel table {
+    min-width: 560px;
+  }
+}
+
+/* FIX: Business Overview summary cards */
+.bm .bm-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.bm .bm-stats .bm-card {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  padding: 18px;
+  background: #202e49 !important;
+  color: #f1f5ff !important;
+  border: 1px solid #354663;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+  overflow-wrap: anywhere;
+}
+
+.bm .bm-stats .bm-card span {
+  display: block;
+  color: #c5d1e5 !important;
+  margin-bottom: 12px;
+}
+
+.bm .bm-stats .bm-card strong {
+  display: block;
+  color: #ffffff !important;
+  font-size: clamp(18px, 4vw, 25px);
+  font-weight: 750;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.bm .bm-stats .bm-card small {
+  display: block;
+  margin-top: 12px;
+  color: #c5d1e5 !important;
+  line-height: 1.5;
+}
+
+@media (max-width: 360px) {
+  .bm .bm-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .bm .bm-stats .bm-card {
+    padding: 15px;
+  }
+}
+
+/* SKILLBIZ APPEARANCE FIX — BUSINESS MANAGER */
+html[data-theme="light"] .bm {
+  color: #172b4d;
+}
+
+html[data-theme="light"] .bm-header h2,
+html[data-theme="light"] .bm-panel h3,
+html[data-theme="light"] .bm-panel h4,
+html[data-theme="light"] .bm-panel strong {
+  color: #172b4d;
+}
+
+html[data-theme="light"] .bm-header p,
+html[data-theme="light"] .bm-panel p {
+  color: #63758c;
+}
+
+html[data-theme="light"] .bm-panel,
+html[data-theme="light"] .bm-card {
+  background: #ffffff;
+  color: #172b4d;
+  border: 1px solid #d9e3f0;
+  box-shadow: 0 5px 20px rgba(24, 55, 95, 0.06);
+}
+
+html[data-theme="light"] .bm-tabs button {
+  background: #ffffff;
+  color: #405570;
+  border-color: #d9e3f0;
+}
+
+html[data-theme="light"] .bm-tabs button.active {
+  background: #1769d2;
+  color: #ffffff;
+  border-color: #1769d2;
+}
+
+html[data-theme="light"] .bm-refresh {
+  background: #ffffff;
+  color: #1756a9;
+  border-color: #cbd9eb;
+}
+
+html[data-theme="light"] .bm-placeholder,
+html[data-theme="light"] .bm-empty {
+  background: #f3f7fd;
+  color: #526780;
+  border-color: #d9e3f0;
+}
+
+html[data-theme="light"] .bm-error {
+  color: #a61b1b;
+  background: #fff1f0;
+  border-color: #ffd4d1;
+}
+
+html[data-theme="light"] .bm-form label {
+  color: #405570;
+}
+
+html[data-theme="light"] .bm-form input,
+html[data-theme="light"] .bm-form select,
+html[data-theme="light"] .bm-form textarea {
+  background: #ffffff;
+  color: #172b4d;
+  border-color: #cbd9eb;
+}
+
+html[data-theme="light"] .bm-form input::placeholder,
+html[data-theme="light"] .bm-form textarea::placeholder {
+  color: #7b8da5;
+}
+
+html[data-theme="light"] .bm-table {
+  color: #263d59;
+}
+
+html[data-theme="light"] .bm-table th {
+  background: #edf3fb;
+  color: #405570;
+}
+
+html[data-theme="light"] .bm-table td {
+  border-color: #d9e3f0;
+}
+
+html[data-theme="light"] .bm-table tbody tr:hover {
+  background: #f0f6ff;
+}
+
+html[data-theme="dark"] .bm {
+  color: #e7efff;
+}
+
+html[data-theme="dark"] .bm-header h2,
+html[data-theme="dark"] .bm-panel h3,
+html[data-theme="dark"] .bm-panel h4,
+html[data-theme="dark"] .bm-panel strong {
+  color: #f1f5ff;
+}
+
+html[data-theme="dark"] .bm-header p,
+html[data-theme="dark"] .bm-panel p {
+  color: #b6c7e0;
+}
+
+html[data-theme="dark"] .bm-panel,
+html[data-theme="dark"] .bm-card {
+  background: #142744;
+  color: #e7efff;
+  border-color: #2a4265;
+}
+
+html[data-theme="dark"] .bm-tabs button {
+  background: #142744;
+  color: #dce8ff;
+  border-color: #2a4265;
+}
+
+html[data-theme="dark"] .bm-tabs button.active {
+  background: #2c7be5;
+  color: #ffffff;
+  border-color: #2c7be5;
+}
+
+html[data-theme="dark"] .bm-refresh {
+  background: #1c3455;
+  color: #f1f5ff;
+  border-color: #39577e;
+}
+
+html[data-theme="dark"] .bm-placeholder,
+html[data-theme="dark"] .bm-empty {
+  background: #10213a;
+  color: #c5d8f4;
+  border-color: #2a4265;
+}
+
+html[data-theme="dark"] .bm-form label {
+  color: #dce8ff;
+}
+
+html[data-theme="dark"] .bm-form input,
+html[data-theme="dark"] .bm-form select,
+html[data-theme="dark"] .bm-form textarea {
+  background: #0d1b30;
+  color: #f1f5ff;
+  border-color: #39577e;
+}
+
+html[data-theme="dark"] .bm-form input::placeholder,
+html[data-theme="dark"] .bm-form textarea::placeholder {
+  color: #a2b7d5;
+}
+
+html[data-theme="dark"] .bm-table {
+  color: #e4ebf8;
+}
+
+html[data-theme="dark"] .bm-table th {
+  background: #10213a;
+  color: #cbd8ed;
+}
+
+html[data-theme="dark"] .bm-table td {
+  border-color: #2a4265;
+}
+
+html[data-theme="dark"] .bm-table tbody tr:hover {
+  background: #1c3455;
+}
+
+/* =========================================
+   BUSINESS MANAGER — COMPLETE THEME SUPPORT
+   ========================================= */
+
+/* Shared theme surfaces */
+html[data-theme="light"] .bm,
+html[data-theme="dark"] .bm,
+html[data-theme="street"] .bm {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html[data-theme="light"] .bm {
+  color: #263d59;
+}
+
+html[data-theme="light"] .bm-panel,
+html[data-theme="light"] .bm-card {
+  background: #ffffff !important;
+  color: #263d59 !important;
+  border-color: #d9e3f0 !important;
+}
+
+html[data-theme="light"] .bm-header h2,
+html[data-theme="light"] .bm-panel h3,
+html[data-theme="light"] .bm-panel h4,
+html[data-theme="light"] .bm-panel strong {
+  color: #172b46;
+}
+
+html[data-theme="light"] .bm-header p,
+html[data-theme="light"] .bm-panel p {
+  color: #647891;
+}
+
+html[data-theme="light"] .bm-tabs button {
+  background: #f1f5fb;
+  color: #405570;
+  border-color: #d9e3f0;
+}
+
+html[data-theme="light"] .bm-tabs button.active {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+html[data-theme="light"] .bm-refresh {
+  background: #e8f1ff;
+  color: #1d4ed8;
+  border-color: #c7dcff;
+}
+
+html[data-theme="light"] .bm-placeholder,
+html[data-theme="light"] .bm-empty {
+  background: #f5f8fd;
+  color: #647891;
+  border-color: #d9e3f0;
+}
+
+html[data-theme="light"] .bm-form label {
+  color: #405570;
+}
+
+html[data-theme="light"] .bm-form input,
+html[data-theme="light"] .bm-form select,
+html[data-theme="light"] .bm-form textarea {
+  background: #ffffff;
+  color: #263d59;
+  border-color: #cbd8e8;
+}
+
+html[data-theme="light"] .bm-form input::placeholder,
+html[data-theme="light"] .bm-form textarea::placeholder {
+  color: #91a0b5;
+}
+
+html[data-theme="light"] .bm-table {
+  color: #263d59;
+}
+
+html[data-theme="light"] .bm-table th {
+  background: #edf3fb;
+  color: #405570;
+}
+
+html[data-theme="light"] .bm-table td {
+  border-color: #d9e3f0;
+}
+
+html[data-theme="light"] .bm-table tbody tr:hover {
+  background: #f0f6ff;
+}
+
+/* Dark — existing navy and blue identity */
+html[data-theme="dark"] .bm {
+  color: #e7efff;
+}
+
+html[data-theme="dark"] .bm-header h2,
+html[data-theme="dark"] .bm-panel h3,
+html[data-theme="dark"] .bm-panel h4,
+html[data-theme="dark"] .bm-panel strong {
+  color: #f1f5ff;
+}
+
+html[data-theme="dark"] .bm-header p,
+html[data-theme="dark"] .bm-panel p {
+  color: #b6c7e0;
+}
+
+html[data-theme="dark"] .bm-panel,
+html[data-theme="dark"] .bm-card {
+  background: #142744 !important;
+  color: #e7efff !important;
+  border-color: #2a4265 !important;
+}
+
+html[data-theme="dark"] .bm-tabs button {
+  background: #142744;
+  color: #dce8ff;
+  border-color: #2a4265;
+}
+
+html[data-theme="dark"] .bm-tabs button.active {
+  background: #2c7be5;
+  color: #ffffff;
+  border-color: #2c7be5;
+}
+
+html[data-theme="dark"] .bm-refresh {
+  background: #1c3455;
+  color: #f1f5ff;
+  border-color: #39577e;
+}
+
+html[data-theme="dark"] .bm-placeholder,
+html[data-theme="dark"] .bm-empty {
+  background: #10213a;
+  color: #c5d8f4;
+  border-color: #2a4265;
+}
+
+html[data-theme="dark"] .bm-form label {
+  color: #dce8ff;
+}
+
+html[data-theme="dark"] .bm-form input,
+html[data-theme="dark"] .bm-form select,
+html[data-theme="dark"] .bm-form textarea {
+  background: #0d1b30;
+  color: #f1f5ff;
+  border-color: #39577e;
+}
+
+html[data-theme="dark"] .bm-form input::placeholder,
+html[data-theme="dark"] .bm-form textarea::placeholder {
+  color: #a2b7d5;
+}
+
+html[data-theme="dark"] .bm-table {
+  color: #e4ebf8;
+}
+
+html[data-theme="dark"] .bm-table th {
+  background: #10213a;
+  color: #cbd8ed;
+}
+
+html[data-theme="dark"] .bm-table td {
+  border-color: #2a4265;
+}
+
+html[data-theme="dark"] .bm-table tbody tr:hover {
+  background: #1c3455;
+}
+
+/* Street — black surfaces and yellow accents */
+html[data-theme="street"] .bm {
+  color: #f5f5f5;
+}
+
+html[data-theme="street"] .bm-header h2,
+html[data-theme="street"] .bm-panel h3,
+html[data-theme="street"] .bm-panel h4,
+html[data-theme="street"] .bm-panel strong {
+  color: #ffffff;
+}
+
+html[data-theme="street"] .bm-header p,
+html[data-theme="street"] .bm-panel p {
+  color: #b8b8b8;
+}
+
+html[data-theme="street"] .bm-panel,
+html[data-theme="street"] .bm-card {
+  background: #171717 !important;
+  color: #f5f5f5 !important;
+  border-color: #383838 !important;
+}
+
+html[data-theme="street"] .bm-tabs button {
+  background: #202020;
+  color: #e5e5e5;
+  border-color: #404040;
+}
+
+html[data-theme="street"] .bm-tabs button.active {
+  background: #facc15;
+  color: #111111;
+  border-color: #facc15;
+}
+
+html[data-theme="street"] .bm-refresh {
+  background: #292929;
+  color: #facc15;
+  border-color: #555555;
+}
+
+html[data-theme="street"] .bm-placeholder,
+html[data-theme="street"] .bm-empty {
+  background: #111111;
+  color: #cccccc;
+  border-color: #383838;
+}
+
+html[data-theme="street"] .bm-form label {
+  color: #eeeeee;
+}
+
+html[data-theme="street"] .bm-form input,
+html[data-theme="street"] .bm-form select,
+html[data-theme="street"] .bm-form textarea {
+  background: #101010;
+  color: #ffffff;
+  border-color: #494949;
+}
+
+html[data-theme="street"] .bm-form input::placeholder,
+html[data-theme="street"] .bm-form textarea::placeholder {
+  color: #999999;
+}
+
+html[data-theme="street"] .bm-table {
+  color: #eeeeee;
+}
+
+html[data-theme="street"] .bm-table th {
+  background: #242424;
+  color: #facc15;
+}
+
+html[data-theme="street"] .bm-table td {
+  border-color: #383838;
+}
+
+html[data-theme="street"] .bm-table tbody tr:hover {
+  background: #292929;
+}
+
+/* Keep interactive focus visible in every theme */
+html[data-theme="light"] .bm-form input:focus,
+html[data-theme="light"] .bm-form select:focus,
+html[data-theme="light"] .bm-form textarea:focus {
+  border-color: #2563eb;
+  outline-color: #2563eb;
+}
+
+html[data-theme="dark"] .bm-form input:focus,
+html[data-theme="dark"] .bm-form select:focus,
+html[data-theme="dark"] .bm-form textarea:focus {
+  border-color: #3b82f6;
+  outline-color: #3b82f6;
+}
+
+html[data-theme="street"] .bm-form input:focus,
+html[data-theme="street"] .bm-form select:focus,
+html[data-theme="street"] .bm-form textarea:focus {
+  border-color: #facc15;
+  outline-color: #facc15;
+}
+
+

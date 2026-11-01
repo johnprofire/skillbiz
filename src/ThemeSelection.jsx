@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Sun, Moon, Zap, ArrowRight, Check } from 'lucide-react'
-import './ThemeSelection.css'
 
 const themes = [
   {

@@ -10,7 +10,6 @@ import {
   Sparkles,
   Wrench,
 } from 'lucide-react'
-import './DemoScreen.css'
 
 function dateOffset(daysAgo) {
   const date = new Date()

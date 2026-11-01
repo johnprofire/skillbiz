@@ -4,7 +4,6 @@ import {
   CalendarDays, CircleAlert, CheckCircle2, Clock3, Mail
 } from 'lucide-react'
 import { supabase } from './lib/supabase'
-import './TeamWorkspace.css'
 
 const STATUSES = [
   { value: 'todo', label: 'To Do' },
