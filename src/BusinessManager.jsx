@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
+import CreditLedger from './CreditLedger'
 
 export default function BusinessManager({ user }) {
   const [tab, setTab] = useState('Overview')
@@ -192,7 +193,7 @@ export default function BusinessManager({ user }) {
       </header>
 
       <nav className="bm-tabs">
-        {['Overview', 'Sales', 'Expenses', 'Inventory', 'Stock History', 'Reports'].map(item => (
+        {['Overview', 'Sales', 'Expenses', 'Inventory', 'Stock History', 'Reports', 'Credit & Debt'].map(item => (
           <button
             key={item}
             className={tab === item ? 'active' : ''}
@@ -1218,6 +1219,14 @@ export default function BusinessManager({ user }) {
                 </div>
               )}
             </section>
+          )}
+
+          {tab === 'Credit & Debt' && (
+            <CreditLedger
+              user={user}
+              products={products}
+              onRefresh={loadData}
+            />
           )}
         </>
       )}
