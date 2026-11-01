@@ -230,3 +230,146 @@ html[data-theme="street"] .app-shell .mobile-bottom-nav button.active {
 html[data-theme="street"] * {
   scrollbar-color: #59615D #202526;
 }
+
+/* ==================================================
+   STREET MODE — CONSISTENT GOLD CARD BORDERS
+   ================================================== */
+
+html[data-theme="street"] .app-shell [class*="card"],
+html[data-theme="street"] .app-shell [class*="Card"],
+html[data-theme="street"] .app-shell .work-item,
+html[data-theme="street"] .app-shell .skill-item,
+html[data-theme="street"] .app-shell .work-records-list,
+html[data-theme="street"] .business-page [class*="card"],
+html[data-theme="street"] .business-page [class*="Card"],
+html[data-theme="street"] .business-page .card {
+  background: #252B2C !important;
+  background-image: none !important;
+  border: 1px solid #E7B94D !important;
+}
+
+html[data-theme="street"] .app-shell .panel,
+html[data-theme="street"] .app-shell .dashboard-grid > .panel {
+  background: #303738 !important;
+  background-image: none !important;
+  border: 1px solid #E7B94D !important;
+}
+
+/* =========================================
+   STREET MODE — CV & PORTFOLIO
+   ========================================= */
+
+html[data-theme="street"] .cv-page {
+  color: #E8E8E2 !important;
+}
+
+html[data-theme="street"] .cv-page .cv-document,
+html[data-theme="street"] .cv-page .cv-editor,
+html[data-theme="street"] .cv-page .cv-project,
+html[data-theme="street"] .cv-page .cv-portfolio-card {
+  background: #252B2C !important;
+  background-image: none !important;
+  color: #E8E8E2 !important;
+  border: 1px solid #E7B94D !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="street"] .cv-page .cv-block,
+html[data-theme="street"] .cv-page .cv-skill-list {
+  background: #303738 !important;
+  color: #E8E8E2 !important;
+  border-color: #3D4545 !important;
+}
+
+html[data-theme="street"] .cv-page .cv-document-top,
+html[data-theme="street"] .cv-page .cv-document-footer {
+  background: #202526 !important;
+  color: #E8E8E2 !important;
+  border-color: #E7B94D !important;
+}
+
+html[data-theme="street"] .cv-page h1,
+html[data-theme="street"] .cv-page h2,
+html[data-theme="street"] .cv-page h3,
+html[data-theme="street"] .cv-page p,
+html[data-theme="street"] .cv-page span,
+html[data-theme="street"] .cv-page label {
+  color: #E8E8E2;
+}
+
+html[data-theme="street"] .cv-page .cv-muted,
+html[data-theme="street"] .cv-page .cv-eyebrow {
+  color: #B0B6B3 !important;
+}
+
+html[data-theme="street"] .cv-page .cv-tabs button.selected,
+html[data-theme="street"] .cv-page button.primary,
+html[data-theme="street"] .cv-page .cv-toolbar button {
+  background: #E7B94D !important;
+  color: #202526 !important;
+  border-color: #E7B94D !important;
+}
+
+html[data-theme="street"] .cv-page button {
+  border-color: #E7B94D;
+}
+
+html[data-theme="street"] .cv-page input,
+html[data-theme="street"] .cv-page textarea,
+html[data-theme="street"] .cv-page select {
+  background: #202627 !important;
+  color: #E8E8E2 !important;
+  border: 1px solid #E7B94D !important;
+}
+
+html[data-theme="street"] .cv-page input::placeholder,
+html[data-theme="street"] .cv-page textarea::placeholder {
+  color: #B0B6B3 !important;
+}
+
+
+/* =========================================
+   STREET MODE — BLACK BACKGROUND REFINEMENT
+   ========================================= */
+
+/* Pure black application background */
+html[data-theme="street"],
+html[data-theme="street"] body,
+html[data-theme="street"] #root,
+html[data-theme="street"] .app-shell,
+html[data-theme="street"] .main-content {
+  background: #000000 !important;
+  background-image: none !important;
+}
+
+/* Keep sidebar charcoal */
+html[data-theme="street"] .sidebar {
+  background: #202526 !important;
+}
+
+/* Inner card borders stay neutral */
+html[data-theme="street"] .app-shell .card > *,
+html[data-theme="street"] .app-shell .panel > *,
+html[data-theme="street"] .business-page .card > *,
+html[data-theme="street"] .cv-page .cv-document > *,
+html[data-theme="street"] .cv-page .cv-editor > * {
+  border-color: #3D4545 !important;
+}
+
+/* CV inner sections and portfolio panels */
+html[data-theme="street"] .cv-page .cv-block,
+html[data-theme="street"] .cv-page .cv-skill-list,
+html[data-theme="street"] .cv-page .cv-project,
+html[data-theme="street"] .cv-page .cv-portfolio-card {
+  border-color: #3D4545 !important;
+}
+
+/* Inputs and inner work panels */
+html[data-theme="street"] .app-shell .work-list,
+html[data-theme="street"] .app-shell .work-record-item,
+html[data-theme="street"] .app-shell input,
+html[data-theme="street"] .app-shell select,
+html[data-theme="street"] .app-shell textarea {
+  border-color: #3D4545 !important;
+}
+
